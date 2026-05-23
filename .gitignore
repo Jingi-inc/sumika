@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.astro/
+
+# Vite cache
+**/.vite/
+**/.vite-temp/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Local-only Python venv
+.venv/
+
+# Claude / agent state
+.claude/
+
+# === Source material stockpiles (not consumed by builds) ===
+# ルート直下の素材ダンプ（採用前のオリジナル写真群）
+/img/
+
+# 各プロジェクトの素材オリジナル（ビルド用のものは src/assets / public に複製済み）
+ZEH/ZEH-img/
+G1/G1-img/
+G2/G2-img/
+
+# QR画像はプロジェクトのpublicに複製済み
+/QRまとめ/

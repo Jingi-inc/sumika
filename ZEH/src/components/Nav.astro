@@ -1,0 +1,257 @@
+---
+// 固定ナビ。スクロール量で .scrolled、ダークセクションの上で .on-dark を切り替える。
+// モバイル時はハンバーガー → フルスクリーン ドロワー
+---
+<nav class="nav on-dark" id="nav">
+  <a href="#" class="nav-brand" aria-label="SUMIKA ZEH トップへ">
+    <svg class="nav-brand__logo" viewBox="0 0 115 25.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="lg-mark" d="m22.33,6.43L11.21,0s-.04,0-.06,0L.03,6.43s-.03.03-.03.05v12.84s.01.04.03.05l.84.48s.04,0,.06,0c.02-.01.03-.03.03-.05V6.99L11.12,1.12v24.63s.01.04.03.05c0,0,.02,0,.03,0s.02,0,.03,0l11.12-6.42s.03-.03.03-.05V6.48s-.01-.04-.03-.05Z"/>
+      <path class="lg-warm" d="m4.4,15.44l-2.42-.41s-.03,0-.05.01c-.01.01-.02.03-.02.04v5.35s.01.04.03.05l2.42,1.4s.02,0,.03,0,.02,0,.03,0c.02,0,.03-.03.03-.05v-6.34s-.02-.05-.05-.06Z"/>
+      <g class="lg-teal">
+        <path d="m3.58,6.93l-1.63.66s-.03.03-.03.05v1.91s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l1.63-.42s.04-.03.04-.05v-2.15s0-.04-.02-.05c-.02-.01-.03-.01-.05,0Z"/>
+        <path d="m6.12,5.93s-.03-.01-.05,0l-2.19.89s-.03.03-.03.05v2.19s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l2.19-.57s.04-.03.04-.05v-2.52s0-.04-.02-.05Z"/>
+        <path d="m3.59,9.41l-1.63.38s-.04.03-.04.05v1.91s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l1.63-.14s.05-.03.05-.06v-2.15s0-.03-.02-.04-.03-.01-.05-.01Z"/>
+        <path d="m6.08,8.83l-2.19.52s-.04.03-.04.05v2.19s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l2.19-.19s.05-.03.05-.06v-2.52s0-.03-.02-.04c-.01-.01-.03-.01-.05-.01Z"/>
+      </g>
+      <g class="lg-mark">
+        <path d="M35.91,10.96c-2.13-.52-2.42-1.21-2.42-1.87,0-.97.81-1.55,2.17-1.55s2.83.65,3.74,1.26c.04.03.09.03.14.02.05-.02.08-.05.1-.1l.64-2.1c.02-.06,0-.13-.05-.17-1.2-.93-2.9-1.49-4.54-1.49-3.15,0-5.26,1.74-5.26,4.32,0,2.38,1.5,3.96,4.46,4.69,2.53.62,2.99,1.27,2.99,2.32,0,1.15-.97,1.89-2.46,1.89-1.98,0-3.52-1.06-4.46-1.96-.04-.04-.09-.05-.15-.04-.05.01-.09.05-.11.11l-.69,2.37c-.02.06,0,.12.05.16.8.71,2.57,1.89,5.36,1.89,2.56,0,5.56-1.24,5.56-4.72,0-2.64-1.51-4.15-5.05-5.04Z"/>
+        <path d="M57.07,5.31h-2.94c-.08,0-.15.07-.15.15v7.87c0,3.02-1.26,4.61-3.65,4.61s-3.65-1.59-3.65-4.61v-7.87c0-.08-.07-.15-.15-.15h-3.06c-.08,0-.15.07-.15.15v7.97c0,4.71,2.54,7.41,6.96,7.41s6.94-2.7,6.94-7.41v-7.97c0-.08-.07-.15-.15-.15Z"/>
+        <path d="M76.59,5.31h-3.11c-.06,0-.12.04-.14.09l-4.72,10.52-4.75-10.52c-.02-.06-.08-.09-.14-.09h-3.21c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h2.64c.08,0,.15-.07.15-.15v-9.08c0-.09,0-.21-.01-.35.06.16.12.31.16.41l3.97,9.08c.02.06.08.09.14.09h1.85c.06,0,.12-.04.14-.09l3.98-9.09.16-.41c0,.15-.01.28-.01.36v9.08c0,.08.07.15.15.15h2.74c.08,0,.15-.07.15-.15V5.46c0-.08-.07-.15-.15-.15Z"/>
+        <rect x="79.9" y="5.31" width="3.32" height="15.11" rx=".15" ry=".15"/>
+        <path d="M99.88,20.16l-7.28-7.65,6.3-6.95s.05-.11.03-.17-.08-.09-.14-.09h-3.28s-.09.02-.11.05l-5.73,6.46v-6.36c0-.08-.07-.15-.15-.15h-3.01c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h3.01c.08,0,.15-.07.15-.15v-6.6l6.3,6.7s.07.05.11.05h3.7c.06,0,.12-.04.14-.09.02-.06.01-.12-.03-.17Z"/>
+        <path d="M114.99,20.21l-6.29-14.81c-.02-.06-.08-.09-.14-.09h-2.34c-.06,0-.12.04-.14.09l-6.29,14.81s-.02.1.01.14.08.07.13.07h2.91c.06,0,.12-.04.14-.1l1.47-3.56h5.79l1.47,3.56c.02.06.08.1.14.1h3.01c.05,0,.1-.03.13-.07s.03-.1.01-.14ZM109.29,14.37h-3.91l1.97-4.82,1.94,4.82Z"/>
+      </g>
+    </svg>
+    <span class="nav-brand__sep" aria-hidden="true"></span>
+    <span class="nav-brand__line">ZEH</span>
+  </a>
+  <div class="nav-links">
+    <a href="#concept">CONCEPT</a>
+    <a href="#spec">SPEC</a>
+    <a href="#equipment">EQUIPMENT</a>
+    <a href="#price">PRICE</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <button type="button" class="nav-burger" id="navBurger" aria-label="メニューを開く" aria-controls="navDrawer" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <div class="nav-drawer__panel">
+    <a href="#concept">CONCEPT<small>コンセプト</small></a>
+    <a href="#spec">SPEC<small>標準仕様</small></a>
+    <a href="#equipment">EQUIPMENT<small>標準設備</small></a>
+    <a href="#price">PRICE<small>価格</small></a>
+    <a href="#contact">CONTACT<small>お問い合わせ</small></a>
+  </div>
+</div>
+
+<script>
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('navBurger');
+  const drawer = document.getElementById('navDrawer');
+
+  if (nav) {
+    const darkSections = document.querySelectorAll<HTMLElement>('.hero, .gua');
+    const update = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 24);
+      let onDark = false;
+      darkSections.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        if (r.top < 60 && r.bottom > 60) onDark = true;
+      });
+      nav.classList.toggle('on-dark', onDark);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    // ナビ（desktop + drawer）・PRICE CTA のスムーズスクロール
+    document.querySelectorAll<HTMLAnchorElement>('.nav-links a, .nav-drawer__panel a, .price-cta').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const tgt = document.querySelector(href) as HTMLElement | null;
+          if (tgt) {
+            e.preventDefault();
+            closeDrawer();
+            window.scrollTo({ top: tgt.offsetTop - 24, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  }
+
+  function openDrawer() {
+    if (!drawer || !burger) return;
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.classList.add('no-scroll');
+  }
+  function closeDrawer() {
+    if (!drawer || !burger) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'メニューを開く');
+    document.body.classList.remove('no-scroll');
+  }
+  burger?.addEventListener('click', () => {
+    if (drawer?.classList.contains('is-open')) closeDrawer();
+    else openDrawer();
+  });
+  // ESC で閉じる
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) closeDrawer();
+  });
+</script>
+
+<style is:global>
+  body.no-scroll { overflow: hidden; }
+</style>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    transition: background .4s ease, color .4s ease, border-color .4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.on-dark { color: rgba(255, 255, 255, 0.85); }
+  .nav.scrolled {
+    background: rgba(245, 241, 232, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom-color: var(--rule);
+  }
+  .nav.scrolled.on-dark {
+    background: rgba(26, 26, 26, 0.85);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .nav-brand__logo {
+    display: block;
+    height: 22px;
+    width: auto;
+  }
+  .nav-brand__logo .lg-mark { fill: currentColor; }
+  .nav-brand__logo .lg-warm { fill: var(--accent-warm); }
+  .nav-brand__logo .lg-teal { fill: #7dc8c6; }
+  .nav-brand__sep {
+    display: inline-block;
+    width: 1px; height: 18px;
+    background: currentColor;
+    opacity: 0.25;
+  }
+  .nav-brand__line {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: inherit;
+    opacity: 0.85;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+  }
+  .nav-links a {
+    position: relative;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
+  }
+  .nav-burger span {
+    width: 24px; height: 1.5px;
+    background: currentColor;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s;
+  }
+  .nav-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── Mobile drawer ── */
+  .nav-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: rgba(26, 26, 26, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .nav-drawer.is-open { opacity: 1; pointer-events: auto; }
+  .nav-drawer__panel {
+    position: absolute;
+    inset: 80px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 28px 60px;
+    overflow-y: auto;
+  }
+  .nav-drawer__panel a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 8px;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--f-mono);
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-decoration: none;
+    transition: padding-left .3s ease, color .25s ease;
+  }
+  .nav-drawer__panel a small {
+    font-family: var(--f-mincho);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .nav-drawer__panel a:hover { padding-left: 16px; color: var(--accent-warm); }
+
+  @media (max-width: 880px) {
+    .nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+    .nav-brand__logo { height: 18px; }
+    .nav-brand__line { font-size: 10px; letter-spacing: 0.22em; }
+    .nav-brand { gap: 10px; }
+    .nav-brand__sep { height: 14px; }
+  }
+  @media (min-width: 881px) {
+    .nav-drawer { display: none; }
+  }
+</style>

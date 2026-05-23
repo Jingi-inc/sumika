@@ -1,0 +1,136 @@
+---
+// LINEUP — 他ライン4枚
+import { REL_ITEMS } from '../data/zeh';
+---
+<section class="lineup">
+  <div class="wrap">
+    <div class="lineup-head" data-reveal>
+      <div class="lab">— LINEUP</div>
+      <h3>他のラインナップを見る</h3>
+    </div>
+    <div class="lineup-grid" data-reveal-stagger>
+      {REL_ITEMS.map((r) => (
+        <a class="lineup-link" href={r.href} style={`--bg:url('${r.img}');`}>
+          <div>
+            <div class="code">{r.code}</div>
+            <div class="name">{r.en}</div>
+            <div class="sub">{r.sub}</div>
+          </div>
+          <span class="arr">VIEW →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lineup {
+    padding: 120px 0;
+    background: var(--bg-main);
+    border-top: 1px solid var(--rule);
+  }
+
+  .lineup-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .lineup-head .lab {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+  }
+  .lineup-head h3 {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .lineup-link {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 26px;
+    aspect-ratio: 3 / 4;
+    color: #fff;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .lineup-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.20) 40%, rgba(0,0,0,.70) 100%),
+      var(--bg, none) center/cover no-repeat,
+      #2a2a2a;
+    z-index: 0;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .lineup-link:hover::before { transform: scale(1.04); }
+  .lineup-link > * { position: relative; z-index: 1; }
+  .lineup-link:hover { transform: translateY(-4px); }
+
+  .lineup-link .code {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,.85);
+    margin-bottom: 14px;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .lineup-link .name {
+    font-family: var(--f-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.05;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .lineup-link .sub {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,.9);
+    margin-top: 8px;
+    line-height: 1.4;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .lineup-link .arr {
+    margin-top: auto;
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,.9);
+    transition: color .25s, transform .25s;
+    display: inline-block;
+  }
+  .lineup-link:hover .arr {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 880px) {
+    .lineup { padding: 80px 0; }
+    .lineup-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+  @media (max-width: 600px) {
+    .lineup-grid { gap: 12px; }
+    .lineup-link { padding: 18px 16px; }
+    .lineup-link .code { font-size: 9px; letter-spacing: 0.2em; margin-bottom: 10px; }
+    .lineup-link .name { font-size: 1.4rem; }
+    .lineup-link .sub { font-size: 10.5px; letter-spacing: 0.08em; margin-top: 6px; }
+    .lineup-link .arr { font-size: 11px; }
+  }
+</style>

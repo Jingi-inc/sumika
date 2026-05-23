@@ -1,0 +1,359 @@
+---
+// § 04 Specification — editorial layout
+//   ヘッダー + リード（コピー + 11 statistic）+ 4カテゴリの交互レイアウト
+import { Image } from 'astro:assets';
+import { specCategories, specLeadCopy } from '../data/zeh';
+const totalItems = specCategories.reduce((n, c) => n + c.items.length, 0);
+// 連番（カテゴリを跨いで 01..11）
+let runningIndex = 0;
+const padded = (n: number) => String(n).padStart(2, '0');
+---
+<section class="spec" id="spec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="num">§ 04 · SPEC</div>
+      <div>
+        <h2>Specification.</h2>
+        <div class="jp">標準仕様 · {padded(totalItems)} ITEMS</div>
+      </div>
+    </div>
+
+    <div class="spec-lead" data-reveal>
+      <p class="spec-lead-copy" set:html={specLeadCopy}></p>
+      <div class="spec-lead-stat">
+        <div class="lab">— STANDARD INCLUDED</div>
+        <div class="num">{totalItems}<small>ITEMS</small></div>
+      </div>
+    </div>
+
+    <div class="spec-cats">
+      {specCategories.map((cat, ci) => {
+        const isAlt = ci % 2 === 1;
+        return (
+          <article class={`spec-cat${isAlt ? ' alt' : ''}`} data-reveal>
+            <div class="spec-cat-info">
+              <div class="spec-cat-head">
+                <div class="meta">
+                  <span>{cat.code} · {padded(cat.items.length)} ITEMS</span>
+                  <i></i>
+                  <span>{cat.sectionRef}</span>
+                </div>
+                <h3>{cat.en}.<small>{cat.jp}</small></h3>
+                <p class="desc">{cat.desc}</p>
+              </div>
+              <ol class="spec-cat-list">
+                {cat.items.map((item) => {
+                  runningIndex += 1;
+                  // 「（…）」が含まれる場合は前段を大、括弧内を小として 2 行に分ける
+                  const m = item.match(/^([^（(]+)([（(].*)$/);
+                  return (
+                    <li>
+                      <span class="no">{padded(runningIndex)}</span>
+                      <span class="label">
+                        {m ? <>
+                          <span class="label__main">{m[1]}</span>
+                          <span class="label__sub">{m[2]}</span>
+                        </> : item}
+                      </span>
+                      <span class="arr">→</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+            <div class="spec-cat-img">
+              <Image
+                src={cat.image}
+                alt={`${cat.en} — ${cat.jp}`}
+                widths={[800, 1200, 1600]}
+                sizes="(max-width: 880px) 100vw, 50vw"
+                format="webp"
+                quality={85}
+                loading="lazy"
+              />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .spec {
+    padding: 140px 0 120px;
+    background: var(--bg-main);
+    position: relative;
+    overflow: hidden;
+  }
+  .spec::before {
+    content: 'SPEC';
+    position: absolute;
+    left: -40px;
+    top: 80px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: clamp(14rem, 26vw, 26rem);
+    line-height: 0.85;
+    color: rgba(31, 29, 24, 0.035);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+
+  /* Lead */
+  .spec-lead {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 96px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    z-index: 1;
+  }
+  .spec-lead-copy {
+    font-family: var(--f-mincho);
+    font-weight: 400;
+    font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+    line-height: 2.05;
+    color: var(--ink);
+    max-width: 560px;
+    margin: 0;
+  }
+  .spec-lead-copy em {
+    font-family: var(--f-serif);
+    font-style: italic;
+    color: var(--accent);
+  }
+  .spec-lead-stat { text-align: right; }
+  .spec-lead-stat .lab {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .spec-lead-stat .num {
+    font-family: var(--f-serif);
+    font-size: clamp(7rem, 11vw, 10rem);
+    line-height: 0.85;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+  .spec-lead-stat .num small {
+    font-family: var(--f-mincho);
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  /* Categories */
+  .spec-cats {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .spec-cat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    min-height: 480px;
+  }
+  .spec-cat:last-child { border-bottom: 1px solid var(--ink); }
+  .spec-cat.alt > .spec-cat-info { order: 2; }
+  .spec-cat.alt > .spec-cat-img { order: 1; }
+
+  .spec-cat-info {
+    padding: 56px 56px 56px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    border-right: 1px solid var(--rule);
+  }
+  .spec-cat.alt .spec-cat-info {
+    border-right: 0;
+    border-left: 1px solid var(--rule);
+    padding: 56px 4px 56px 56px;
+  }
+  .spec-cat-head { display: flex; flex-direction: column; gap: 18px; }
+  .spec-cat-head .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.26em;
+    color: var(--accent);
+  }
+  .spec-cat-head .meta i {
+    flex: 1;
+    height: 1px;
+    background: var(--rule-strong);
+    margin: 0 16px;
+    font-style: normal;
+  }
+  .spec-cat-head h3 {
+    margin: 0;
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .spec-cat-head h3 small {
+    display: block;
+    font-family: var(--f-mincho);
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+  .spec-cat-head .desc {
+    font-family: var(--f-mincho);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--ink-soft);
+    max-width: 440px;
+    margin: 14px 0 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+
+  .spec-cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .spec-cat-list li {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 22px 4px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--f-mincho);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    transition: background .25s, padding-left .35s;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+  .spec-cat-list li > span:nth-child(2) {
+    min-width: 0;
+  }
+  .spec-cat-list .label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .spec-cat-list .label__main {
+    display: block;
+  }
+  .spec-cat-list .label__sub {
+    display: block;
+    font-size: 0.7em;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  .spec-cat-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .spec-cat-list li:hover { padding-left: 14px; background: rgba(90, 122, 90, 0.04); }
+  .spec-cat-list .no {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+  }
+  .spec-cat-list .arr {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+    opacity: 0;
+    transition: opacity .25s, transform .25s;
+  }
+  .spec-cat-list li:hover .arr { opacity: 1; transform: translateX(4px); }
+
+  /* Image slot */
+  .spec-cat-img {
+    position: relative;
+    background: var(--bg-paper);
+    min-height: 480px;
+    overflow: hidden;
+  }
+  .spec-cat-img :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .spec-cat:hover .spec-cat-img :global(img) {
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 880px) {
+    .spec { padding: 88px 0 80px; }
+    .spec-lead {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 64px;
+      padding-bottom: 36px;
+      align-items: flex-start;
+    }
+    .spec-lead-stat { text-align: left; }
+    .spec-lead-stat .num { justify-content: flex-start; }
+    /* SPEC editorial — モバイルでは全カテゴリ「画像→テキスト」の縦スタックに統一 */
+    .spec-cat,
+    .spec-cat.alt { grid-template-columns: 1fr; min-height: auto; }
+    .spec-cat > .spec-cat-img,
+    .spec-cat.alt > .spec-cat-img { order: 1; }
+    .spec-cat > .spec-cat-info,
+    .spec-cat.alt > .spec-cat-info { order: 2; border-left: 0; }
+    .spec-cat-info,
+    .spec-cat.alt .spec-cat-info {
+      padding: 40px 24px;
+      border-right: 0;
+      border-left: 0;
+      gap: 32px;
+    }
+    .spec-cat-list li { font-size: 1.1rem; padding: 18px 4px; grid-template-columns: 44px 1fr auto; gap: 14px; }
+    .spec-cat-img { min-height: 0; aspect-ratio: 4/3; height: auto; }
+    .spec-cat-img .slot-meta,
+    .spec-cat-img .slot-corner { font-size: 9.5px; }
+    .spec-cat-head h3 { font-size: 2.6rem; line-height: 0.95; }
+    .spec-cat-head h3 small { font-size: 0.95rem; }
+    .spec-cat-head .desc { font-size: 0.95rem; line-height: 1.85; }
+  }
+  @media (max-width: 640px) {
+    .spec-cat-info,
+    .spec-cat.alt .spec-cat-info { padding: 32px 20px 40px; }
+    .spec-cat-head h3 { font-size: 2.1rem; }
+    .spec-cat-list li {
+      font-size: 0.95rem;
+      padding: 14px 2px;
+      grid-template-columns: 36px 1fr auto;
+      gap: 10px;
+      line-height: 1.7;
+    }
+  }
+</style>

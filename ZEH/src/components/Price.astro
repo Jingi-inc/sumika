@@ -1,0 +1,271 @@
+---
+// § 07 Price — G1 と同形式の価格UI（カード4枚 + 詳細表）
+import { priceLead, priceCards, priceTable, priceNotes } from '../data/zeh';
+
+const half = Math.ceil(priceTable.length / 2);
+const tableLeft = priceTable.slice(0, half);
+const tableRight = priceTable.slice(half);
+const rangeStart = priceTable[0].tsubo;
+const rangeEnd = priceTable[priceTable.length - 1].tsubo;
+---
+<section class="prc" id="price">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="num">§ 07 · PRICE</div>
+      <div>
+        <h2>Price.</h2>
+        <div class="jp">価格</div>
+      </div>
+    </div>
+
+    <p class="prc-lead" data-reveal>{priceLead}</p>
+
+    <div class="prc-cards" data-reveal-stagger style="--stagger-step:80ms;">
+      {priceCards.map((c) => (
+        <article class="prc-card">
+          <div class="prc-card-tag">{c.tsubo}</div>
+          <div class="prc-card-size"><span>{c.size}</span><em>坪</em></div>
+          <div class="prc-card-yen"><span>{c.yen}</span><em>万円</em></div>
+          <div class="prc-card-meta"><span>{c.metaA}</span><span>{c.metaB}</span></div>
+        </article>
+      ))}
+    </div>
+
+    <div class="prc-toolbar" data-reveal>
+      <h3 class="prc-toolbar-title"><small>DETAIL ／</small>1坪刻みの価格表</h3>
+      <div class="prc-toolbar-range">{rangeStart} → {rangeEnd} TSUBO ／ TAX INCL.</div>
+    </div>
+
+    <table class="prc-table" data-reveal>
+      <thead>
+        <tr>
+          <th style="width:14%;">SIZE</th><th>建物価格（税込）</th>
+          <th style="width:14%;">SIZE</th><th>建物価格（税込）</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tableLeft.map((row, i) => {
+          const right = tableRight[i];
+          return (
+            <tr>
+              <td>{row.tsubo}坪</td><td>{row.yen} 万円</td>
+              {right
+                ? <><td>{right.tsubo}坪</td><td>{right.yen} 万円</td></>
+                : <><td></td><td></td></>}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+
+    <ul class="prc-notes" data-reveal>
+      {priceNotes.map((n) => <li>{n}</li>)}
+    </ul>
+
+    <a class="prc-cta" href="#contact">
+      <span>LINEで個別見積もり相談する</span>
+      <span class="prc-cta-arr">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .prc { padding: 140px 0 120px; background: var(--bg-paper); }
+
+  .prc-lead {
+    max-width: 660px;
+    margin: 0 0 56px;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+
+  /* Cards */
+  .prc-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+  .prc-card {
+    background: var(--bg-main);
+    border: 1px solid var(--rule);
+    padding: 32px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .prc-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 24px 50px -30px rgba(37, 37, 37, 0.25);
+  }
+  .prc-card-tag {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--accent-warm);
+  }
+  .prc-card-size {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .prc-card-size em {
+    font-style: normal;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin-left: 6px;
+  }
+  .prc-card-yen {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    margin-top: 24px;
+    letter-spacing: 0.02em;
+  }
+  .prc-card-yen em {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.18em;
+    margin-left: 4px;
+  }
+  .prc-card-meta {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  /* Toolbar */
+  .prc-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .prc-toolbar-title {
+    font-family: var(--f-mincho);
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .prc-toolbar-title small {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    color: var(--accent-warm);
+    margin-right: 14px;
+    text-transform: uppercase;
+  }
+  .prc-toolbar-range {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  /* Table */
+  .prc-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-main);
+    border: 1px solid var(--rule);
+    font-size: 13.5px;
+  }
+  .prc-table th,
+  .prc-table td {
+    padding: 13px 18px;
+    text-align: left;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+  .prc-table th {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    background: var(--bg-paper);
+    color: var(--ink-soft);
+  }
+  .prc-table td:first-child,
+  .prc-table td:nth-child(3) {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .prc-table tr:hover td { background: rgba(90, 122, 90, 0.05); }
+
+  /* Notes */
+  .prc-notes {
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+  .prc-notes li {
+    padding-left: 1.4em;
+    position: relative;
+  }
+  .prc-notes li::before {
+    content: '※';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* CTA */
+  .prc-cta {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 28px;
+    border: 1px solid var(--ink);
+    background: var(--bg-main);
+    font-family: var(--f-jp);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    transition: background .25s, color .25s;
+  }
+  .prc-cta:hover { background: var(--ink); color: #fff; }
+  .prc-cta-arr {
+    font-family: var(--f-mono);
+    transition: transform .25s;
+  }
+  .prc-cta:hover .prc-cta-arr { transform: translateX(4px); }
+
+  @media (max-width: 1100px) {
+    .prc-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 880px) {
+    .prc { padding: 96px 0 80px; }
+    .prc-cards { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .prc-card { padding: 24px 20px; }
+    .prc-card-size { font-size: 48px; }
+    .prc-toolbar { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .prc-table { font-size: 12px; }
+    .prc-table th, .prc-table td { padding: 10px 12px; }
+  }
+</style>

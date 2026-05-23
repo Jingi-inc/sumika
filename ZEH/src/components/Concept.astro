@@ -1,0 +1,124 @@
+---
+// § 02 Concept — ZEHの3軸（Environment / Economy / Comfort）
+import { conceptCards } from '../data/zeh';
+
+const icons: Record<string, string> = {
+  globe: `<circle cx="22" cy="22" r="14"/><path d="M22 8 C 14 16, 14 28, 22 36 M22 8 C 30 16, 30 28, 22 36 M8 22 H36"/>`,
+  graph: `<path d="M6 36 L14 24 L22 30 L30 18 L38 22"/><path d="M30 18 H38 V26"/><path d="M6 8 V36 H38" stroke-opacity=".3"/>`,
+  house: `<path d="M8 36 V20 L22 8 L36 20 V36 Z"/><path d="M16 36 V26 H28 V36"/>`,
+};
+---
+<section class="concept" id="concept">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="num">§ 02 · CONCEPT</div>
+      <div>
+        <h2>未来基準の<br/>その意味。</h2>
+        <div class="jp">FUTURE STANDARD · ZEH = NET ZERO ENERGY HOUSE</div>
+      </div>
+    </div>
+
+    <p class="concept-lead" data-reveal>
+      ZEHとは、Net Zero Energy House の略。<br/>
+      家庭で使う年間の一次エネルギー消費量の収支を、<br/>
+      <em>実質ゼロにする住まい</em>のことです。
+    </p>
+
+    <div class="concept-grid" data-reveal-stagger>
+      {conceptCards.map((c) => (
+        <article class="concept-card">
+          <div class="num">{c.key}</div>
+          <div class="icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" set:html={icons[c.icon]} />
+          </div>
+          <h3>{c.title.split('\n').map((line, i, arr) => (<>{line}{i < arr.length - 1 && <br/>}</>))}</h3>
+          <p>{c.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .concept {
+    padding: 140px 0 120px;
+    background: var(--bg-main);
+  }
+  .concept-lead {
+    margin: 0 0 80px;
+    margin-left: 160px;
+    font-family: var(--f-mincho);
+    font-weight: 400;
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    line-height: 2.1;
+    color: var(--ink);
+    max-width: 680px;
+  }
+  .concept-lead em {
+    font-family: var(--f-serif);
+    font-style: italic;
+    color: var(--accent);
+    font-size: 1.05em;
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .concept-card {
+    padding: 48px 36px 56px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule-strong);
+    position: relative;
+    transition: background .35s;
+  }
+  .concept-card:last-child { border-right: 0; }
+  .concept-card:hover { background: var(--bg-paper); }
+  .concept-card .num {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .concept-card .num::after {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .concept-card .icon {
+    margin-bottom: 36px;
+    color: var(--accent);
+  }
+  .concept-card h3 {
+    font-family: var(--f-mincho);
+    font-weight: 500;
+    font-size: 1.7rem;
+    line-height: 1.45;
+    margin: 0 0 20px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .concept-card p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 880px) {
+    .concept { padding: 96px 0 80px; }
+    .concept-lead {
+      margin-left: 0;
+      margin-bottom: 48px;
+    }
+    .concept-grid { grid-template-columns: 1fr; }
+    .concept-card { border-right: 0; }
+  }
+</style>

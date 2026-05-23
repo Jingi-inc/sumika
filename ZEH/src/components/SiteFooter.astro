@@ -1,0 +1,137 @@
+---
+import { MAIN_SITE_URL } from '../data/zeh';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="ft__wrap">
+    <div class="ft__grid">
+      <div class="ft__brand">
+        <a href={MAIN_SITE_URL} class="ft__logo" aria-label="SUMIKA トップへ">
+          <svg class="ft__logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 115 25.8" aria-hidden="true">
+            <path class="ft__logo-mark-path" d="m22.33,6.43L11.21,0s-.04,0-.06,0L.03,6.43s-.03.03-.03.05v12.84s.01.04.03.05l.84.48s.04,0,.06,0c.02-.01.03-.03.03-.05V6.99L11.12,1.12v24.63s.01.04.03.05c0,0,.02,0,.03,0s.02,0,.03,0l11.12-6.42s.03-.03.03-.05V6.48s-.01-.04-.03-.05Z"/>
+            <path class="ft__logo-warm" d="m4.4,15.44l-2.42-.41s-.03,0-.05.01c-.01.01-.02.03-.02.04v5.35s.01.04.03.05l2.42,1.4s.02,0,.03,0,.02,0,.03,0c.02,0,.03-.03.03-.05v-6.34s-.02-.05-.05-.06Z"/>
+            <g class="ft__logo-teal">
+              <path d="m3.58,6.93l-1.63.66s-.03.03-.03.05v1.91s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l1.63-.42s.04-.03.04-.05v-2.15s0-.04-.02-.05c-.02-.01-.03-.01-.05,0Z"/>
+              <path d="m6.12,5.93s-.03-.01-.05,0l-2.19.89s-.03.03-.03.05v2.19s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l2.19-.57s.04-.03.04-.05v-2.52s0-.04-.02-.05Z"/>
+              <path d="m3.59,9.41l-1.63.38s-.04.03-.04.05v1.91s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l1.63-.14s.05-.03.05-.06v-2.15s0-.03-.02-.04-.03-.01-.05-.01Z"/>
+              <path d="m6.08,8.83l-2.19.52s-.04.03-.04.05v2.19s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l2.19-.19s.05-.03.05-.06v-2.52s0-.03-.02-.04c-.01-.01-.03-.01-.05-.01Z"/>
+            </g>
+            <g class="ft__logo-mark-path">
+              <path d="M35.91,10.96c-2.13-.52-2.42-1.21-2.42-1.87,0-.97.81-1.55,2.17-1.55s2.83.65,3.74,1.26c.04.03.09.03.14.02.05-.02.08-.05.1-.1l.64-2.1c.02-.06,0-.13-.05-.17-1.2-.93-2.9-1.49-4.54-1.49-3.15,0-5.26,1.74-5.26,4.32,0,2.38,1.5,3.96,4.46,4.69,2.53.62,2.99,1.27,2.99,2.32,0,1.15-.97,1.89-2.46,1.89-1.98,0-3.52-1.06-4.46-1.96-.04-.04-.09-.05-.15-.04-.05.01-.09.05-.11.11l-.69,2.37c-.02.06,0,.12.05.16.8.71,2.57,1.89,5.36,1.89,2.56,0,5.56-1.24,5.56-4.72,0-2.64-1.51-4.15-5.05-5.04Z"/>
+              <path d="M57.07,5.31h-2.94c-.08,0-.15.07-.15.15v7.87c0,3.02-1.26,4.61-3.65,4.61s-3.65-1.59-3.65-4.61v-7.87c0-.08-.07-.15-.15-.15h-3.06c-.08,0-.15.07-.15.15v7.97c0,4.71,2.54,7.41,6.96,7.41s6.94-2.7,6.94-7.41v-7.97c0-.08-.07-.15-.15-.15Z"/>
+              <path d="M76.59,5.31h-3.11c-.06,0-.12.04-.14.09l-4.72,10.52-4.75-10.52c-.02-.06-.08-.09-.14-.09h-3.21c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h2.64c.08,0,.15-.07.15-.15v-9.08c0-.09,0-.21-.01-.35.06.16.12.31.16.41l3.97,9.08c.02.06.08.09.14.09h1.85c.06,0,.12-.04.14-.09l3.98-9.09.16-.41c0,.15-.01.28-.01.36v9.08c0,.08.07.15.15.15h2.74c.08,0,.15-.07.15-.15V5.46c0-.08-.07-.15-.15-.15Z"/>
+              <rect x="79.9" y="5.31" width="3.32" height="15.11" rx=".15" ry=".15"/>
+              <path d="M99.88,20.16l-7.28-7.65,6.3-6.95s.05-.11.03-.17-.08-.09-.14-.09h-3.28s-.09.02-.11.05l-5.73,6.46v-6.36c0-.08-.07-.15-.15-.15h-3.01c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h3.01c.08,0,.15-.07.15-.15v-6.6l6.3,6.7s.07.05.11.05h3.7c.06,0,.12-.04.14-.09.02-.06.01-.12-.03-.17Z"/>
+              <path d="M114.99,20.21l-6.29-14.81c-.02-.06-.08-.09-.14-.09h-2.34c-.06,0-.12.04-.14.09l-6.29,14.81s-.02.1.01.14.08.07.13.07h2.91c.06,0,.12-.04.14-.1l1.47-3.56h5.79l1.47,3.56c.02.06.08.1.14.1h3.01c.05,0,.1-.03.13-.07s.03-.1.01-.14ZM109.29,14.37h-3.91l1.97-4.82,1.94,4.82Z"/>
+            </g>
+          </svg>
+          <span class="ft__logo-line">ZEH LINE</span>
+        </a>
+        <p class="ft__tag">創って、蓄えて、使う。<br/>太陽と暮らす、ゼロエネルギー住宅。</p>
+      </div>
+      <div class="ft__col">
+        <h4>Lineup</h4>
+        <ul>
+          <li><a href="https://sumika-ltd.co.jp/g1/">G1 · Standard</a></li>
+          <li><a href="https://sumika-ltd.co.jp/g2/">G2 · High-Grade</a></li>
+          <li><span class="ft__current">ZEH</span></li>
+          {/* Compact / With Cat は一旦非表示
+          <li><a href="https://sumika-ltd.co.jp/compact-house/">Compact Line</a></li>
+          <li><a href="https://sumika-ltd.co.jp/neko/">With Cat Line</a></li>
+          */}
+        </ul>
+      </div>
+      <div class="ft__col">
+        <h4>SUMIKA</h4>
+        <a href={MAIN_SITE_URL} class="ft__back">
+          <span class="ft__back-arr">←</span>
+          <span>Back to SUMIKA Homepage</span>
+        </a>
+      </div>
+    </div>
+    <div class="ft__bottom">
+      <span>© {year} SUMIKA Co., Ltd.</span>
+      <span>Akita / Miyagi</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft{
+    background: var(--bg-deep);
+    color: rgba(255,255,255,.6);
+    padding: 80px 5% 36px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    position: relative;
+    z-index: 2;
+  }
+  .ft__wrap{ max-width: 1200px; margin: 0 auto; }
+  .ft__grid{
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .ft__logo{
+    display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 18px;
+    text-decoration: none;
+    border: none !important;
+  }
+  .ft__logo-svg{
+    display: block;
+    height: 26px; width: auto;
+  }
+  .ft__logo-mark-path{ fill: #fff; }
+  .ft__logo-warm{ fill: var(--accent-warm); }
+  .ft__logo-teal{ fill: #7dc8c6; }
+  .ft__logo-line{
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .22em;
+    color: rgba(255,255,255,.75); text-transform: uppercase;
+    padding-left: 14px; border-left: 1px solid rgba(255,255,255,.18);
+  }
+  .ft__tag{
+    font-family: var(--f-serif); font-size: 13px; line-height: 1.7;
+    max-width: 24em; color: rgba(255,255,255,.55);
+    margin: 0;
+  }
+  .ft h4{
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .28em;
+    text-transform: uppercase; color: var(--accent-warm);
+    margin: 0 0 18px; font-weight: 500;
+  }
+  .ft ul{ list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .ft a{
+    color: rgba(255,255,255,.78); text-decoration: none;
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em;
+    transition: color .25s;
+  }
+  .ft a:hover{ color: var(--accent-warm); }
+  .ft__current{
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em;
+    color: rgba(255,255,255,.35);
+  }
+  .ft__back{
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .22em;
+    text-transform: uppercase;
+    padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.25);
+  }
+  .ft__back:hover{ border-color: var(--accent-warm); }
+  .ft__back-arr{ display: inline-block; transition: transform .3s; }
+  .ft__back:hover .ft__back-arr{ transform: translateX(-6px); }
+  .ft__bottom{
+    display: flex; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .22em;
+    text-transform: uppercase; color: rgba(255,255,255,.4);
+  }
+  @media (max-width: 880px){
+    .ft__grid{ grid-template-columns: 1fr 1fr; gap: 36px; }
+    .ft__brand{ grid-column: 1/-1; }
+  }
+  @media (max-width: 560px){
+    .ft{ padding: 60px 5% 28px; }
+    .ft__grid{ grid-template-columns: 1fr; gap: 28px; padding-bottom: 36px; }
+    .ft__bottom{ flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>

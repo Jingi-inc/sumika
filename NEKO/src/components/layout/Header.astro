@@ -1,0 +1,24 @@
+---
+// Sticky header (mobile drawerなし・2ページ簡易版)
+import { LINE_URL } from '../../data/neko';
+const BASE = import.meta.env.BASE_URL;
+const planHref = `${BASE}plan/`;
+const contactHref = `${BASE}#contact`;
+const currentPath = Astro.url.pathname;
+const isPlan = currentPath.replace(/\/$/, '') === planHref.replace(/\/$/, '');
+---
+<header class="site">
+  <a href={BASE} class="brand">
+    <span>SUMIKA</span><span class="slash">/</span><span>With Cat Line</span>
+    <span class="jp">猫と暮らす家</span>
+  </a>
+  <nav class="primary" aria-label="Primary">
+    <a href={`${BASE}#concept`}>Concept</a>
+    <a href={`${BASE}#feature`}>Feature</a>
+    <a href={planHref} class={isPlan ? 'current' : undefined}>Plan</a>
+    <a href={contactHref}>Contact</a>
+  </nav>
+  <a href={LINE_URL} target="_blank" rel="noopener noreferrer" class="cta-line">
+    <span class="dot" aria-hidden="true"></span><span class="full">LINEで相談</span>
+  </a>
+</header>

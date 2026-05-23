@@ -1,0 +1,179 @@
+---
+// G1 ページ共通シェル — Design Handoff (G1 Product Page) 準拠
+import '../styles/g1.css';
+import { BRAND, MAIN_SITE_URL } from '../data/g1';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = `${BRAND.tagline} ${BRAND.subCopy}。SUMIKA G1 LINE — 秋田・宮城の高性能注文住宅。断熱等級6・UA値0.38以下・C値0.3以下、長期優良住宅・フラット35Sにも対応する手の届くスタンダード。`,
+  ogImage,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title}｜${BRAND.name}｜SUMIKA`
+  : `G1（ジーワン）｜秋田・宮城の高性能注文住宅 - SUMIKA STANDARD LINE`;
+
+const SITE_URL = 'https://sumika-ltd.co.jp';
+const BASE = import.meta.env.BASE_URL; // 例: '/g1/'
+const canonical = new URL(BASE, SITE_URL).toString();
+const ogImageUrl = ogImage ?? new URL(`${BASE}og-image.jpg`, SITE_URL).toString();
+
+const keywords =
+  'G1,SUMIKA,注文住宅,高気密高断熱,秋田,宮城,スタンダード,長期優良住宅,フラット35S,断熱等級6,UA値,C値,耐震等級,パッシブ設計';
+
+// 構造化データ
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: '株式会社SUMIKA',
+      alternateName: 'SUMIKA',
+      url: SITE_URL,
+      logo: new URL(`${BASE}logo.png`, SITE_URL).toString(),
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: '秋田県' },
+        { '@type': 'AdministrativeArea', name: '宮城県' },
+      ],
+      sameAs: [],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'SUMIKA',
+      inLanguage: 'ja',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: pageTitle,
+      description,
+      inLanguage: 'ja',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
+      about: { '@id': `${canonical}#product` },
+    },
+    {
+      '@type': 'Product',
+      '@id': `${canonical}#product`,
+      name: 'SUMIKA G1 LINE',
+      description,
+      brand: { '@id': `${SITE_URL}/#organization` },
+      category: '注文住宅 / スタンダードライン',
+      image: ogImageUrl,
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'JPY',
+        availability: 'https://schema.org/InStock',
+        areaServed: ['秋田県', '宮城県'],
+      },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: '断熱等級', value: '6' },
+        { '@type': 'PropertyValue', name: 'UA値', value: '0.38以下', unitText: 'W/㎡·K' },
+        { '@type': 'PropertyValue', name: 'C値', value: '0.3以下', unitText: 'cm²/㎡' },
+        { '@type': 'PropertyValue', name: '耐震等級', value: '2以上' },
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#1c1c1c" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <meta name="author" content="株式会社SUMIKA" />
+
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SUMIKA" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SUMIKA G1 LINE — 秋田・宮城のスタンダード注文住宅" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+    <slot />
+
+    <a href={MAIN_SITE_URL} class="float-home" aria-label="SUMIKA ホームページへ戻る">
+      <span class="float-home__arr" aria-hidden="true">←</span>
+      <span class="float-home__lbl">SUMIKA</span>
+      <span class="float-home__sub">HOMEPAGE</span>
+    </a>
+
+    <script>
+      const prefers = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal on scroll  ·  .reveal や [data-reveal-stagger] を観測
+      const targets = document.querySelectorAll<HTMLElement>('.reveal, [data-reveal-stagger]');
+      if (prefers) {
+        targets.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+
+      // Scroll progress bar
+      const prog = document.getElementById('scrollProg');
+      if (prog && !prefers) {
+        const update = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const r = max > 0 ? window.scrollY / max : 0;
+          prog.style.transform = `scaleX(${r})`;
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      }
+    </script>
+  </body>
+</html>

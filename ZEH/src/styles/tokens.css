@@ -1,0 +1,31 @@
+/*
+  デザイントークン — SUMIKA ZEH LINE
+  ドキュメント風 / テクニカル / 洗練。直線基調・border-radius は基本0
+  （例外: LINE CTA 6px、Contact の BADGE のみ）。
+*/
+:root {
+  /* カラー */
+  --bg-main:      #f5f1e8;  /* メイン背景（オフホワイト・紙質感） */
+  --bg-deep:      #1a1a1a;  /* ダーク背景（HERO / GUARANTEE 用） */
+  --bg-paper:     #efeadd;  /* 1段濃いペーパー（Gallery / Equipment / Price / Contact 用） */
+  --ink:          #1f1d18;  /* 主文字（深い墨） */
+  --ink-soft:     #5a5550;  /* サブ文字（薄められた墨） */
+  --accent:       #5a7a5a;  /* ZEHアクセント・深いグリーン（環境） */
+  --accent-warm:  #c9a36b;  /* 暖色アクセント（陽・エネルギー） */
+  --rule:         rgba(31, 29, 24, 0.15); /* 罫線 */
+  --rule-strong:  rgba(31, 29, 24, 0.40); /* 強い罫線 */
+  --mono-gray:    #888;
+  --line:         #06c755;  /* LINEブランドカラー */
+
+  /* タイポグラフィ */
+  --f-jp:     "Noto Sans JP", system-ui, sans-serif;
+  --f-mincho: "Noto Serif JP", serif;
+  --f-en:     "Work Sans", "Inter", sans-serif;
+  --f-serif:  "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
+  --f-mono:   "JetBrains Mono", "Menlo", ui-monospace, monospace;
+
+  /* レイアウト */
+  --container-max: 1280px;
+  --section-pad-x: 56px;
+  --section-pad-x-sm: 24px;
+}

@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SUMIKA ZEH LINE — 未来基準の、ちょうどいい。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg-main:#f5f1e8;
+    --bg-deep:#1a1a1a;
+    --bg-paper:#efeadd;
+    --ink:#1f1d18;
+    --ink-soft:#5a5550;
+    --accent:#5a7a5a;
+    --accent-warm:#c9a36b;
+    --rule:rgba(31,29,24,0.15);
+    --rule-strong:rgba(31,29,24,0.4);
+    --mono-gray:#888;
+    --line:#06c755;
+    --f-jp:'Noto Sans JP',system-ui,sans-serif;
+    --f-mincho:'Noto Serif JP',serif;
+    --f-en:'Work Sans','Inter',sans-serif;
+    --f-serif:'Cormorant Garamond',serif;
+    --f-mono:'JetBrains Mono',monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg-main);
+    color:var(--ink);
+    font-family:var(--f-jp);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* paper texture */
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:radial-gradient(circle at 20% 30%, rgba(31,29,24,0.015) 0, transparent 60%),
+                     radial-gradient(circle at 80% 70%, rgba(31,29,24,0.015) 0, transparent 60%);
+    mix-blend-mode:multiply;
+  }
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:20px 40px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--f-mono);font-size:11px;letter-spacing:0.2em;
+    color:var(--ink);
+    transition:background .4s ease, color .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.on-dark{color:rgba(255,255,255,0.85)}
+  .nav.scrolled{background:rgba(245,241,232,0.92);backdrop-filter:blur(8px);border-bottom-color:var(--rule)}
+  .nav.scrolled.on-dark{background:rgba(26,26,26,0.85);border-bottom-color:rgba(255,255,255,0.1)}
+  .nav-left{display:flex;align-items:center;gap:14px}
+  .nav-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(90,122,90,.18)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{position:relative;transition:color .25s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-burger{display:none;flex-direction:column;gap:4px}
+  .nav-burger span{width:22px;height:1px;background:currentColor}
+
+  @media (max-width:880px){
+    .nav{padding:16px 20px}
+    .nav-links{display:none}
+    .nav-burger{display:flex}
+  }
+
+  /* ============ section frame ============ */
+  section{position:relative;z-index:2}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 56px}
+  @media (max-width:768px){.wrap{padding:0 24px}}
+
+  .section-head{
+    display:grid;grid-template-columns:120px 1fr;gap:40px;
+    margin-bottom:80px;align-items:baseline;
+  }
+  .section-head .num{font-family:var(--f-mono);font-size:11px;letter-spacing:0.25em;color:var(--accent)}
+  .section-head .num::after{content:'';display:block;width:36px;height:1px;background:var(--ink);margin-top:14px}
+  .section-head h2{
+    font-family:var(--f-serif);font-size:clamp(2.5rem,5vw,4.2rem);
+    font-weight:400;line-height:1.05;letter-spacing:0.01em;margin:0;color:var(--ink);
+  }
+  .section-head .jp{margin-top:14px;font-family:var(--f-jp);font-size:13px;color:var(--ink-soft);letter-spacing:0.08em}
+  @media (max-width:768px){
+    .section-head{grid-template-columns:1fr;gap:16px;margin-bottom:48px}
+    .section-head .num::after{display:none}
+  }
+
+  /* ============ §01 HERO ============ */
+  .hero{
+    min-height:100vh;background:var(--bg-deep);color:#fff;
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:120px 56px 56px;
+  }
+  .hero-photo{
+    position:absolute;inset:0;
+    background-image:url(images/0001.jpg);
+    background-size:cover;background-position:center 38%;
+    opacity:.55;
+  }
+  .hero-grad{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg,rgba(26,26,26,0.65) 0%,rgba(26,26,26,0.4) 35%,rgba(26,26,26,0.85) 80%,#1a1a1a 100%);
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,0.04) 1px,transparent 1px);
+    background-size:8.333% 100%;
+  }
+  .hero-rule-top{
+    position:absolute;top:80px;left:56px;right:56px;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:18px;
+    display:flex;justify-content:space-between;
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.3em;color:rgba(255,255,255,0.5);
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:0}
+  .hero-product{font-family:var(--f-mono);font-size:11px;letter-spacing:0.3em;color:rgba(255,255,255,0.55);margin-bottom:28px}
+  .hero-product b{color:var(--accent-warm);font-weight:500}
+  .hero-zeh{
+    font-family:var(--f-serif);font-weight:400;
+    font-size:clamp(7rem,18vw,17rem);line-height:.85;
+    letter-spacing:-0.02em;margin:0;color:#fff;
+  }
+  .hero-tag{
+    margin-top:36px;font-family:var(--f-mincho);font-weight:500;
+    font-size:clamp(1.4rem,2.6vw,2.1rem);letter-spacing:0.06em;line-height:1.6;color:#fff;
+  }
+  .hero-sub{margin-top:14px;font-size:14px;line-height:1.95;color:rgba(255,255,255,0.7);max-width:520px}
+  .hero-sub em{font-family:var(--f-mincho);font-style:normal;color:var(--accent-warm)}
+
+  .hero-figs{
+    margin-top:64px;border-top:1px solid rgba(255,255,255,0.18);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .hero-fig{
+    padding:24px 28px 4px;
+    border-right:1px solid rgba(255,255,255,0.12);
+    position:relative;
+  }
+  .hero-fig:last-child{border-right:0}
+  .hero-fig .lab{font-family:var(--f-mono);font-size:10px;letter-spacing:0.25em;color:rgba(255,255,255,0.5);margin-bottom:14px}
+  .hero-fig .lab b{color:var(--accent-warm);font-weight:500}
+  .hero-fig .val{display:flex;align-items:baseline;gap:8px}
+  .hero-fig .num{
+    font-family:var(--f-serif);font-size:clamp(3.5rem,6.5vw,5.6rem);font-weight:400;
+    line-height:.9;letter-spacing:-0.02em;color:#fff;
+  }
+  .hero-fig .unit{font-family:var(--f-mono);font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.1em}
+  .hero-fig .jp{margin-top:10px;font-size:12px;color:rgba(255,255,255,0.7);letter-spacing:0.1em}
+
+  .hero-foot{
+    margin-top:36px;display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--f-mono);font-size:10px;letter-spacing:0.25em;color:rgba(255,255,255,0.45);
+  }
+  .hero-foot .note{font-family:var(--f-jp);letter-spacing:0.06em;font-size:11px;max-width:540px}
+  .hero-foot .scroll{display:flex;align-items:center;gap:10px}
+  .hero-foot .scroll::before{content:'';width:40px;height:1px;background:rgba(255,255,255,0.4)}
+
+  @media (max-width:880px){
+    .hero{padding:100px 24px 40px}
+    .hero-rule-top{left:24px;right:24px;font-size:9px}
+    .hero-rule-top span:nth-child(2){display:none}
+    .hero-figs{grid-template-columns:repeat(2,1fr)}
+    .hero-fig{border-bottom:1px solid rgba(255,255,255,0.12);padding:18px 14px}
+    .hero-fig:nth-child(2n){border-right:0}
+    .hero-fig:nth-last-child(-n+2){border-bottom:0}
+    .hero-foot{flex-direction:column;align-items:flex-start;gap:14px}
+  }
+
+  /* ============ §02 CONCEPT ============ */
+  .concept{padding:140px 0 120px;background:var(--bg-main)}
+  .concept-lead{
+    margin:0 0 80px;margin-left:160px;
+    font-family:var(--f-mincho);font-weight:400;
+    font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:2.1;color:var(--ink);
+    max-width:680px;
+  }
+  .concept-lead em{font-family:var(--f-serif);font-style:italic;color:var(--accent);font-size:1.05em}
+  .concept-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border-top:1px solid var(--rule-strong);
+  }
+  .concept-card{
+    padding:48px 36px 56px;
+    border-right:1px solid var(--rule);
+    border-bottom:1px solid var(--rule-strong);
+    position:relative;
+    transition:background .35s;
+  }
+  .concept-card:last-child{border-right:0}
+  .concept-card:hover{background:var(--bg-paper)}
+  .concept-card .num{
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.3em;color:var(--accent);margin-bottom:32px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .concept-card .num::after{content:'';width:36px;height:1px;background:var(--accent)}
+  .concept-card .icon{
+    margin-bottom:36px;color:var(--accent);
+  }
+  .concept-card h3{
+    font-family:var(--f-mincho);font-weight:500;
+    font-size:1.7rem;line-height:1.45;margin:0 0 20px;color:var(--ink);
+    letter-spacing:0.04em;
+  }
+  .concept-card p{font-size:14px;line-height:2;color:var(--ink-soft);margin:0}
+  @media (max-width:880px){
+    .concept-lead{margin-left:0;margin-bottom:48px}
+    .concept-grid{grid-template-columns:1fr}
+    .concept-card{border-right:0}
+  }
+
+  /* ============ §03 GALLERY ============ */
+  .gallery{padding:140px 0 120px;background:var(--bg-paper)}
+  .gallery-track{
+    display:flex;gap:18px;padding:0 56px 24px;
+    overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gallery-track::-webkit-scrollbar{display:none}
+  .gallery-track{scrollbar-width:none}
+  .gallery-item{
+    flex:0 0 auto;position:relative;scroll-snap-align:start;
+    background-size:cover;background-position:center;
+  }
+  .gallery-item.lg{width:680px;aspect-ratio:16/10}
+  .gallery-item.sm{width:300px;aspect-ratio:4/5}
+  .gallery-item .lab{
+    position:absolute;top:14px;left:14px;
+    background:var(--bg-main);padding:5px 11px;
+    font-family:var(--f-mono);font-size:10px;letter-spacing:0.2em;color:var(--ink-soft);
+  }
+  .gallery-foot{
+    margin-top:24px;padding:0 56px;display:flex;justify-content:space-between;
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.25em;color:var(--ink-soft);
+  }
+  @media (max-width:768px){
+    .gallery-item.lg{width:78vw}
+    .gallery-item.sm{width:55vw}
+    .gallery-track{padding:0 24px 18px}
+    .gallery-foot{padding:0 24px}
+  }
+
+  /* ============ §04 SPECIFICATION (editorial layout) ============ */
+  .spec{padding:140px 0 120px;background:var(--bg-main);position:relative;overflow:hidden}
+  .spec::before{
+    content:'SPEC';position:absolute;left:-40px;top:80px;
+    font-family:var(--f-serif);font-style:italic;
+    font-size:clamp(14rem,26vw,26rem);line-height:.85;
+    color:rgba(31,29,24,0.035);letter-spacing:-0.02em;pointer-events:none;
+  }
+
+  /* Lead row: copy + big 11 callout */
+  .spec-lead{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:end;
+    margin-bottom:96px;padding-bottom:48px;
+    border-bottom:1px solid var(--rule);
+  }
+  .spec-lead-copy{
+    font-family:var(--f-mincho);font-weight:400;
+    font-size:clamp(1.1rem,1.55vw,1.4rem);line-height:2.05;
+    color:var(--ink);max-width:560px;margin:0;
+  }
+  .spec-lead-copy em{font-family:var(--f-serif);font-style:italic;color:var(--accent)}
+  .spec-lead-stat{text-align:right}
+  .spec-lead-stat .lab{
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.28em;color:var(--accent);
+    margin-bottom:16px;
+  }
+  .spec-lead-stat .num{
+    font-family:var(--f-serif);font-size:clamp(7rem,11vw,10rem);
+    line-height:.85;font-weight:400;letter-spacing:-0.04em;color:var(--ink);
+    display:flex;align-items:baseline;justify-content:flex-end;gap:14px;
+  }
+  .spec-lead-stat .num small{
+    font-family:var(--f-mincho);font-size:1.1rem;color:var(--ink-soft);letter-spacing:0.04em;
+  }
+
+  /* Category rows */
+  .spec-cats{display:flex;flex-direction:column;gap:0;position:relative;z-index:1}
+  .spec-cat{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border-top:1px solid var(--ink);
+    min-height:480px;
+  }
+  .spec-cat:last-child{border-bottom:1px solid var(--ink)}
+  .spec-cat.alt > .spec-cat-info{order:2}
+  .spec-cat.alt > .spec-cat-img{order:1}
+  .spec-cat-info{
+    padding:56px 56px 56px 4px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:48px;
+    border-right:1px solid var(--rule);
+  }
+  .spec-cat.alt .spec-cat-info{border-right:0;border-left:1px solid var(--rule);padding:56px 4px 56px 56px}
+  .spec-cat-head{display:flex;flex-direction:column;gap:18px}
+  .spec-cat-head .meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.26em;color:var(--accent);
+  }
+  .spec-cat-head .meta i{flex:1;height:1px;background:var(--rule-strong);margin:0 16px;font-style:normal}
+  .spec-cat-head h3{
+    margin:0;font-family:var(--f-serif);font-weight:400;
+    font-size:clamp(3rem,5vw,4.4rem);line-height:.95;letter-spacing:0.01em;color:var(--ink);
+  }
+  .spec-cat-head h3 small{
+    display:block;font-family:var(--f-mincho);font-weight:500;
+    font-size:1.05rem;letter-spacing:0.18em;color:var(--ink-soft);margin-top:14px;
+  }
+  .spec-cat-head .desc{
+    font-family:var(--f-mincho);font-weight:400;
+    font-size:1rem;line-height:2;color:var(--ink-soft);max-width:440px;margin:14px 0 0;
+  }
+  .spec-cat-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+  .spec-cat-list li{
+    display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center;
+    padding:22px 4px;border-top:1px solid var(--rule);
+    font-family:var(--f-mincho);font-size:1.4rem;font-weight:400;color:var(--ink);
+    transition:background .25s,padding-left .35s;
+  }
+  .spec-cat-list li:last-child{border-bottom:1px solid var(--rule)}
+  .spec-cat-list li:hover{padding-left:14px;background:rgba(90,122,90,.04)}
+  .spec-cat-list .no{font-family:var(--f-mono);font-size:11px;letter-spacing:0.24em;color:var(--accent)}
+  .spec-cat-list .arr{font-family:var(--f-mono);font-size:13px;color:var(--ink-soft);opacity:0;transition:opacity .25s,transform .25s}
+  .spec-cat-list li:hover .arr{opacity:1;transform:translateX(4px)}
+
+  /* Image slot — looks intentional even when empty */
+  .spec-cat-img{
+    position:relative;background:var(--bg-paper);
+    background-size:cover;background-position:center;
+    min-height:480px;overflow:hidden;
+  }
+  .spec-cat-img[data-empty]{
+    background:
+      repeating-linear-gradient(135deg, rgba(31,29,24,0.04) 0 2px, transparent 2px 24px),
+      var(--bg-paper);
+  }
+  .spec-cat-img[data-empty]::before{
+    content:'';position:absolute;inset:24px;
+    border:1px dashed rgba(31,29,24,0.18);pointer-events:none;
+  }
+  .spec-cat-img .slot-meta{
+    position:absolute;top:36px;left:36px;
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.26em;color:var(--ink-soft);
+    display:flex;align-items:center;gap:10px;
+  }
+  .spec-cat-img .slot-meta::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%}
+  .spec-cat-img .slot-corner{
+    position:absolute;bottom:36px;right:36px;
+    font-family:var(--f-mono);font-size:10px;letter-spacing:0.24em;color:var(--ink-soft);opacity:.65;
+  }
+  .spec-cat-img .slot-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;
+    font-family:var(--f-mincho);color:var(--ink-soft);
+  }
+  .spec-cat-img .slot-center .sym{
+    width:48px;height:48px;border:1px solid var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;font-family:var(--f-serif);font-size:1.6rem;font-style:italic;color:var(--ink-soft);
+    opacity:.55;
+  }
+  .spec-cat-img .slot-center .txt{font-size:13px;letter-spacing:0.14em;opacity:.7}
+
+  @media (max-width:880px){
+    .spec{padding:88px 0 80px}
+    .spec-lead{grid-template-columns:1fr;gap:32px;margin-bottom:64px;padding-bottom:36px;align-items:flex-start}
+    .spec-lead-stat{text-align:left}
+    .spec-lead-stat .num{justify-content:flex-start}
+    .spec-cat{grid-template-columns:1fr;min-height:auto}
+    .spec-cat.alt > .spec-cat-info{order:2;border-left:0}
+    .spec-cat.alt > .spec-cat-img{order:1}
+    .spec-cat-info,.spec-cat.alt .spec-cat-info{
+      padding:40px 24px;border-right:0;border-left:0;gap:32px;
+    }
+    .spec-cat-img{min-height:280px;border-top:1px solid var(--rule)}
+    .spec-cat-img .slot-meta,.spec-cat-img .slot-corner{font-size:9.5px;top:20px;left:20px}
+    .spec-cat-img .slot-corner{top:auto;left:auto;bottom:20px;right:20px}
+    .spec-cat-list li{padding:18px 4px;font-size:1.18rem}
+    .spec-cat-list li:hover{padding-left:4px}
+    .spec-cat-head h3{font-size:2.6rem}
+    .spec-cat-head h3 small{font-size:.95rem;margin-top:10px}
+  }
+
+  /* ============ §05 EQUIPMENT ============ */
+  .eq{padding:140px 0 120px;background:var(--bg-paper)}
+  .eq-lead{margin-left:160px;max-width:640px;font-size:14px;line-height:2;color:var(--ink-soft);margin-bottom:56px}
+  .eq-rows{border-top:1px solid var(--ink)}
+  .eq-row{
+    display:grid;grid-template-columns:80px 1.1fr 2fr 1.4fr;gap:28px;
+    padding:36px 0;border-bottom:1px solid var(--rule);
+    align-items:center;
+    transition:background .25s;
+  }
+  .eq-row:hover{background:rgba(90,122,90,.04)}
+  .eq-row .lab{font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.25em;color:var(--accent);padding-left:8px}
+  .eq-row .name .en{font-family:var(--f-serif);font-size:1.85rem;font-weight:400;color:var(--ink);line-height:1}
+  .eq-row .name .jp{margin-top:8px;font-size:12px;letter-spacing:0.12em;color:var(--ink-soft)}
+  .eq-row .desc{font-size:14px;line-height:1.95;color:var(--ink-soft)}
+  .eq-row .img{
+    height:140px;background-size:cover;background-position:center;
+    position:relative;
+  }
+  .eq-row .img::after{
+    content:attr(data-fig);position:absolute;bottom:8px;right:8px;
+    font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.2em;
+    background:var(--bg-main);padding:3px 7px;color:var(--ink-soft);
+  }
+  @media (max-width:880px){
+    .eq-lead{margin-left:0;margin-bottom:36px}
+    .eq-row{grid-template-columns:50px 1fr;gap:14px;padding:24px 0;row-gap:8px}
+    .eq-row .desc,.eq-row .img{grid-column:1/-1;margin-top:8px}
+    .eq-row .lab{padding-left:0;font-size:9.5px}
+  }
+
+  /* ============ §06 ACCESSORIES ============ */
+  .ac{padding:140px 0 120px;background:var(--bg-main)}
+  .ac-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);background:var(--bg-paper)}
+  .ac-cell{
+    padding:48px 30px;min-height:240px;
+    border-right:1px solid var(--rule);
+    display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+    transition:background .25s;
+  }
+  .ac-cell:last-child{border-right:0}
+  .ac-cell:hover{background:rgba(201,163,107,.07)}
+  .ac-cell .lab{font-family:var(--f-mono);font-size:10px;letter-spacing:0.25em;color:var(--accent)}
+  .ac-cell .name{font-family:var(--f-serif);font-size:1.55rem;font-weight:400;color:var(--ink);line-height:1.2}
+  .ac-cell .jp{font-size:12px;color:var(--ink-soft);letter-spacing:0.1em;margin-top:6px}
+  @media (max-width:880px){
+    .ac-grid{grid-template-columns:repeat(2,1fr)}
+    .ac-cell{min-height:180px;padding:30px 20px}
+    .ac-cell:nth-child(2n){border-right:0}
+    .ac-cell:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  }
+
+  /* ============ §07 PRICE ============ */
+  .price{padding:140px 0 120px;background:var(--bg-paper)}
+  .price-lead{margin-left:160px;max-width:660px;margin-bottom:56px;font-size:14px;line-height:2;color:var(--ink-soft)}
+  .price-grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink);background:var(--bg-main)}
+  .price-cell{
+    padding:48px 24px 56px;border-right:1px solid var(--rule);
+    display:flex;flex-direction:column;gap:24px;position:relative;
+    transition:background .3s;
+  }
+  .price-cell:last-child{border-right:0}
+  .price-cell:hover{background:var(--bg-paper)}
+  .price-cell.featured{background:#1f1d18;color:#fff}
+  .price-cell.featured .plan{color:var(--accent-warm)}
+  .price-cell.featured .tsubo{color:#fff}
+  .price-cell.featured .total{color:rgba(255,255,255,0.55)}
+  .price-cell.featured .yen{color:#fff}
+  .price-cell.featured::before{
+    content:'RECOMMENDED';position:absolute;top:14px;right:14px;
+    font-family:var(--f-mono);font-size:9px;letter-spacing:0.25em;color:var(--accent-warm);
+  }
+  .price-cell .plan{font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.28em;color:var(--accent)}
+  .price-cell .tsubo{display:flex;align-items:baseline;gap:6px;color:var(--ink)}
+  .price-cell .tsubo .n{font-family:var(--f-serif);font-size:5rem;font-weight:400;line-height:.85;letter-spacing:-0.02em}
+  .price-cell .tsubo .u{font-family:var(--f-mincho);font-size:1.2rem}
+  .price-cell .div{height:1px;background:var(--rule)}
+  .price-cell.featured .div{background:rgba(255,255,255,.18)}
+  .price-cell .total{font-family:var(--f-mono);font-size:9.5px;letter-spacing:0.25em;color:var(--ink-soft)}
+  .price-cell .yen{font-family:var(--f-serif);font-size:1.7rem;color:var(--ink);letter-spacing:0.04em}
+  .price-cell .yen .x{color:var(--accent-warm);font-weight:500;letter-spacing:0.08em;margin-right:4px}
+  .price-notes{margin-top:32px;font-size:12px;line-height:2;color:var(--ink-soft)}
+  .price-notes p{margin:0;padding-left:1.4em;position:relative}
+  .price-notes p::before{content:'※';position:absolute;left:0;color:var(--accent)}
+  .price-cta{
+    margin-top:40px;display:inline-flex;align-items:center;gap:14px;
+    padding:18px 28px;border:1px solid var(--ink);background:var(--bg-main);
+    font-family:var(--f-jp);font-size:14px;letter-spacing:0.08em;
+    transition:background .25s,color .25s;
+  }
+  .price-cta:hover{background:var(--ink);color:#fff}
+  .price-cta .arr{font-family:var(--f-mono);transition:transform .25s}
+  .price-cta:hover .arr{transform:translateX(4px)}
+
+  @media (max-width:880px){
+    .price-lead{margin-left:0}
+    .price-grid{grid-template-columns:1fr}
+    .price-cell{border-right:0;border-bottom:1px solid var(--rule);padding:32px 24px}
+    .price-cell:last-child{border-bottom:0}
+  }
+
+  /* ============ §08 GUARANTEE ============ */
+  .gua{padding:140px 0 120px;background:var(--bg-deep);color:#fff}
+  .gua .section-head .num{color:var(--accent-warm)}
+  .gua .section-head .num::after{background:#fff}
+  .gua .section-head h2{color:#fff}
+  .gua .section-head .jp{color:rgba(255,255,255,0.55)}
+  .gua-table{border-top:1px solid rgba(255,255,255,0.25)}
+  .gua-row{
+    display:grid;grid-template-columns:80px 280px 1fr 140px;gap:32px;
+    padding:30px 0;align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    transition:background .25s;
+  }
+  .gua-row:hover{background:rgba(255,255,255,0.02)}
+  .gua-row .no{font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.28em;color:var(--accent-warm)}
+  .gua-row .name .en{font-family:var(--f-serif);font-size:1.6rem;font-weight:400;color:#fff;line-height:1}
+  .gua-row .name .jp{font-size:11.5px;letter-spacing:0.12em;color:rgba(255,255,255,0.55);margin-top:6px}
+  .gua-bar{height:3px;background:rgba(255,255,255,0.1);position:relative;overflow:hidden}
+  .gua-bar > i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-warm);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+  .gua-bar.fill > i{width:var(--w)}
+  .gua-row .yr{text-align:right}
+  .gua-row .yr .n{font-family:var(--f-serif);font-size:2.6rem;font-weight:400;color:#fff;line-height:1;letter-spacing:-0.01em}
+  .gua-row .yr .u{font-size:11px;color:rgba(255,255,255,0.55);margin-left:6px}
+  .gua-row .yr .full{font-family:var(--f-mono);font-size:11px;letter-spacing:0.2em;color:var(--accent-warm)}
+  @media (max-width:880px){
+    .gua-row{grid-template-columns:50px 1fr 90px;gap:14px}
+    .gua-bar{display:none}
+    .gua-row .yr .n{font-size:1.8rem}
+  }
+
+  /* ============ §09 DESIGN ============ */
+  .des{padding:140px 0 120px;background:var(--bg-main)}
+  .des-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .des-card{display:flex;flex-direction:column;gap:14px;cursor:pointer}
+  .des-card .img{
+    aspect-ratio:3/4;background-size:cover;background-position:center;
+    position:relative;overflow:hidden;
+    transition:transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .des-card:hover .img{transform:scale(1.02)}
+  .des-card .img::before{
+    content:attr(data-lab);position:absolute;top:14px;left:14px;
+    background:var(--bg-main);padding:5px 11px;
+    font-family:var(--f-mono);font-size:10px;letter-spacing:0.2em;color:var(--ink-soft);
+  }
+  .des-card .en{font-family:var(--f-serif);font-size:1.8rem;font-weight:400;color:var(--ink);line-height:1.1;margin-top:8px}
+  .des-card .jp{font-size:11.5px;letter-spacing:0.15em;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+  .des-card .desc{font-size:13px;line-height:1.95;color:var(--ink-soft);margin-top:8px}
+  @media (max-width:880px){.des-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ============ §10 CONTACT ============ */
+  .ct{padding:140px 0 120px;background:var(--bg-paper);position:relative;overflow:hidden}
+  .ct::before{
+    content:'CONTACT';position:absolute;
+    right:-30px;top:30px;
+    font-family:var(--f-serif);font-size:clamp(14rem,28vw,28rem);
+    line-height:.85;color:rgba(31,29,24,0.04);
+    letter-spacing:-0.02em;font-style:italic;pointer-events:none;
+  }
+  .ct-card{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;
+    align-items:center;background:var(--bg-main);
+    border:1px solid var(--ink);padding:72px;
+  }
+  .ct-card .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.25em;color:var(--accent);
+    background:rgba(90,122,90,.1);padding:7px 14px;
+  }
+  .ct-card .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--line);box-shadow:0 0 0 3px rgba(6,199,85,.25);animation:pulse 1.6s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 3px rgba(6,199,85,.25)}70%{box-shadow:0 0 0 9px rgba(6,199,85,0)}100%{box-shadow:0 0 0 3px rgba(6,199,85,0)}}
+  .ct-card h2{margin:24px 0 0;font-family:var(--f-mincho);font-weight:500;font-size:clamp(2rem,3.6vw,3rem);line-height:1.25;color:var(--ink);letter-spacing:0.04em}
+  .ct-card h2 b{color:var(--accent);font-weight:500}
+  .ct-card p{margin:24px 0 0;font-size:14px;line-height:2;color:var(--ink-soft);max-width:420px}
+  .ct-meta{display:flex;gap:22px;margin-top:28px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.18em;color:var(--ink-soft)}
+  .ct-meta span::before{content:'✓';color:var(--accent);margin-right:6px}
+  .ct-actions{display:flex;flex-direction:column;gap:14px}
+  .btn-line{
+    background:var(--line);color:#fff;padding:24px 28px;
+    border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:14px;
+    font-size:17px;font-weight:700;letter-spacing:0.08em;
+    box-shadow:0 14px 36px rgba(6,199,85,0.32);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .btn-line:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(6,199,85,0.42)}
+  .btn-line svg{flex-shrink:0}
+  .btn-sub{
+    background:var(--bg-main);border:1px solid var(--ink);
+    padding:20px 26px;display:inline-flex;align-items:center;justify-content:space-between;
+    font-size:14px;letter-spacing:0.08em;
+    transition:background .25s,color .25s;
+  }
+  .btn-sub:hover{background:var(--ink);color:#fff}
+  .btn-sub .arr{font-family:var(--f-mono);transition:transform .25s}
+  .btn-sub:hover .arr{transform:translateX(4px)}
+  .ct-tel{margin-top:6px;text-align:center;font-family:var(--f-mono);font-size:10px;letter-spacing:0.22em;color:var(--ink-soft)}
+  @media (max-width:880px){
+    .ct-card{grid-template-columns:1fr;padding:40px 28px;gap:36px}
+  }
+
+  /* ============ LINEUP ============ */
+  .lineup{padding:120px 0;background:var(--bg-main);border-top:1px solid var(--rule)}
+  .lineup-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:48px;flex-wrap:wrap;gap:14px}
+  .lineup-head .lab{font-family:var(--f-mono);font-size:11px;letter-spacing:0.3em;color:var(--accent)}
+  .lineup-head h3{margin:0;font-family:var(--f-serif);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:400;color:var(--ink)}
+  .lineup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .lineup-link{
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:36px 28px;min-height:200px;
+    border-right:1px solid var(--rule);
+    transition:background .3s;
+  }
+  .lineup-link:last-child{border-right:0}
+  .lineup-link:hover{background:var(--bg-paper)}
+  .lineup-link .code{font-family:var(--f-mono);font-size:10px;letter-spacing:0.25em;color:var(--accent);margin-bottom:14px}
+  .lineup-link .name{font-family:var(--f-serif);font-size:2rem;font-weight:400;color:var(--ink);line-height:1.05}
+  .lineup-link .sub{font-size:11.5px;letter-spacing:0.12em;color:var(--ink-soft);margin-top:8px}
+  .lineup-link .arr{margin-top:auto;font-family:var(--f-mono);font-size:13px;letter-spacing:0.1em;color:var(--ink-soft);transition:color .25s,transform .25s;display:inline-block}
+  .lineup-link:hover .arr{color:var(--accent);transform:translateX(4px)}
+  @media (max-width:880px){.lineup-grid{grid-template-columns:repeat(2,1fr)} .lineup-link{min-height:160px} .lineup-link:nth-child(2n){border-right:0} .lineup-link:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--bg-deep);color:rgba(255,255,255,0.55);
+    padding:48px 56px;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;
+    font-family:var(--f-mono);font-size:11px;letter-spacing:0.18em;
+  }
+  footer .logo{font-family:var(--f-serif);font-size:1.4rem;letter-spacing:0.08em;color:#fff}
+  footer .center{text-align:center}
+  footer .links{display:flex;justify-content:flex-end;gap:24px}
+  footer .links a:hover{color:var(--accent-warm)}
+  @media (max-width:768px){
+    footer{grid-template-columns:1fr;text-align:center;padding:32px 24px 110px;gap:18px}
+    footer .links{justify-content:center;flex-wrap:wrap;gap:16px}
+  }
+
+  /* ============ MOBILE OVERHAUL (≤640px) ============ */
+  @media (max-width:640px){
+    body{font-size:15px;line-height:1.8}
+
+    /* ---- NAV ---- */
+    .nav{padding:12px 16px;font-size:10px;letter-spacing:0.15em}
+    .nav-left{gap:10px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+    /* ---- shared ---- */
+    .wrap{padding:0 20px}
+    section{scroll-margin-top:60px}
+    .section-head{margin-bottom:36px;gap:10px}
+    .section-head .num{font-size:10px}
+    .section-head h2{font-size:2.4rem;line-height:1.05}
+    .section-head .jp{margin-top:8px;font-size:11.5px}
+
+    /* ---- §01 HERO ---- */
+    .hero{padding:78px 20px 32px;min-height:auto}
+    .hero-rule-top{top:60px;left:20px;right:20px;padding-top:10px;font-size:8.5px;letter-spacing:0.2em}
+    .hero-rule-top span:nth-child(2){display:none}
+    .hero-product{font-size:9.5px;letter-spacing:0.22em;margin-bottom:18px}
+    .hero-zeh{font-size:7.5rem;letter-spacing:-0.03em}
+    .hero-tag{font-size:1.25rem;margin-top:22px;letter-spacing:0.04em;line-height:1.55}
+    .hero-sub{font-size:13px;line-height:1.85;margin-top:12px}
+    .hero-figs{margin-top:36px;grid-template-columns:repeat(2,1fr)}
+    .hero-fig{padding:18px 14px 6px}
+    .hero-fig:nth-child(odd){border-right:1px solid rgba(255,255,255,0.12)}
+    .hero-fig:nth-child(even){border-right:0}
+    .hero-fig:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,0.12)}
+    .hero-fig .lab{font-size:8.5px;letter-spacing:0.2em;margin-bottom:8px}
+    .hero-fig .num{font-size:3rem}
+    .hero-fig .unit{font-size:10px}
+    .hero-fig .jp{font-size:10.5px;margin-top:6px;letter-spacing:0.06em}
+    .hero-foot{margin-top:22px;font-size:9px}
+    .hero-foot .note{font-size:10.5px;line-height:1.7}
+    .hero-foot .scroll{display:none}
+
+    /* ---- §02 CONCEPT ---- */
+    .concept{padding:80px 0 72px}
+    .concept-lead{font-size:1rem;line-height:1.95;margin-bottom:36px}
+    .concept-card{padding:32px 22px 36px}
+    .concept-card .num{font-size:9.5px;letter-spacing:0.22em;margin-bottom:22px}
+    .concept-card .num::after{width:24px}
+    .concept-card .icon{margin-bottom:22px}
+    .concept-card .icon svg{width:36px;height:36px}
+    .concept-card h3{font-size:1.4rem;margin-bottom:14px;line-height:1.4}
+    .concept-card p{font-size:13.5px;line-height:1.9}
+
+    /* ---- §03 GALLERY (edge-bleed horizontal scroll) ---- */
+    .gallery{padding:72px 0 68px}
+    .gallery-track{gap:10px;padding:0 20px 16px;scroll-padding-left:20px}
+    .gallery-item.lg{width:82vw}
+    .gallery-item.sm{width:60vw}
+    .gallery-item .lab{font-size:8.5px;padding:4px 8px;top:10px;left:10px}
+    .gallery-foot{padding:0 20px;font-size:9px;letter-spacing:0.2em}
+
+    /* ---- §04 SPEC ---- */
+    .spec{padding:72px 0 68px}
+    .spec::before{font-size:9rem;top:48px}
+    .spec-lead{margin-bottom:48px;padding-bottom:28px;gap:24px}
+    .spec-lead-copy{font-size:1rem;line-height:1.95}
+    .spec-lead-stat .lab{font-size:9.5px;letter-spacing:0.22em;margin-bottom:10px}
+    .spec-lead-stat .num{font-size:6rem;gap:10px}
+    .spec-lead-stat .num small{font-size:.95rem}
+    .spec-cat-head h3{font-size:2.2rem}
+    .spec-cat-head h3 small{font-size:.9rem;margin-top:8px;letter-spacing:0.14em}
+    .spec-cat-head .desc{font-size:.95rem;line-height:1.9;margin-top:10px}
+    .spec-cat-head .meta{font-size:9px;letter-spacing:0.22em}
+    .spec-cat-head .meta i{margin:0 12px}
+    .spec-cat-list li{font-size:1.05rem;grid-template-columns:44px 1fr auto;gap:14px;padding:16px 4px}
+    .spec-cat-list .no{font-size:9.5px;letter-spacing:0.2em}
+    .spec-cat-info,.spec-cat.alt .spec-cat-info{padding:32px 20px;gap:24px}
+    .spec-cat-img{min-height:220px}
+    .spec-cat-img .slot-meta{top:16px;left:16px;font-size:9px;letter-spacing:0.22em}
+    .spec-cat-img .slot-corner{bottom:16px;right:16px;font-size:8.5px;letter-spacing:0.2em}
+    .spec-cat-img .slot-center .sym{width:38px;height:38px;font-size:1.25rem}
+    .spec-cat-img .slot-center .txt{font-size:11.5px;letter-spacing:0.12em}
+
+    /* ---- §05 EQUIPMENT (stacked, image full-width below) ---- */
+    .eq{padding:72px 0 68px}
+    .eq-lead{font-size:13.5px;line-height:1.9;margin-bottom:28px}
+    .eq-rows{border-top-width:1px}
+    .eq-row{grid-template-columns:48px 1fr;gap:10px 14px;padding:20px 0 22px}
+    .eq-row .lab{padding-left:0;font-size:9px;letter-spacing:0.2em;align-self:start;padding-top:4px}
+    .eq-row .name .en{font-size:1.5rem}
+    .eq-row .name .jp{font-size:11px;margin-top:5px}
+    .eq-row .desc{grid-column:1/-1;margin-top:6px;font-size:13px;line-height:1.85}
+    .eq-row .img{grid-column:1/-1;margin-top:12px;height:200px}
+    .eq-row .img::after{font-size:8.5px;bottom:6px;right:6px;padding:2px 6px}
+
+    /* ---- §06 ACCESSORIES (2x2 tighter) ---- */
+    .ac{padding:72px 0 68px}
+    .ac-cell{min-height:148px;padding:22px 16px;gap:14px}
+    .ac-cell .lab{font-size:9px}
+    .ac-cell .name{font-size:1.25rem;line-height:1.2}
+    .ac-cell .jp{font-size:11px;margin-top:5px}
+
+    /* ---- §07 PRICE (stacked, larger numbers, RECOMMENDED badge inline) ---- */
+    .price{padding:72px 0 68px}
+    .price-lead{font-size:13.5px;line-height:1.9;margin-bottom:28px}
+    .price-grid{grid-template-columns:1fr}
+    .price-cell{flex-direction:row;align-items:center;justify-content:space-between;
+                padding:24px 20px;gap:18px;
+                border-right:0;border-bottom:1px solid var(--rule)}
+    .price-cell:last-child{border-bottom:0}
+    .price-cell .plan{flex:0 0 64px;font-size:9.5px;letter-spacing:0.22em;margin:0}
+    .price-cell .tsubo{margin:0;flex:0 0 auto}
+    .price-cell .tsubo .n{font-size:3rem}
+    .price-cell .tsubo .u{font-size:1rem}
+    .price-cell .div{display:none}
+    .price-cell > div:last-child{flex:1;text-align:right;min-width:0}
+    .price-cell .total{font-size:8.5px;letter-spacing:0.2em}
+    .price-cell .yen{font-size:1.15rem;margin-top:4px;display:block;letter-spacing:0.02em}
+    .price-cell.featured::before{
+      position:static;display:inline-block;margin-bottom:6px;
+      font-size:8.5px;letter-spacing:0.22em;
+      background:var(--accent-warm);color:#1a1a1a;
+      padding:2px 8px;
+    }
+    .price-cell.featured{flex-wrap:wrap;padding-top:18px}
+    .price-cell.featured::before{flex-basis:100%}
+    .price-notes{margin-top:24px;font-size:11.5px;line-height:1.95}
+    .price-cta{margin-top:28px;width:100%;justify-content:center;padding:18px 22px;font-size:13.5px}
+
+    /* ---- §08 GUARANTEE (3-col, bar hidden) ---- */
+    .gua{padding:72px 0 68px}
+    .gua-row{grid-template-columns:44px 1fr 78px;gap:12px;padding:22px 0}
+    .gua-row .no{font-size:9px;letter-spacing:0.22em}
+    .gua-bar{display:none}
+    .gua-row .name .en{font-size:1.3rem}
+    .gua-row .name .jp{font-size:10.5px;margin-top:4px}
+    .gua-row .yr .n{font-size:1.9rem}
+    .gua-row .yr .u{font-size:10px;margin-left:3px}
+    .gua-row .yr .full{font-size:9.5px;letter-spacing:0.15em}
+
+    /* ---- §09 DESIGN (single column for clarity) ---- */
+    .des{padding:72px 0 68px}
+    .des-grid{grid-template-columns:1fr;gap:36px}
+    .des-card .img{aspect-ratio:4/3}
+    .des-card .en{font-size:1.55rem;margin-top:10px}
+    .des-card .jp{font-size:10.5px;letter-spacing:0.18em}
+    .des-card .desc{font-size:13px;line-height:1.85}
+
+    /* ---- §10 CONTACT ---- */
+    .ct{padding:72px 0 68px}
+    .ct::before{font-size:11rem;top:24px;right:-20px}
+    .ct-card{padding:32px 22px;gap:28px}
+    .ct-card h2{font-size:1.7rem;line-height:1.35;margin-top:18px}
+    .ct-card p{font-size:13.5px;line-height:1.9;margin-top:18px}
+    .ct-meta{gap:12px 18px;flex-wrap:wrap;margin-top:20px;font-size:9.5px;letter-spacing:0.15em}
+    .btn-line{padding:20px 22px;font-size:15.5px;letter-spacing:0.06em;gap:10px;border-radius:8px}
+    .btn-sub{padding:18px 20px;font-size:13px}
+    .ct-tel{font-size:9.5px;letter-spacing:0.2em}
+
+    /* ---- LINEUP ---- */
+    .lineup{padding:72px 0 96px}
+    .lineup-head{margin-bottom:28px}
+    .lineup-head h3{font-size:1.6rem}
+    .lineup-link{padding:24px 18px;min-height:128px}
+    .lineup-link .name{font-size:1.45rem}
+    .lineup-link .code{font-size:9px;letter-spacing:0.22em;margin-bottom:10px}
+    .lineup-link .sub{font-size:10.5px}
+    .lineup-link .arr{font-size:11.5px}
+
+    /* ---- FOOTER ---- */
+    footer{font-size:10px;letter-spacing:0.15em;padding-bottom:110px}
+    footer .logo{font-size:1.2rem}
+  }
+
+  /* very small screens */
+  @media (max-width:380px){
+    .hero-zeh{font-size:6rem}
+    .hero-tag{font-size:1.1rem}
+    .section-head h2{font-size:2rem}
+    .price-cell .tsubo .n{font-size:2.5rem}
+    .gua-row{grid-template-columns:40px 1fr 64px}
+    .gua-row .yr .n{font-size:1.6rem}
+  }
+
+  /* ============ STICKY MOBILE CTA BAR ============ */
+  .m-cta{
+    display:none;
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(245,241,232,0.96);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--rule);
+    gap:8px;
+  }
+  .m-cta a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 8px;font-family:var(--f-jp);font-size:13.5px;font-weight:500;
+    letter-spacing:0.04em;border-radius:6px;
+  }
+  .m-cta .b-line{background:var(--line);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(6,199,85,.3)}
+  .m-cta .b-line svg{flex-shrink:0}
+  .m-cta .b-doc{background:var(--bg-deep);color:#fff}
+  .m-cta .b-doc .arr{font-family:var(--f-mono);font-size:14px}
+  @media (max-width:640px){.m-cta{display:flex}}
+
+  /* ============ MOBILE NAV DRAWER ============ */
+  .nav-burger{position:relative;z-index:60;padding:6px;margin:-6px}
+  .nav-drawer{
+    display:none;
+    position:fixed;inset:0;z-index:55;
+    background:rgba(26,26,26,0.97);backdrop-filter:blur(12px);
+    color:#fff;padding:84px 28px 32px;
+    flex-direction:column;gap:4px;
+  }
+  .nav-drawer.open{display:flex}
+  .nav-drawer a{
+    padding:18px 4px;border-bottom:1px solid rgba(255,255,255,0.08);
+    font-family:var(--f-serif);font-size:2rem;font-weight:400;letter-spacing:0.02em;
+    display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .nav-drawer a small{font-family:var(--f-mono);font-size:10px;letter-spacing:0.22em;color:rgba(255,255,255,0.45)}
+  .nav-drawer .foot{
+    margin-top:auto;padding-top:24px;
+    font-family:var(--f-mono);font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);
+  }
+  body.nav-open{overflow:hidden}
+  body.nav-open .nav-burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  body.nav-open .nav-burger span:nth-child(2){opacity:0}
+  body.nav-open .nav-burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  .nav-burger span{transition:transform .3s,opacity .3s}
+
+  /* ============ Reveal ============ */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+</style>
+</head>
+<body>
+
+<!-- ====================== NAV ====================== -->
+<nav class="nav on-dark" id="nav">
+  <div class="nav-left">
+    <span class="nav-dot"></span>
+    SUMIKA.LTD&nbsp;&nbsp;DOC · ZEH-01
+  </div>
+  <div class="nav-links">
+    <a href="#concept">CONCEPT</a>
+    <a href="#spec">SPEC</a>
+    <a href="#equipment">EQUIPMENT</a>
+    <a href="#price">PRICE</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="メニュー"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Mobile drawer -->
+<aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <a href="#concept"><span>Concept</span><small>§ 02</small></a>
+  <a href="#gallery"><span>Gallery</span><small>§ 03</small></a>
+  <a href="#spec"><span>Spec</span><small>§ 04</small></a>
+  <a href="#equipment"><span>Equipment</span><small>§ 05</small></a>
+  <a href="#price"><span>Price</span><small>§ 07</small></a>
+  <a href="#guarantee"><span>Guarantee</span><small>§ 08</small></a>
+  <a href="#design"><span>Design</span><small>§ 09</small></a>
+  <a href="#contact"><span>Contact</span><small>§ 10</small></a>
+  <div class="foot">SUMIKA.LTD · AKITA / MIYAGI · 2026</div>
+</aside>
+
+<!-- Sticky mobile CTA -->
+<div class="m-cta">
+  <a class="b-doc" href="#contact"><span>資料請求</span><span class="arr">→</span></a>
+  <a class="b-line" href="#contact">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.8 10 9.6.4.1.9.3 1.1.6.1.3.1.8 0 1.1l-.2 1c0 .3-.2 1.2 1.1.6 1.3-.5 6.9-4.1 9.4-7C22.6 14.4 24 12.5 24 10.3"/></svg>
+    LINEで相談
+  </a>
+</div>
+
+<!-- ====================== §01 HERO ====================== -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="hero-photo"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-rule-top">
+    <span>SUMIKA.LTD&nbsp;&nbsp;DOC · ZEH-01 / 2026</span>
+    <span>FUTURE STANDARD · BY SUMIKA</span>
+    <span>AKITA ⌁ MIYAGI</span>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-product">PRODUCT · 001 / <b>HIGH-PERFORMANCE HOUSING</b></div>
+    <h1 class="hero-zeh">ZEH</h1>
+    <div class="hero-tag">未来基準の、ちょうどいい。</div>
+    <p class="hero-sub">
+      ゼロエネルギー住宅という、これからの標準。<br/>
+      <em>環境性能と、長期の経済性を両立する。</em>
+    </p>
+
+    <div class="hero-figs">
+      <div class="hero-fig">
+        <div class="lab">FIG.01 · <b>INSULATION GRADE</b></div>
+        <div class="val"><span class="num">6</span></div>
+        <div class="jp">断熱等級</div>
+      </div>
+      <div class="hero-fig">
+        <div class="lab">FIG.02 · <b>UA VALUE</b></div>
+        <div class="val"><span class="num">0.35</span><span class="unit">W/㎡·K</span></div>
+        <div class="jp">UA値</div>
+      </div>
+      <div class="hero-fig">
+        <div class="lab">FIG.03 · <b>AIRTIGHTNESS</b></div>
+        <div class="val"><span class="num">0.3</span><span class="unit">cm²/㎡</span></div>
+        <div class="jp">C値</div>
+      </div>
+      <div class="hero-fig">
+        <div class="lab">FIG.04 · <b>SEISMIC GRADE</b></div>
+        <div class="val"><span class="num">3</span><span class="unit">最高等級</span></div>
+        <div class="jp">耐震等級</div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="note">※ 3地域での基準値。秋田・宮城エリア。他地域のクリア基準にも対応可。</div>
+      <div class="scroll">SCROLL TO EXPLORE</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §02 CONCEPT ====================== -->
+<section class="concept" id="concept" data-screen-label="02 Concept">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 02 · CONCEPT</div>
+      <div>
+        <h2>未来基準の、<br/>その意味。</h2>
+        <div class="jp">FUTURE STANDARD · ZEH = NET ZERO ENERGY HOUSE</div>
+      </div>
+    </div>
+
+    <p class="concept-lead reveal">
+      ZEHとは、Net Zero Energy House の略。<br/>
+      家庭で使うエネルギーを、太陽光発電などで賄い、<br/>
+      <em>実質ゼロにする住まい</em>のことです。
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card reveal">
+        <div class="num">01 — Environment</div>
+        <div class="icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="22" cy="22" r="14"/>
+            <path d="M22 8 C 14 16, 14 28, 22 36 M22 8 C 30 16, 30 28, 22 36 M8 22 H36"/>
+          </svg>
+        </div>
+        <h3>環境への、<br/>負担を減らす。</h3>
+        <p>高断熱・高気密の家は、冷暖房に使うエネルギーが少なくて済む。それは、地球環境への小さな配慮の積み重ね。</p>
+      </div>
+
+      <div class="concept-card reveal">
+        <div class="num">02 — Economy</div>
+        <div class="icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 36 L14 24 L22 30 L30 18 L38 22"/>
+            <path d="M30 18 H38 V26"/>
+            <path d="M6 8 V36 H38" stroke-opacity=".3"/>
+          </svg>
+        </div>
+        <h3>光熱費を、<br/>家ごと抑える。</h3>
+        <p>太陽光発電と省エネ設備で、月々の光熱費を大きく削減。住み続けるほど、効果が積み上がる経済性。</p>
+      </div>
+
+      <div class="concept-card reveal">
+        <div class="num">03 — Comfort</div>
+        <div class="icon">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 36 V20 L22 8 L36 20 V36 Z"/>
+            <path d="M16 36 V26 H28 V36"/>
+          </svg>
+        </div>
+        <h3>家族の、<br/>健康と快適。</h3>
+        <p>温度差の少ない室内、新鮮な空気、結露の少ない壁。ヒートショックや健康リスクも、住まいから減らせる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §03 GALLERY ====================== -->
+<section class="gallery" id="gallery" data-screen-label="03 Gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 03 · GALLERY</div>
+      <div>
+        <h2>Gallery.</h2>
+        <div class="jp">施工事例 — 内観 / 外観</div>
+      </div>
+    </div>
+  </div>
+  <div class="gallery-track">
+    <div class="gallery-item lg" style="background-image:url(images/0036.jpg)"><div class="lab">PH.01</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0033.jpg)"><div class="lab">PH.02</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0038.jpg)"><div class="lab">PH.03</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0050.jpg)"><div class="lab">PH.04</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0058.jpg)"><div class="lab">PH.05</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0045.jpg)"><div class="lab">PH.06</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0009.jpg)"><div class="lab">PH.07</div></div>
+    <div class="gallery-item sm" style="background-image:url(images/0001.jpg)"><div class="lab">PH.08</div></div>
+  </div>
+  <div class="gallery-foot">
+    <span>— DRAG TO EXPLORE · 08 PHOTOS</span>
+    <span>01 / 08</span>
+  </div>
+</section>
+
+<!-- ====================== §04 SPECIFICATION ====================== -->
+<section class="spec" id="spec" data-screen-label="04 Specification">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 04 · SPEC</div>
+      <div>
+        <h2>Specification.</h2>
+        <div class="jp">標準仕様 · 16 ITEMS</div>
+      </div>
+    </div>
+
+    <!-- Lead: copy + 11 callout -->
+    <div class="spec-lead reveal">
+      <p class="spec-lead-copy">
+        ZEH住宅としての性能を最大限に引き出すための、<em>11の標準仕様</em>。
+        設計の自由度、性能、設備、保証—4つの軸で、暮らしの質を内側から底上げします。
+      </p>
+      <div class="spec-lead-stat">
+        <div class="lab">— STANDARD INCLUDED</div>
+        <div class="num">11<small>ITEMS</small></div>
+      </div>
+    </div>
+
+    <div class="spec-cats">
+
+      <!-- A · STRUCTURE -->
+      <article class="spec-cat reveal">
+        <div class="spec-cat-info">
+          <div class="spec-cat-head">
+            <div class="meta"><span>A · 03 ITEMS</span><i></i><span>§ 04.1</span></div>
+            <h3>Structure.<small>設計 / 構造</small></h3>
+            <p class="desc">敷地・暮らし方に応じて、間取りを自在に。在来工法の柔軟さと、パッシブ設計の知恵で。</p>
+          </div>
+          <ol class="spec-cat-list">
+            <li><span class="no">01</span><span>自由設計</span><span class="arr">→</span></li>
+            <li><span class="no">02</span><span>パッシブ設計</span><span class="arr">→</span></li>
+            <li><span class="no">03</span><span>在来工法</span><span class="arr">→</span></li>
+          </ol>
+        </div>
+        <div class="spec-cat-img" data-empty>
+          <span class="slot-meta">PHOTO · A — STRUCTURE</span>
+          <span class="slot-corner">TO BE FILLED · 1600×1200</span>
+          <span class="slot-center">
+            <span class="sym">A</span>
+            <span class="txt">設計 / 構造</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- B · PERFORMANCE (image left) -->
+      <article class="spec-cat alt reveal">
+        <div class="spec-cat-info">
+          <div class="spec-cat-head">
+            <div class="meta"><span>B · 03 ITEMS</span><i></i><span>§ 04.2</span></div>
+            <h3>Performance.<small>性能</small></h3>
+            <p class="desc">ZEH水準と長期優良住宅、樹脂サッシ。建物自体の数値性能で、長く快適に。</p>
+          </div>
+          <ol class="spec-cat-list">
+            <li><span class="no">04</span><span>ZEH水準</span><span class="arr">→</span></li>
+            <li><span class="no">05</span><span>長期優良住宅</span><span class="arr">→</span></li>
+            <li><span class="no">06</span><span>樹脂サッシ</span><span class="arr">→</span></li>
+          </ol>
+        </div>
+        <div class="spec-cat-img" data-empty>
+          <span class="slot-meta">PHOTO · B — PERFORMANCE</span>
+          <span class="slot-corner">TO BE FILLED · 1600×1200</span>
+          <span class="slot-center">
+            <span class="sym">B</span>
+            <span class="txt">性能</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- C · SYSTEMS -->
+      <article class="spec-cat reveal">
+        <div class="spec-cat-info">
+          <div class="spec-cat-head">
+            <div class="meta"><span>C · 02 ITEMS</span><i></i><span>§ 04.3</span></div>
+            <h3>Systems.<small>設備 / システム</small></h3>
+            <p class="desc">オール電化と第三種換気で、エネルギー効率と空気の質を両立。</p>
+          </div>
+          <ol class="spec-cat-list">
+            <li><span class="no">07</span><span>オール電化</span><span class="arr">→</span></li>
+            <li><span class="no">08</span><span>第三種換気</span><span class="arr">→</span></li>
+          </ol>
+        </div>
+        <div class="spec-cat-img" data-empty>
+          <span class="slot-meta">PHOTO · C — SYSTEMS</span>
+          <span class="slot-corner">TO BE FILLED · 1600×1200</span>
+          <span class="slot-center">
+            <span class="sym">C</span>
+            <span class="txt">設備 / システム</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- D · ASSURANCE (image left) -->
+      <article class="spec-cat alt reveal">
+        <div class="spec-cat-info">
+          <div class="spec-cat-head">
+            <div class="meta"><span>D · 03 ITEMS</span><i></i><span>§ 04.4</span></div>
+            <h3>Assurance.<small>保証 / アフター</small></h3>
+            <p class="desc">建てたあとも、ずっと一緒に。長期保証と、フラット35S対応の安心。</p>
+          </div>
+          <ol class="spec-cat-list">
+            <li><span class="no">09</span><span>瑕疵担保20年</span><span class="arr">→</span></li>
+            <li><span class="no">10</span><span>アフターサービス</span><span class="arr">→</span></li>
+            <li><span class="no">11</span><span>フラット35S</span><span class="arr">→</span></li>
+          </ol>
+        </div>
+        <div class="spec-cat-img" data-empty>
+          <span class="slot-meta">PHOTO · D — ASSURANCE</span>
+          <span class="slot-corner">TO BE FILLED · 1600×1200</span>
+          <span class="slot-center">
+            <span class="sym">D</span>
+            <span class="txt">保証 / アフター</span>
+          </span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §05 EQUIPMENT ====================== -->
+<section class="eq" id="equipment" data-screen-label="05 Equipment">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 05 · EQUIPMENT</div>
+      <div>
+        <h2>Equipment.</h2>
+        <div class="jp">標準仕様 — 5 ITEMS</div>
+      </div>
+    </div>
+    <p class="eq-lead reveal">ハイグレードな設備を標準装備。下記5点はすべて追加料金なし。日常のクオリティを静かに底上げします。</p>
+
+    <div class="eq-rows">
+      <div class="eq-row reveal">
+        <div class="lab">E.01</div>
+        <div class="name"><div class="en">High Door</div><div class="jp">ハイドア</div></div>
+        <div class="desc">天井までの開放感。空間を広く見せるハイドアを標準化。</div>
+        <div class="img" data-fig="FIG.E.01" style="background-image:url(images/0013.jpg)"></div>
+      </div>
+      <div class="eq-row reveal">
+        <div class="lab">E.02</div>
+        <div class="name"><div class="en">Vanity</div><div class="jp">洗面</div></div>
+        <div class="desc">造作洗面台でオリジナリティのある水まわり。</div>
+        <div class="img" data-fig="FIG.E.02" style="background-image:url(images/0061.jpg)"></div>
+      </div>
+      <div class="eq-row reveal">
+        <div class="lab">E.03</div>
+        <div class="name"><div class="en">Nano Bubble</div><div class="jp">プラチナノバブル</div></div>
+        <div class="desc">超微細気泡で肌と髪にやさしいシャワーヘッド。</div>
+        <div class="img" data-fig="FIG.E.03" style="background-image:url(images/0016.jpg)"></div>
+      </div>
+      <div class="eq-row reveal">
+        <div class="lab">E.04</div>
+        <div class="name"><div class="en">HRV System</div><div class="jp">熱交換換気</div></div>
+        <div class="desc">第一種換気で熱ロスを最小化。</div>
+        <div class="img" data-fig="FIG.E.04" style="background-image:url(images/0066.jpg)"></div>
+      </div>
+      <div class="eq-row reveal">
+        <div class="lab">E.05</div>
+        <div class="name"><div class="en">Smart Lock</div><div class="jp">玄関電子錠</div></div>
+        <div class="desc">カード・スマホで施解錠。鍵を持たない暮らし。</div>
+        <div class="img" data-fig="FIG.E.05" style="background-image:url(images/0015.jpg)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §06 ACCESSORIES ====================== -->
+<section class="ac" id="accessories" data-screen-label="06 Accessories">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 06 · ACCESSORIES</div>
+      <div>
+        <h2>Accessories.</h2>
+        <div class="jp">標準装備品 — 4 ITEMS</div>
+      </div>
+    </div>
+
+    <div class="ac-grid reveal">
+      <div class="ac-cell">
+        <div class="lab">AC.01</div>
+        <div><div class="name">Indoor Drying Rack</div><div class="jp">屋内物干し</div></div>
+      </div>
+      <div class="ac-cell">
+        <div class="lab">AC.02</div>
+        <div><div class="name">Paper Holder</div><div class="jp">ペーパーホルダー</div></div>
+      </div>
+      <div class="ac-cell">
+        <div class="lab">AC.03</div>
+        <div><div class="name">Cushion Floor</div><div class="jp">クッションフロア</div></div>
+      </div>
+      <div class="ac-cell">
+        <div class="lab">AC.04</div>
+        <div><div class="name">Adjustable Shelf</div><div class="jp">可動棚</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §07 PRICE ====================== -->
+<section class="price" id="price" data-screen-label="07 Price">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 07 · PRICE</div>
+      <div>
+        <h2>Price.</h2>
+        <div class="jp">坪数別価格 · ESTIMATE BASE</div>
+      </div>
+    </div>
+    <p class="price-lead reveal">ZEHは太陽光発電・蓄電池の構成や、活用できる補助金により、トータルコストが大きく変動します。下記は建物本体の参考価格です。</p>
+
+    <div class="price-grid reveal">
+      <div class="price-cell">
+        <div class="plan">PLAN · A</div>
+        <div class="tsubo"><span class="n">30</span><span class="u">坪</span></div>
+        <div class="div"></div>
+        <div>
+          <div class="total">TOTAL (TAX INCL.)</div>
+          <div class="yen"><span class="x">XXX</span>万円〜</div>
+        </div>
+      </div>
+      <div class="price-cell">
+        <div class="plan">PLAN · B</div>
+        <div class="tsubo"><span class="n">35</span><span class="u">坪</span></div>
+        <div class="div"></div>
+        <div>
+          <div class="total">TOTAL (TAX INCL.)</div>
+          <div class="yen"><span class="x">XXX</span>万円〜</div>
+        </div>
+      </div>
+      <div class="price-cell featured">
+        <div class="plan">PLAN · C</div>
+        <div class="tsubo"><span class="n">40</span><span class="u">坪</span></div>
+        <div class="div"></div>
+        <div>
+          <div class="total">TOTAL (TAX INCL.)</div>
+          <div class="yen"><span class="x">XXX</span>万円〜</div>
+        </div>
+      </div>
+      <div class="price-cell">
+        <div class="plan">PLAN · D</div>
+        <div class="tsubo"><span class="n">45</span><span class="u">坪</span></div>
+        <div class="div"></div>
+        <div>
+          <div class="total">TOTAL (TAX INCL.)</div>
+          <div class="yen"><span class="x">XXX</span>万円〜</div>
+        </div>
+      </div>
+      <div class="price-cell">
+        <div class="plan">PLAN · E</div>
+        <div class="tsubo"><span class="n">50</span><span class="u">坪</span></div>
+        <div class="div"></div>
+        <div>
+          <div class="total">TOTAL (TAX INCL.)</div>
+          <div class="yen"><span class="x">XXX</span>万円〜</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODO: 客先①②返信後（CF-01/CF-02）に、XXXを正式価格に差し替え -->
+    <div class="price-notes">
+      <p>XXXには実際の価格が入ります（後日差し替え）。</p>
+      <p>建物本体の参考価格です。太陽光発電・蓄電池・補助金活用により総額は変動します。</p>
+      <p>施工面積（ポーチ等含む）の価格です。</p>
+      <p>施工エリアにより付帯工事が別途かかります。</p>
+      <p>詳しい見積もりはLINEまたはお問い合わせフォームからご相談ください。</p>
+    </div>
+
+    <a class="price-cta" href="#contact">
+      <span>LINEで個別見積もり相談する</span>
+      <span class="arr">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ====================== §08 GUARANTEE ====================== -->
+<section class="gua" id="guarantee" data-screen-label="08 Guarantee">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 08 · GUARANTEE</div>
+      <div>
+        <h2>Guarantee.</h2>
+        <div class="jp">7つの長期保証 · YEARS</div>
+      </div>
+    </div>
+
+    <div class="gua-table">
+      <div class="gua-row reveal">
+        <div class="no">G.01</div>
+        <div class="name"><div class="en">Defect Liability</div><div class="jp">瑕疵担保</div></div>
+        <div class="gua-bar" style="--w:57%"><i></i></div>
+        <div class="yr"><span class="n">20</span><span class="u">年</span></div>
+      </div>
+      <div class="gua-row reveal">
+        <div class="no">G.02</div>
+        <div class="name"><div class="en">Ground</div><div class="jp">地盤保証</div></div>
+        <div class="gua-bar" style="--w:100%"><i></i></div>
+        <div class="yr"><span class="n">35</span><span class="u">年</span></div>
+      </div>
+      <div class="gua-row reveal">
+        <div class="no">G.03</div>
+        <div class="name"><div class="en">Termite</div><div class="jp">シロアリ</div></div>
+        <div class="gua-bar" style="--w:29%"><i></i></div>
+        <div class="yr"><span class="n">10</span><span class="u">年</span></div>
+      </div>
+      <div class="gua-row reveal">
+        <div class="no">G.04</div>
+        <div class="name"><div class="en">Equipment</div><div class="jp">設備保証</div></div>
+        <div class="gua-bar" style="--w:29%"><i></i></div>
+        <div class="yr"><span class="n">10</span><span class="u">年</span></div>
+      </div>
+      <div class="gua-row reveal">
+        <div class="no">G.05</div>
+        <div class="name"><div class="en">Exterior Coat</div><div class="jp">外壁塗膜</div></div>
+        <div class="gua-bar" style="--w:43%"><i></i></div>
+        <div class="yr"><span class="n">15</span><span class="u">年</span></div>
+      </div>
+      <div class="gua-row reveal">
+        <div class="no">G.06</div>
+        <div class="name"><div class="en">Roof</div><div class="jp">屋根穴あき</div></div>
+        <div class="gua-bar" style="--w:71%"><i></i></div>
+        <div class="yr"><span class="n">25</span><span class="u">年</span></div>
+      </div>
+      <div class="gua-row reveal">
+        <div class="no">G.07</div>
+        <div class="name"><div class="en">Construction Ins.</div><div class="jp">工事中保険</div></div>
+        <div class="gua-bar"><i style="width:100%;background:rgba(201,163,107,.4)"></i></div>
+        <div class="yr"><span class="full">FULL COVER</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §09 DESIGN ====================== -->
+<section class="des" id="design" data-screen-label="09 Design">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 09 · DESIGN</div>
+      <div>
+        <h2>Design.</h2>
+        <div class="jp">選べる4つのデザインテーマ</div>
+      </div>
+    </div>
+
+    <div class="des-grid">
+      <div class="des-card reveal">
+        <div class="img" data-lab="D.01" style="background-image:url(images/0033.jpg)"></div>
+        <div class="en">California</div>
+        <div class="jp">CALIFORNIA · カリフォルニア</div>
+        <div class="desc">開放感と自然素材。西海岸の風を感じる家。</div>
+      </div>
+      <div class="des-card reveal">
+        <div class="img" data-lab="D.02" style="background-image:url(images/0036.jpg)"></div>
+        <div class="en">Modern</div>
+        <div class="jp">MODERN · モダン</div>
+        <div class="desc">シンプルで機能的。直線と余白の美学。</div>
+      </div>
+      <div class="des-card reveal">
+        <div class="img" data-lab="D.03" style="background-image:url(images/0050.jpg)"></div>
+        <div class="en">Scandinavian</div>
+        <div class="jp">SCANDINAVIAN · 北欧</div>
+        <div class="desc">明るく温かな木の空間。北欧の暮らしの知恵。</div>
+      </div>
+      <div class="des-card reveal">
+        <div class="img" data-lab="D.04" style="background-image:url(images/0058.jpg)"></div>
+        <div class="en">Japandi</div>
+        <div class="jp">JAPANDI · ジャパンディ</div>
+        <div class="desc">和と北欧の融合。静謐で洗練された住まい。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== §10 CONTACT ====================== -->
+<section class="ct" id="contact" data-screen-label="10 Contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ 10 · CONTACT</div>
+      <div>
+        <h2>Contact.</h2>
+        <div class="jp">お気軽に、ご相談ください</div>
+      </div>
+    </div>
+
+    <div class="ct-card reveal">
+      <div>
+        <span class="badge"><span class="dot"></span>NOW ACCEPTING — 受付中</span>
+        <h2>お気軽に、<br/>ご相談<b>ください</b>。</h2>
+        <p>ZEH住宅に関するご質問・見学予約・資料請求は、LINE公式アカウントから24時間受付中。平均返信時間15分。</p>
+        <div class="ct-meta">
+          <span>24H 受付</span>
+          <span>相談無料</span>
+          <span>平均返信15分</span>
+        </div>
+      </div>
+
+      <div class="ct-actions">
+        <a class="btn-line" href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff">
+            <path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.8 10 9.6.4.1.9.3 1.1.6.1.3.1.8 0 1.1l-.2 1c0 .3-.2 1.2 1.1.6 1.3-.5 6.9-4.1 9.4-7C22.6 14.4 24 12.5 24 10.3"/>
+          </svg>
+          LINEで相談する
+          <span style="font-size:18px">→</span>
+        </a>
+        <a class="btn-sub" href="#"><span>資料請求 / 見学予約</span><span class="arr">→</span></a>
+        <div class="ct-tel">OR · TEL 0120-000-000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== LINEUP ====================== -->
+<section class="lineup" data-screen-label="11 Lineup">
+  <div class="wrap">
+    <div class="lineup-head">
+      <div class="lab">— LINEUP</div>
+      <h3>他のラインナップを見る</h3>
+    </div>
+    <div class="lineup-grid">
+      <a class="lineup-link" href="#">
+        <div>
+          <div class="code">LINE · G1</div>
+          <div class="name">G1</div>
+          <div class="sub">スタンダードライン</div>
+        </div>
+        <span class="arr">VIEW →</span>
+      </a>
+      <a class="lineup-link" href="#">
+        <div>
+          <div class="code">LINE · G2</div>
+          <div class="name">G2</div>
+          <div class="sub">ハイグレードライン</div>
+        </div>
+        <span class="arr">VIEW →</span>
+      </a>
+      <a class="lineup-link" href="#">
+        <div>
+          <div class="code">LINE · COMPACT</div>
+          <div class="name">Compact</div>
+          <div class="sub">コンパクト平屋</div>
+        </div>
+        <span class="arr">VIEW →</span>
+      </a>
+      <a class="lineup-link" href="#">
+        <div>
+          <div class="code">LINE · WITH CAT</div>
+          <div class="name">With Cat</div>
+          <div class="sub">猫と暮らす家</div>
+        </div>
+        <span class="arr">VIEW →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+  <div class="logo">SUMIKA.LTD</div>
+  <div class="center">© 2026 SUMIKA.LTD&nbsp;&nbsp;AKITA / MIYAGI</div>
+  <div class="links">
+    <a href="https://sumika-ltd.co.jp/">← BACK TO MAIN SITE</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        // also fill guarantee bars
+        if (e.target.classList.contains('gua-row')) {
+          const bar = e.target.querySelector('.gua-bar');
+          if (bar) bar.classList.add('fill');
+        }
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav scroll state + dark detection
+  const nav = document.getElementById('nav');
+  const darkSections = document.querySelectorAll('.hero, .gua');
+  function updateNav() {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    let onDark = false;
+    darkSections.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top < 60 && r.bottom > 60) onDark = true;
+    });
+    nav.classList.toggle('on-dark', onDark);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // Mobile drawer
+  const burger = document.getElementById('navBurger');
+  const drawer = document.getElementById('navDrawer');
+  function closeDrawer(){document.body.classList.remove('nav-open');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+  burger.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    document.body.classList.toggle('nav-open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+  // Smooth-scroll for nav links
+  document.querySelectorAll('.nav-links a, .nav-drawer a, .price-cta, .m-cta a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const tgt = document.querySelector(href);
+        if (tgt) {
+          e.preventDefault();
+          window.scrollTo({ top: tgt.offsetTop - 24, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>

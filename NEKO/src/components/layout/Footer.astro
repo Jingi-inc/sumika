@@ -1,0 +1,49 @@
+---
+import { MAIN_SITE_URL } from '../../data/neko';
+const BASE = import.meta.env.BASE_URL;
+---
+<footer class="ft">
+  <div class="ft__wrap">
+    <div class="ft__grid">
+      <div class="ft__brand">
+        <div class="ft__logo">
+          <span class="ft__logo-mark">SUMIKA</span>
+          <span class="ft__logo-sep">／</span>
+          <span class="ft__logo-line">With Cat Line</span>
+        </div>
+        <p class="ft__tag">猫も人も、心地よく暮らせる家。<br/>家族の一員と、毎日をもっと豊かに。</p>
+      </div>
+      <div class="ft__col">
+        <h4>Sitemap</h4>
+        <ul>
+          <li><a href={BASE}>Home</a></li>
+          <li><a href={`${BASE}plan/`}>Plan</a></li>
+          <li><a href={`${BASE}#contact`}>Contact</a></li>
+        </ul>
+      </div>
+      <div class="ft__col">
+        <h4>Lineup</h4>
+        <ul>
+          <li><a href="https://sumika-ltd.co.jp/g1/">G1 · Standard</a></li>
+          <li><a href="https://sumika-ltd.co.jp/g2/">G2 · High-Grade</a></li>
+          <li><a href="https://sumika-ltd.co.jp/zeh/">ZEH</a></li>
+          {/* Compact / With Cat は一旦非表示
+          <li><a href="https://sumika-ltd.co.jp/compact-house/">Compact Line</a></li>
+          <li><span class="ft__current">With Cat Line</span></li>
+          */}
+        </ul>
+      </div>
+      <div class="ft__col">
+        <h4>SUMIKA</h4>
+        <a href={MAIN_SITE_URL} class="ft__back">
+          <span class="ft__back-arr">←</span>
+          <span>Back to SUMIKA Homepage</span>
+        </a>
+      </div>
+    </div>
+    <div class="ft__bottom">
+      <span>© 2026 SUMIKA Co., Ltd.</span>
+      <span>Akita / Miyagi</span>
+    </div>
+  </div>
+</footer>

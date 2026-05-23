@@ -1,0 +1,240 @@
+/* グローバルリセット＋ベース（SUMIKA ZEH LINE） */
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, h1, h2, h3, h4, p, ul, ol, li, figure, figcaption, blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img, picture, video, svg {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--f-jp);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink);
+  background: var(--bg-main);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ペーパー質感（控えめな放射グラデを乗算） */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(31, 29, 24, 0.015) 0, transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(31, 29, 24, 0.015) 0, transparent 60%);
+  mix-blend-mode: multiply;
+}
+
+section {
+  position: relative;
+  z-index: 2;
+}
+
+/* フォーカスリング（アクセシビリティ） */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* スクロールバー非表示ヘルパー（Gallery横スクロール用） */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ============================================================
+   共通レイアウト
+   ============================================================ */
+
+.wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--section-pad-x);
+}
+@media (max-width: 768px) {
+  .wrap {
+    padding: 0 var(--section-pad-x-sm);
+  }
+}
+
+/* ============================================================
+   セクションヘッダ（§番号 + h2 + 和文サブ）
+   ============================================================ */
+
+.sec-head {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 40px;
+  margin-bottom: 80px;
+  align-items: baseline;
+}
+.sec-head .num {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+}
+.sec-head .num::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--ink);
+  margin-top: 14px;
+}
+.sec-head h2 {
+  font-family: var(--f-serif);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+.sec-head .jp {
+  margin-top: 14px;
+  font-family: var(--f-jp);
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+@media (max-width: 768px) {
+  .sec-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .sec-head .num::after { display: none; }
+}
+
+/* ダーク版セクションヘッダ（GUARANTEE 用） */
+.sec-head.is-dark .num { color: var(--accent-warm); }
+.sec-head.is-dark .num::after { background: #fff; }
+.sec-head.is-dark h2 { color: #fff; }
+.sec-head.is-dark .jp { color: rgba(255, 255, 255, 0.55); }
+
+/* =========================================================
+   アニメーション基盤 — 控えめな建築的動き
+   ---------------------------------------------------------
+   単要素リビール:        [data-reveal]
+   子要素を順番にリビール: [data-reveal-stagger]
+   バーを伸ばす:          [data-reveal-bar]（width は inline style で指定）
+   水平線を描画:          [data-reveal-line]
+   ========================================================= */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal-stagger].is-in > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal-stagger].is-in > *:nth-child(1)  { transition-delay:   0ms; }
+[data-reveal-stagger].is-in > *:nth-child(2)  { transition-delay:  70ms; }
+[data-reveal-stagger].is-in > *:nth-child(3)  { transition-delay: 140ms; }
+[data-reveal-stagger].is-in > *:nth-child(4)  { transition-delay: 210ms; }
+[data-reveal-stagger].is-in > *:nth-child(5)  { transition-delay: 280ms; }
+[data-reveal-stagger].is-in > *:nth-child(6)  { transition-delay: 350ms; }
+[data-reveal-stagger].is-in > *:nth-child(7)  { transition-delay: 420ms; }
+[data-reveal-stagger].is-in > *:nth-child(8)  { transition-delay: 490ms; }
+
+/* バー: width はそのまま、scaleX で 0→1。原点 left で左から伸びる */
+[data-reveal-bar] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+[data-reveal-bar].is-in {
+  transform: scaleX(1);
+}
+
+/* 罫線: §アンダーライン等 */
+[data-reveal-line] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.25, 0.8, 0.25, 1) 120ms;
+}
+[data-reveal-line].is-in {
+  transform: scaleX(1);
+}
+
+/* Hero のロード時入場アニメーション */
+@keyframes precisionRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes precisionDrawLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-stagger] > *,
+  [data-reveal-bar],
+  [data-reveal-line] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+  }
+}

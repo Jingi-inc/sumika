@@ -1,0 +1,485 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  PLANS,
+  FEATURES_FOR_CATS,
+  FEATURES_FOR_HUMANS,
+  SPEC,
+  REL_ITEMS,
+  LINE_URL,
+} from '../data/neko';
+
+const BASE = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Plan — 3つの間取り">
+
+  {/* ============ SUBPAGE HEADER ============ */}
+  <div class="subhead" data-screen-label="01 Plan Header">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Plan — 3 Variations</div>
+        <h1>猫の数で、<br /><em>3つの間取り。</em></h1>
+      </div>
+      <div class="meta">
+        <div class="num">02 / 02</div>
+        <div>Three Cat Plans</div>
+        <div class="mute">SUMIKA WITH CAT LINE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lead-block">
+    <div class="wrap">
+      <p>
+        猫の数や、家族構成、ライフスタイルによって最適な間取りは変わります。<br />
+        1匹と暮らすシンプルなプランから、3匹以上の多頭飼いに対応した本格設計まで。<br />
+        あなたと猫たちの暮らしのかたちに合わせて、ベースプランをお選びください。
+      </p>
+    </div>
+  </div>
+
+  {/* ============ PLAN A ============ */}
+  <section class="plan-block" id="plan-a" data-screen-label="02 Plan A">
+    <div class="wrap">
+      <div class="figure fade-up">
+        <div class="topline">
+          <span><span class="ix">FIG. A</span> &nbsp;— FLOOR PLAN / 1:100</span>
+          <span>A / 01</span>
+        </div>
+
+        <svg class="plan" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan A floor plan">
+          <defs>
+            <pattern id="gridA" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(42,37,32,0.05)" stroke-width="0.5"/>
+            </pattern>
+            <pattern id="catFillA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#d4825a" stroke-width="1.5" stroke-opacity="0.55"/>
+            </pattern>
+          </defs>
+          <rect width="500" height="400" fill="url(#gridA)"/>
+
+          <rect x="40" y="40" width="420" height="320" fill="#fffdf8" stroke="#2a2520" stroke-width="2.5"/>
+          <rect x="40" y="40" width="240" height="220" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="160" y="150" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="500" fill="#2a2520" letter-spacing="2">LDK</text>
+          <text x="160" y="168" text-anchor="middle" font-family="Work Sans" font-size="9" fill="#8a7f72" letter-spacing="1.5">18.5㎡</text>
+
+          <rect x="40" y="260" width="120" height="100" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="100" y="312" text-anchor="middle" font-family="Work Sans" font-size="11" font-weight="500" fill="#2a2520" letter-spacing="2">KITCHEN</text>
+
+          <rect x="160" y="260" width="120" height="100" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="220" y="312" text-anchor="middle" font-family="Work Sans" font-size="11" font-weight="500" fill="#2a2520" letter-spacing="2">ENTRY</text>
+
+          <rect x="280" y="40" width="180" height="180" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="370" y="125" text-anchor="middle" font-family="Work Sans" font-size="13" font-weight="500" fill="#2a2520" letter-spacing="2">BEDROOM</text>
+
+          <rect x="280" y="220" width="180" height="140" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="370" y="293" text-anchor="middle" font-family="Work Sans" font-size="11" font-weight="500" fill="#2a2520" letter-spacing="2">BATH</text>
+
+          <line x1="280" y1="120" x2="280" y2="160" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="200" y1="260" x2="240" y2="260" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="120" y1="260" x2="155" y2="260" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="280" y1="290" x2="280" y2="320" stroke="#fffdf8" stroke-width="3"/>
+
+          <rect x="50" y="46" width="220" height="10" fill="url(#catFillA)" stroke="#d4825a" stroke-width="1"/>
+          <text x="60" y="76" font-family="Work Sans" font-size="9" fill="#d4825a" letter-spacing="2" font-weight="500">CAT WALK</text>
+
+          <circle cx="280" cy="140" r="6" fill="#d4825a"/>
+          <text x="293" y="143" font-family="Work Sans" font-size="9" fill="#d4825a" letter-spacing="2" font-weight="500">CAT DOOR</text>
+
+          <rect x="430" y="60" width="22" height="60" fill="url(#catFillA)" stroke="#d4825a" stroke-width="1"/>
+          <text x="425" y="135" text-anchor="end" font-family="Work Sans" font-size="9" fill="#d4825a" letter-spacing="2" font-weight="500">SUNNY SPOT</text>
+
+          <g transform="translate(450, 50)">
+            <circle cx="0" cy="0" r="14" fill="none" stroke="#2a2520" stroke-width="0.8"/>
+            <path d="M 0 -10 L 4 4 L 0 0 L -4 4 Z" fill="#2a2520"/>
+            <text x="0" y="22" text-anchor="middle" font-family="Work Sans" font-size="8" fill="#2a2520" letter-spacing="1">N</text>
+          </g>
+        </svg>
+
+        <div class="botline">
+          <span>scale: 0 &nbsp;1 &nbsp;2 &nbsp;3 m</span>
+          <span>SUMIKA · WCL / Plan A</span>
+        </div>
+        <div class="legend">
+          <span><span class="sw room"></span>Room</span>
+          <span><span class="sw cat"></span>Cat Zone</span>
+        </div>
+      </div>
+
+      <div class="info fade-up delay-1">
+        <div class="index">— {PLANS[0].idx} / Plan {PLANS[0].code}</div>
+        <div class="ttl-en">Plan {PLANS[0].code} — Solo Cat × Couple</div>
+        <h2 set:html={PLANS[0].nameJa.replace(/\n/g, '<br />')}></h2>
+        <p class="desc">{PLANS[0].desc}</p>
+
+        <div class="spec">
+          <div class="row"><div class="k">Total Area</div><div class="v">{PLANS[0].totalArea}</div></div>
+          <div class="row"><div class="k">LDK</div><div class="v">{PLANS[0].ldk}</div></div>
+          <div class="row"><div class="k">Bedroom</div><div class="v">{PLANS[0].bedrooms}</div></div>
+          <div class="row"><div class="k">Cat Features</div><div class="v">{PLANS[0].catFeatures}</div></div>
+        </div>
+
+        <div class="scene">
+          <div class="lbl">A Scene For —</div>
+          <p class="body">{PLANS[0].scene}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ PLAN B ============ */}
+  <section class="plan-block alt" id="plan-b" data-screen-label="03 Plan B">
+    <div class="wrap">
+      <div class="figure fade-up">
+        <div class="topline">
+          <span><span class="ix">FIG. B</span> &nbsp;— FLOOR PLAN / 1:100</span>
+          <span>B / 01</span>
+        </div>
+
+        <svg class="plan" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan B floor plan">
+          <defs>
+            <pattern id="gridB" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(42,37,32,0.05)" stroke-width="0.5"/>
+            </pattern>
+            <pattern id="catFillB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#d4825a" stroke-width="1.5" stroke-opacity="0.55"/>
+            </pattern>
+          </defs>
+          <rect width="500" height="400" fill="url(#gridB)"/>
+
+          <rect x="40" y="40" width="420" height="320" fill="#fffdf8" stroke="#2a2520" stroke-width="2.5"/>
+
+          <rect x="140" y="40" width="240" height="220" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="260" y="150" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="500" fill="#2a2520" letter-spacing="2">LDK</text>
+          <text x="260" y="168" text-anchor="middle" font-family="Work Sans" font-size="9" fill="#8a7f72" letter-spacing="1.5">22.0㎡</text>
+
+          <rect x="380" y="40" width="80" height="120" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="420" y="105" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">KITCHEN</text>
+
+          <rect x="40" y="40" width="100" height="140" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="90" y="115" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">BEDROOM</text>
+
+          <rect x="40" y="180" width="100" height="120" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="90" y="245" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">BEDROOM</text>
+
+          <rect x="40" y="300" width="140" height="60" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="110" y="335" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">BATH</text>
+
+          <rect x="180" y="260" width="140" height="100" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="250" y="315" text-anchor="middle" font-family="Work Sans" font-size="11" font-weight="500" fill="#2a2520" letter-spacing="2">ENTRY</text>
+
+          <rect x="320" y="260" width="70" height="100" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="355" y="305" text-anchor="middle" font-family="Work Sans" font-size="8" font-weight="500" fill="#d4825a" letter-spacing="1.5">CAT</text>
+          <text x="355" y="318" text-anchor="middle" font-family="Work Sans" font-size="8" font-weight="500" fill="#d4825a" letter-spacing="1.5">TOILET</text>
+
+          <rect x="390" y="260" width="70" height="100" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="425" y="305" text-anchor="middle" font-family="Work Sans" font-size="8" font-weight="500" fill="#d4825a" letter-spacing="1.5">WATER</text>
+          <text x="425" y="318" text-anchor="middle" font-family="Work Sans" font-size="8" font-weight="500" fill="#d4825a" letter-spacing="1.5">STATION</text>
+
+          <line x1="140" y1="100" x2="140" y2="140" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="140" y1="220" x2="140" y2="250" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="220" y1="260" x2="250" y2="260" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="380" y1="100" x2="380" y2="130" stroke="#fffdf8" stroke-width="3"/>
+
+          <rect x="148" y="46"  width="225" height="8" fill="url(#catFillB)" stroke="#d4825a" stroke-width="1"/>
+          <rect x="148" y="246" width="225" height="8" fill="url(#catFillB)" stroke="#d4825a" stroke-width="1"/>
+          <rect x="148" y="46"  width="8"   height="208" fill="url(#catFillB)" stroke="#d4825a" stroke-width="1"/>
+          <rect x="365" y="46"  width="8"   height="208" fill="url(#catFillB)" stroke="#d4825a" stroke-width="1"/>
+          <text x="160" y="78" font-family="Work Sans" font-size="9" fill="#d4825a" letter-spacing="2" font-weight="500">CAT WALK · LOOP</text>
+
+          <circle cx="140" cy="120" r="5" fill="#d4825a"/>
+          <circle cx="140" cy="235" r="5" fill="#d4825a"/>
+          <text x="125" y="125" text-anchor="end" font-family="Work Sans" font-size="8" fill="#d4825a" letter-spacing="1.5" font-weight="500">CAT DOOR</text>
+          <text x="125" y="240" text-anchor="end" font-family="Work Sans" font-size="8" fill="#d4825a" letter-spacing="1.5" font-weight="500">CAT DOOR</text>
+
+          <g transform="translate(450, 50)">
+            <circle cx="0" cy="0" r="12" fill="#fffdf8" stroke="#2a2520" stroke-width="0.8"/>
+            <path d="M 0 -8 L 3 3 L 0 0 L -3 3 Z" fill="#2a2520"/>
+            <text x="0" y="20" text-anchor="middle" font-family="Work Sans" font-size="8" fill="#2a2520" letter-spacing="1">N</text>
+          </g>
+        </svg>
+
+        <div class="botline">
+          <span>scale: 0 &nbsp;1 &nbsp;2 &nbsp;3 m</span>
+          <span>SUMIKA · WCL / Plan B</span>
+        </div>
+        <div class="legend">
+          <span><span class="sw room"></span>Room</span>
+          <span><span class="sw cat"></span>Cat Zone</span>
+        </div>
+      </div>
+
+      <div class="info fade-up delay-1">
+        <div class="index">— {PLANS[1].idx} / Plan {PLANS[1].code}</div>
+        <div class="ttl-en">Plan {PLANS[1].code} — Pair Cats × Family</div>
+        <h2 set:html={PLANS[1].nameJa.replace(/\n/g, '<br />')}></h2>
+        <p class="desc">{PLANS[1].desc}</p>
+
+        <div class="spec">
+          <div class="row"><div class="k">Total Area</div><div class="v">{PLANS[1].totalArea}</div></div>
+          <div class="row"><div class="k">LDK</div><div class="v">{PLANS[1].ldk}</div></div>
+          <div class="row"><div class="k">Bedroom</div><div class="v">{PLANS[1].bedrooms}</div></div>
+          <div class="row"><div class="k">Cat Features</div><div class="v">{PLANS[1].catFeatures}</div></div>
+        </div>
+
+        <div class="scene">
+          <div class="lbl">A Scene For —</div>
+          <p class="body">{PLANS[1].scene}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ PLAN C ============ */}
+  <section class="plan-block" id="plan-c" data-screen-label="04 Plan C">
+    <div class="wrap">
+      <div class="figure fade-up">
+        <div class="topline">
+          <span><span class="ix">FIG. C</span> &nbsp;— FLOOR PLAN / 1:100</span>
+          <span>C / 01</span>
+        </div>
+
+        <svg class="plan" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan C floor plan">
+          <defs>
+            <pattern id="gridC" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(42,37,32,0.05)" stroke-width="0.5"/>
+            </pattern>
+            <pattern id="catFillC" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#d4825a" stroke-width="1.5" stroke-opacity="0.55"/>
+            </pattern>
+          </defs>
+          <rect width="500" height="400" fill="url(#gridC)"/>
+
+          <path d="M 30 40 L 360 40 L 360 220 L 470 220 L 470 360 L 30 360 Z" fill="#fffdf8" stroke="#2a2520" stroke-width="2.5"/>
+
+          <rect x="30" y="40" width="240" height="180" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="150" y="125" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="500" fill="#2a2520" letter-spacing="2">LDK</text>
+          <text x="150" y="143" text-anchor="middle" font-family="Work Sans" font-size="9" fill="#8a7f72" letter-spacing="1.5">26.0㎡</text>
+
+          <rect x="270" y="40" width="90" height="100" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="315" y="95" text-anchor="middle" font-family="Work Sans" font-size="9" font-weight="500" fill="#2a2520" letter-spacing="1.5">KITCHEN</text>
+
+          <rect x="270" y="140" width="90" height="80" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="315" y="175" text-anchor="middle" font-family="Work Sans" font-size="8" font-weight="500" fill="#2a2520" letter-spacing="1.5">MASTER</text>
+          <text x="315" y="188" text-anchor="middle" font-family="Work Sans" font-size="8" font-weight="500" fill="#2a2520" letter-spacing="1.5">BR</text>
+
+          <rect x="30" y="220" width="140" height="140" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="100" y="290" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">KIDS BR</text>
+
+          <rect x="170" y="220" width="100" height="80" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="220" y="265" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">BATH</text>
+
+          <rect x="170" y="300" width="100" height="60" fill="none" stroke="#2a2520" stroke-width="1.2"/>
+          <text x="220" y="335" text-anchor="middle" font-family="Work Sans" font-size="10" font-weight="500" fill="#2a2520" letter-spacing="1.5">ENTRY</text>
+
+          <rect x="270" y="220" width="200" height="140" fill="rgba(212,130,90,0.08)" stroke="#d4825a" stroke-width="1.2"/>
+          <text x="370" y="285" text-anchor="middle" font-family="Work Sans" font-size="11" font-weight="500" fill="#d4825a" letter-spacing="2">CAT ROOM</text>
+          <text x="370" y="302" text-anchor="middle" font-family="Work Sans" font-size="9" fill="#d4825a" letter-spacing="1.5">15.0㎡</text>
+
+          <line x1="270" y1="80"  x2="270" y2="100" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="270" y1="170" x2="270" y2="200" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="160" y1="220" x2="180" y2="220" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="195" y1="300" x2="225" y2="300" stroke="#fffdf8" stroke-width="3"/>
+          <line x1="270" y1="270" x2="270" y2="300" stroke="#fffdf8" stroke-width="3"/>
+
+          <rect x="40" y="50" width="220" height="6" fill="url(#catFillC)" stroke="#d4825a" stroke-width="0.8"/>
+          <rect x="40" y="78" width="180" height="6" fill="url(#catFillC)" stroke="#d4825a" stroke-width="0.8"/>
+          <text x="50" y="200" font-family="Work Sans" font-size="9" fill="#d4825a" letter-spacing="2" font-weight="500">CAT WALK · MULTI</text>
+
+          <rect x="290" y="240" width="20" height="100" fill="url(#catFillC)" stroke="#d4825a" stroke-width="1"/>
+          <text x="313" y="345" font-family="Work Sans" font-size="8" fill="#d4825a" letter-spacing="1.5" font-weight="500">CAT TOWER</text>
+
+          <circle cx="430" cy="245" r="6" fill="#d4825a"/>
+          <text x="442" y="248" font-family="Work Sans" font-size="8" fill="#d4825a" letter-spacing="1.5" font-weight="500">FEED 1</text>
+          <circle cx="430" cy="280" r="6" fill="#d4825a"/>
+          <text x="442" y="283" font-family="Work Sans" font-size="8" fill="#d4825a" letter-spacing="1.5" font-weight="500">FEED 2</text>
+
+          <rect x="395" y="320" width="30" height="30" fill="none" stroke="#d4825a" stroke-width="1"/>
+          <rect x="430" y="320" width="30" height="30" fill="none" stroke="#d4825a" stroke-width="1"/>
+          <text x="395" y="362" font-family="Work Sans" font-size="7" fill="#d4825a" letter-spacing="1" font-weight="500">2 TOILETS</text>
+
+          <circle cx="270" cy="190" r="4" fill="#d4825a"/>
+          <circle cx="270" cy="285" r="4" fill="#d4825a"/>
+          <circle cx="170" cy="280" r="4" fill="#d4825a"/>
+
+          <g transform="translate(450, 60)">
+            <circle cx="0" cy="0" r="12" fill="#fffdf8" stroke="#2a2520" stroke-width="0.8"/>
+            <path d="M 0 -8 L 3 3 L 0 0 L -3 3 Z" fill="#2a2520"/>
+            <text x="0" y="20" text-anchor="middle" font-family="Work Sans" font-size="8" fill="#2a2520" letter-spacing="1">N</text>
+          </g>
+        </svg>
+
+        <div class="botline">
+          <span>scale: 0 &nbsp;1 &nbsp;2 &nbsp;3 m</span>
+          <span>SUMIKA · WCL / Plan C</span>
+        </div>
+        <div class="legend">
+          <span><span class="sw room"></span>Room</span>
+          <span><span class="sw cat"></span>Cat Zone</span>
+        </div>
+      </div>
+
+      <div class="info fade-up delay-1">
+        <div class="index">— {PLANS[2].idx} / Plan {PLANS[2].code}</div>
+        <div class="ttl-en">Plan {PLANS[2].code} — Multi Cats × Big Family</div>
+        <h2 set:html={PLANS[2].nameJa.replace(/\n/g, '<br />')}></h2>
+        <p class="desc">{PLANS[2].desc}</p>
+
+        <div class="spec">
+          <div class="row"><div class="k">Total Area</div><div class="v">{PLANS[2].totalArea}</div></div>
+          <div class="row"><div class="k">LDK</div><div class="v">{PLANS[2].ldk}</div></div>
+          <div class="row"><div class="k">Bedroom</div><div class="v">{PLANS[2].bedrooms}</div></div>
+          <div class="row"><div class="k">Cat Features</div><div class="v">{PLANS[2].catFeatures}</div></div>
+        </div>
+
+        <div class="scene">
+          <div class="lbl">A Scene For —</div>
+          <p class="body">{PLANS[2].scene}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ FEATURE RECAP ============ */}
+  <section class="features-recap" data-screen-label="05 Features">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow fade-up">Feature · 8つの機能</div>
+          <h2 class="fade-up delay-1">すべてのプランに、<br /><em>8つの心地よさ。</em></h2>
+        </div>
+        <p class="lead fade-up delay-2">
+          3つのプランすべての家に展開で含まれる、<br />
+          「猫も人も、心地よく」のための機能です。
+        </p>
+      </div>
+
+      <div class="recap-cols">
+        <div class="recap-col fade-up">
+          <h3><span>For Cats &nbsp;·&nbsp; 猫のための4機能</span><span class="count">04 / 08</span></h3>
+          <ul class="recap-list">
+            {FEATURES_FOR_CATS.map((f) => (
+              <li>
+                <div class="code">{f.code}</div>
+                <div><div class="name">{f.name}</div><p>{f.desc}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="recap-col fade-up delay-1">
+          <h3><span>For Humans &nbsp;·&nbsp; 人のための4機能</span><span class="count">04 / 08</span></h3>
+          <ul class="recap-list">
+            {FEATURES_FOR_HUMANS.map((f) => (
+              <li>
+                <div class="code">{f.code}</div>
+                <div><div class="name">{f.name}</div><p>{f.desc}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ SPEC ============ */}
+  <section class="spec-section" data-screen-label="06 Spec">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow fade-up">Spec · 共通仕様</div>
+          <h2 class="fade-up delay-1">SPEC — 共通仕様。</h2>
+        </div>
+        <p class="lead fade-up delay-2">3つのプランすべてに展開される、住まいの基本性能。</p>
+      </div>
+
+      <div class="spec-grid fade-up">
+        {SPEC.map((s) => (
+          <div class="row"><div class="k">{s.k}</div><div class="v">{s.v}</div></div>
+        ))}
+      </div>
+
+      <p class="spec-note">
+        ※ 間取り・敷地条件・猫の数により、仕様・価格は変動します。<br />
+        ※ 詳細はLINEで個別にご相談ください。
+      </p>
+    </div>
+  </section>
+
+  {/* ============ CONTACT (4サイト共通) ============ */}
+  <section class="c-sec c-sec--paper2" id="contact" data-screen-label="07 Contact">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">CONTACT</span>
+        <span class="c-sec__head-ja">お気軽にご相談ください</span>
+      </div>
+      <div class="c-cta__wrap">
+        <div>
+          <h3 class="c-cta__head-jp">気になるプランから、<br/>相談してみる。</h3>
+          <p class="c-cta__lead">
+            「うちの猫の性格に合うプランは？」「多頭飼いだけど、もっと猫が増えたら？」——
+            小さな疑問から、LINEでお気軽にお話しください。
+          </p>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" class="c-cta__btn">
+            <span class="c-cta__btn-ico">L</span>
+            <span>LINEで猫と暮らす家の相談をはじめる</span>
+            <span class="c-cta__btn-arr">→</span>
+          </a>
+        </div>
+        <div class="c-cta__qr">
+          <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="21" height="21" fill="#fff"/>
+            <g fill="#1a1a1a">
+              <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z" fill-rule="evenodd"/>
+              <path d="M14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3z" fill-rule="evenodd"/>
+              <path d="M0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/>
+              <rect x="8"  y="0"  width="1" height="1"/><rect x="10" y="0"  width="1" height="1"/><rect x="12" y="0"  width="1" height="1"/>
+              <rect x="8"  y="2"  width="2" height="1"/><rect x="11" y="2"  width="1" height="1"/><rect x="13" y="2"  width="1" height="1"/>
+              <rect x="8"  y="4"  width="1" height="2"/><rect x="10" y="4"  width="2" height="1"/><rect x="12" y="5"  width="1" height="2"/>
+              <rect x="0"  y="8"  width="1" height="1"/><rect x="2"  y="8"  width="2" height="1"/><rect x="5"  y="8"  width="1" height="2"/>
+              <rect x="7"  y="8"  width="2" height="1"/><rect x="10" y="8"  width="1" height="2"/><rect x="12" y="8"  width="2" height="1"/>
+              <rect x="15" y="8"  width="1" height="1"/><rect x="17" y="8"  width="2" height="2"/><rect x="20" y="8"  width="1" height="2"/>
+              <rect x="1"  y="10" width="2" height="1"/><rect x="4"  y="10" width="1" height="2"/><rect x="6"  y="10" width="2" height="1"/>
+              <rect x="9"  y="10" width="1" height="2"/><rect x="11" y="11" width="2" height="1"/><rect x="14" y="10" width="1" height="2"/>
+              <rect x="16" y="10" width="2" height="1"/><rect x="19" y="10" width="1" height="2"/>
+              <rect x="0"  y="12" width="2" height="1"/><rect x="3"  y="12" width="1" height="2"/><rect x="5"  y="13" width="2" height="1"/>
+              <rect x="8"  y="12" width="1" height="2"/><rect x="10" y="13" width="2" height="1"/><rect x="13" y="12" width="1" height="2"/>
+              <rect x="15" y="13" width="2" height="1"/><rect x="18" y="12" width="1" height="2"/><rect x="20" y="13" width="1" height="1"/>
+              <rect x="8"  y="14" width="2" height="1"/><rect x="11" y="14" width="1" height="2"/><rect x="13" y="14" width="2" height="1"/>
+              <rect x="16" y="15" width="2" height="1"/><rect x="19" y="14" width="2" height="2"/>
+              <rect x="8"  y="16" width="1" height="2"/><rect x="10" y="17" width="2" height="1"/><rect x="13" y="17" width="1" height="2"/>
+              <rect x="15" y="17" width="2" height="1"/><rect x="18" y="17" width="1" height="2"/><rect x="20" y="17" width="1" height="2"/>
+              <rect x="8"  y="19" width="2" height="2"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="20" width="2" height="1"/>
+              <rect x="16" y="19" width="1" height="2"/><rect x="18" y="20" width="3" height="1"/>
+            </g>
+          </svg>
+          <div class="c-cta__qr-cap">PC · SCAN TO CHAT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ LINEUP (4サイト共通) ============ */}
+  <section class="c-sec c-sec--paper" data-screen-label="08 Lineup">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">LINEUP</span>
+        <span class="c-sec__head-ja">他のラインナップを見る</span>
+      </div>
+      <div class="c-lineup__grid">
+        {REL_ITEMS.map((r) => (
+          <a class="c-lineup__card" href={r.href} style={`--bg:url('${r.img}');`}>
+            <span class="c-lineup__arr">→</span>
+            <div class="c-lineup__en">{r.en}</div>
+            <div class="c-lineup__ja">{r.ja}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="back">
+    <a href={BASE}>← Homeに戻る</a>
+  </div>
+
+</BaseLayout>

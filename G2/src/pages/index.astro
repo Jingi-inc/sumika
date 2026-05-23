@@ -1,0 +1,552 @@
+---
+// G2 — SUMIKA High-Grade Line  (Beyond Balance · cinematic)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  BRAND,
+  HERO_IMG,
+  CONCEPT_IMG,
+  HERO_BADGES,
+  SPEC_ITEMS,
+  EQ_ITEMS,
+  ACC_LIST,
+  ACC_FRAMES,
+  CMP_ITEMS,
+  PRICE_CARDS,
+  PRICE_TABLE,
+  GNT_ITEMS,
+  DSN_ITEMS,
+  DSN_TABS,
+  REL_ITEMS,
+  MAIN_SITE_URL,
+  LINE_URL,
+  CATALOG_URL,
+  LINE_QR,
+} from '../data/g2';
+---
+<BaseLayout>
+
+  {/* ───────────── TOPBAR ───────────── */}
+  <header class="topbar" id="topbar">
+    <a href="#" class="brand" aria-label="SUMIKA G2 トップへ">
+      <svg class="brand__logo" viewBox="0 0 115 25.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="lg-mark" d="m22.33,6.43L11.21,0s-.04,0-.06,0L.03,6.43s-.03.03-.03.05v12.84s.01.04.03.05l.84.48s.04,0,.06,0c.02-.01.03-.03.03-.05V6.99L11.12,1.12v24.63s.01.04.03.05c0,0,.02,0,.03,0s.02,0,.03,0l11.12-6.42s.03-.03.03-.05V6.48s-.01-.04-.03-.05Z"/>
+        <path class="lg-warm" d="m4.4,15.44l-2.42-.41s-.03,0-.05.01c-.01.01-.02.03-.02.04v5.35s.01.04.03.05l2.42,1.4s.02,0,.03,0,.02,0,.03,0c.02,0,.03-.03.03-.05v-6.34s-.02-.05-.05-.06Z"/>
+        <g class="lg-teal">
+          <path d="m3.58,6.93l-1.63.66s-.03.03-.03.05v1.91s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l1.63-.42s.04-.03.04-.05v-2.15s0-.04-.02-.05c-.02-.01-.03-.01-.05,0Z"/>
+          <path d="m6.12,5.93s-.03-.01-.05,0l-2.19.89s-.03.03-.03.05v2.19s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l2.19-.57s.04-.03.04-.05v-2.52s0-.04-.02-.05Z"/>
+          <path d="m3.59,9.41l-1.63.38s-.04.03-.04.05v1.91s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l1.63-.14s.05-.03.05-.06v-2.15s0-.03-.02-.04-.03-.01-.05-.01Z"/>
+          <path d="m6.08,8.83l-2.19.52s-.04.03-.04.05v2.19s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l2.19-.19s.05-.03.05-.06v-2.52s0-.03-.02-.04c-.01-.01-.03-.01-.05-.01Z"/>
+        </g>
+        <g class="lg-mark">
+          <path d="M35.91,10.96c-2.13-.52-2.42-1.21-2.42-1.87,0-.97.81-1.55,2.17-1.55s2.83.65,3.74,1.26c.04.03.09.03.14.02.05-.02.08-.05.1-.1l.64-2.1c.02-.06,0-.13-.05-.17-1.2-.93-2.9-1.49-4.54-1.49-3.15,0-5.26,1.74-5.26,4.32,0,2.38,1.5,3.96,4.46,4.69,2.53.62,2.99,1.27,2.99,2.32,0,1.15-.97,1.89-2.46,1.89-1.98,0-3.52-1.06-4.46-1.96-.04-.04-.09-.05-.15-.04-.05.01-.09.05-.11.11l-.69,2.37c-.02.06,0,.12.05.16.8.71,2.57,1.89,5.36,1.89,2.56,0,5.56-1.24,5.56-4.72,0-2.64-1.51-4.15-5.05-5.04Z"/>
+          <path d="M57.07,5.31h-2.94c-.08,0-.15.07-.15.15v7.87c0,3.02-1.26,4.61-3.65,4.61s-3.65-1.59-3.65-4.61v-7.87c0-.08-.07-.15-.15-.15h-3.06c-.08,0-.15.07-.15.15v7.97c0,4.71,2.54,7.41,6.96,7.41s6.94-2.7,6.94-7.41v-7.97c0-.08-.07-.15-.15-.15Z"/>
+          <path d="M76.59,5.31h-3.11c-.06,0-.12.04-.14.09l-4.72,10.52-4.75-10.52c-.02-.06-.08-.09-.14-.09h-3.21c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h2.64c.08,0,.15-.07.15-.15v-9.08c0-.09,0-.21-.01-.35.06.16.12.31.16.41l3.97,9.08c.02.06.08.09.14.09h1.85c.06,0,.12-.04.14-.09l3.98-9.09.16-.41c0,.15-.01.28-.01.36v9.08c0,.08.07.15.15.15h2.74c.08,0,.15-.07.15-.15V5.46c0-.08-.07-.15-.15-.15Z"/>
+          <rect x="79.9" y="5.31" width="3.32" height="15.11" rx=".15" ry=".15"/>
+          <path d="M99.88,20.16l-7.28-7.65,6.3-6.95s.05-.11.03-.17-.08-.09-.14-.09h-3.28s-.09.02-.11.05l-5.73,6.46v-6.36c0-.08-.07-.15-.15-.15h-3.01c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h3.01c.08,0,.15-.07.15-.15v-6.6l6.3,6.7s.07.05.11.05h3.7c.06,0,.12-.04.14-.09.02-.06.01-.12-.03-.17Z"/>
+          <path d="M114.99,20.21l-6.29-14.81c-.02-.06-.08-.09-.14-.09h-2.34c-.06,0-.12.04-.14.09l-6.29,14.81s-.02.1.01.14.08.07.13.07h2.91c.06,0,.12-.04.14-.1l1.47-3.56h5.79l1.47,3.56c.02.06.08.1.14.1h3.01c.05,0,.1-.03.13-.07s.03-.1.01-.14ZM109.29,14.37h-3.91l1.97-4.82,1.94,4.82Z"/>
+        </g>
+      </svg>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <span class="mark">G<sup>2</sup></span>
+    </a>
+    <nav>
+      <a href="#concept">Concept</a>
+      <a href="#spec">Spec</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#price">Price</a>
+      <a href="#design">Design</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="topbar__burger" id="navBurger" aria-label="メニューを開く" aria-controls="navDrawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  {/* ───────────── MOBILE DRAWER ───────────── */}
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer__panel">
+      <a href="#concept">Concept<small>コンセプト</small></a>
+      <a href="#spec">Spec<small>共通仕様</small></a>
+      <a href="#equipment">Equipment<small>標準設備</small></a>
+      <a href="#price">Price<small>価格</small></a>
+      <a href="#design">Design<small>デザイン</small></a>
+      <a href="#contact">Contact<small>お問い合わせ</small></a>
+    </div>
+  </div>
+
+  {/* ───────────── HERO ───────────── */}
+  <section class="hero">
+    <div class="bg" style={HERO_IMG ? `background-image:url('${HERO_IMG}')` : ''}></div>
+    <div class="scrim"></div>
+
+    <div class="hero-shell">
+
+      <div class="hero-center">
+        <div class="grade reveal" style="--i:0;">SUMIKA HIGH-GRADE LINE / 2026</div>
+        <div class="g2-mark reveal" style="--i:1;">G<span class="small">2</span></div>
+        <div class="tagline reveal" style="--i:3;">{BRAND.tagline}</div>
+        <div class="tagline-en reveal" style="--i:4;">Beyond Balance &nbsp;·&nbsp; by SUMIKA</div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="badges" data-stagger style="--step:120ms;">
+          {HERO_BADGES.map((b, i) => (
+            <div class="badge" style={`--i:${i};`}>
+              <span class="lab">{b.en}</span>
+              <span class="num"><span data-counter>{b.val}</span><em>{b.unit}</em></span>
+              <div class="jp">{b.ja}</div>
+            </div>
+          ))}
+        </div>
+        <div class="hero-note">※宮城県基準。秋田・他寒冷地のクリア基準にも対応可能です。</div>
+      </div>
+
+    </div>
+    <div class="scroll-cue">SCROLL</div>
+  </section>
+
+  {/* ───────────── CONCEPT ───────────── */}
+  <section class="layer dark" id="concept">
+    <div class="section-h">CONCEPT <span class="jp">G2 という、もう一段の質。</span></div>
+
+    <div class="concept-grid">
+      <div class="concept-img reveal" aria-label="Living room at dusk">
+        {CONCEPT_IMG && <img src={CONCEPT_IMG} alt="G2 のコンセプトを象徴するリビング" loading="lazy" decoding="async" />}
+      </div>
+      <div class="concept-copy">
+        <div class="eyebrow reveal">Beyond Balance</div>
+        <h2 class="reveal" style="--i:1;">ちょうどよさの先に、<br/><span class="accent">もうひとつの質</span>を。</h2>
+        <p class="reveal" style="--i:2;">「G2」は、SUMIKA のハイグレードライン。HEAT20 G2・耐震等級3・W断熱仕様といった最高水準の性能を、住まいの当たり前として備えています。</p>
+        <p class="reveal" style="--i:3;">快適は、もう探すものではなく、空気のように毎日にあるもの。住み替え経験のある方にこそ、一段上の暮らしを。</p>
+        <span class="sign reveal" style="--i:4;">— Beyond Balance, by SUMIKA.</span>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────────── SPEC ───────────── */}
+  <section class="layer paper" id="spec">
+    <div class="section-h">SPEC <span class="jp">共通仕様</span></div>
+
+    <div class="spec-head">
+      <div class="eyebrow reveal">Standard Specification</div>
+      <p class="lead reveal" style="--i:1;">さらに断熱で、もっと快適に。<br/>最高水準性能のもう一段上へ。</p>
+    </div>
+
+    <div class="spec-grid" data-stagger style="--step:30ms;">
+      {SPEC_ITEMS.map((s, i) => (
+        <div class={`spec-cell${s.feature ? ' feature' : ''}`} style={`--i:${i};`}>
+          <span class="label">
+            {s.ttl}{s.sub && <small>{s.sub}</small>}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <div class="spec-note">※間取りにより、耐震等級3・UA値0.28・長期優良住宅の認定が不可能な場合があります。</div>
+  </section>
+
+  {/* ───────────── EQUIPMENT ───────────── */}
+  <section class="layer darker" id="equipment">
+    <div class="eq-head">
+      <div>
+        <div class="section-h">EQUIPMENT <span class="jp">標準設備</span></div>
+        <div class="eyebrow reveal" style="margin-top:24px">Cinematic Standards</div>
+      </div>
+      <p class="eq-lead reveal" style="--i:1;">
+        ひと味違う住まいのために、1F・2Fともにハイドアを採用し、照明・カーテン・家具付。
+        水回りのお手入れが楽になるプラチナノバブルを搭載。さらに W断熱工法で住宅の性能を高めています。
+      </p>
+    </div>
+
+    <div class="eq-rail" id="eqRail">
+      {EQ_ITEMS.map((e) => (
+        <article class="eq-card">
+          <div class="img" style={`background-image:url('${e.img}'), linear-gradient(160deg,#3d2817,#1a1816)`}></div>
+          <div class="body">
+            <div class="ttl">
+              {e.ttl.split('\n').map((line, j) => (
+                <>{j > 0 && <br/>}{line}</>
+              ))}
+              {e.sub && <small>{e.sub}</small>}
+            </div>
+            <div class="desc">{e.cap}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {/* ───────────── ACCESSORIES ───────────── */}
+  <section class="layer paper2">
+    <div class="section-h">ACCESSORIES <span class="jp">標準装備品</span></div>
+
+    <div class="ac-grid">
+      <div class="ac-list">
+        {ACC_LIST.map((a, i) => (
+          <div class="ac-row" style={`--i:${i};`}>
+            <span class="num">{a.num}</span>
+            <span class="name">{a.name}<small>{a.sub}</small></span>
+          </div>
+        ))}
+      </div>
+      <div class="ac-imgs" data-stagger style="--step:120ms;">
+        {ACC_FRAMES.map((f, i) => (
+          <div
+            class="frame"
+            style={`background-image:linear-gradient(160deg, rgba(0,0,0,.2), rgba(0,0,0,.5)), url('${f.img}'); --i:${i};`}
+            data-cap={f.cap}
+          ></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ───────────── COMPARISON ───────────── */}
+  <section class="layer darker">
+    <div class="section-h">COMPARISON <span class="jp">他社との比較</span></div>
+    <p class="cmp-lead reveal">
+      他社では建物価格と別途費用になっていることが多いものも、G2 には標準で含まれています。
+      鋳物の洗面・キッチンカウンター・W断熱仕様まで、追加料金なしで実現可能です。
+    </p>
+
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>項目 / Item</th>
+          <th>A 社</th>
+          <th>B 社</th>
+          <th class="g2col">G2</th>
+        </tr>
+      </thead>
+      <tbody>
+        {CMP_ITEMS.map((row) => (
+          <tr>
+            <td>{row.item}</td>
+            <td>{row.a === '○' ? <span class="yes">○</span> : <span class="no">別途</span>}</td>
+            <td>{row.b === '○' ? <span class="yes">○</span> : <span class="no">別途</span>}</td>
+            <td class="g2cell"><span class="yes">○</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  {/* ───────────── PRICE ───────────── */}
+  <section class="layer paper" id="price">
+    <div class="section-h">PRICE <span class="jp">価格</span></div>
+
+    <div class="spec-head" style="margin-bottom:0">
+      <div class="eyebrow reveal">All-Inclusive Pricing</div>
+      <p class="lead reveal" style="--i:1;">家の大きさで分かりやすく設定。</p>
+    </div>
+
+    <div class="price-tiles" data-stagger style="--step:80ms;">
+      {PRICE_CARDS.map((c, i) => (
+        <div class="tile" style={`--i:${i};`}>
+          <span class="tag">{c.tag}</span>
+          <div class="tsubo"><span data-counter>{c.size}</span><small>坪</small></div>
+          <div class="price"><span data-counter>{c.yen}</span><small>万円（税込）</small></div>
+        </div>
+      ))}
+    </div>
+
+    <div class="ornament reveal">DETAILED PRICE TABLE · 25 → 40 TSUBO</div>
+
+    <div class="price-table" data-stagger style="--step:25ms;">
+      {PRICE_TABLE.map((row, i) => (
+        <div class="price-row" style={`--i:${i};`}>
+          <span class="ts">{row.tsubo}</span>
+          <span class="pr">{row.yen}<em>万円</em></span>
+        </div>
+      ))}
+    </div>
+
+    <div class="price-notes">
+      ※施工面積（ポーチ等含む）の価格です。<br/>
+      ※施工エリアにより付帯工事が別途かかります。<br/>
+      ※本価格表は2026年5月10日時点（税込）のものです。<br/>
+      ※住宅資材全般の高騰など、経済情勢による価格の上昇については各営業担当にご確認ください。
+    </div>
+  </section>
+
+  {/* ───────────── GUARANTEE ───────────── */}
+  <section class="layer dark">
+    <div class="section-h">GUARANTEE <span class="jp">保証</span></div>
+    <div class="eyebrow reveal" style="margin-top:24px">Long-term Reassurance</div>
+
+    <div class="gua-grid" data-stagger style="--step:80ms;">
+      {GNT_ITEMS.map((g, i) => (
+        <div class="gua-cell" style={`--i:${i};`}>
+          <div class={`yrs${g.yrs === 'Full' ? ' text-only' : ''}`}>
+            {/^[0-9.,]+$/.test(g.yrs)
+              ? <span data-counter>{g.yrs}</span>
+              : g.yrs
+            }<span class="y">{g.unit}</span>
+          </div>
+          <div class="jp">{g.ttl}</div>
+          {g.note && <div class="gua-note">{g.note}</div>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* ───────────── DESIGN ───────────── */}
+  <section class="layer darker dsn-section" id="design">
+    <div class="section-h">DESIGN <span class="jp">デザイン</span></div>
+    <p class="dsn__sub reveal">選べる4つのデザイン。</p>
+    <p class="dsn__lead reveal">お客様の生活やお好みに合わせて、デザインをお選びいただけます。</p>
+
+    <div class="dsn__tabs reveal" role="tablist">
+      {DSN_TABS.map((t, i) => (
+        <button
+          class={`dsn__tab${i === 0 ? ' is-on' : ''}`}
+          data-tab={t.key}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+        >
+          {t.en}<small>{t.ja}</small>
+        </button>
+      ))}
+    </div>
+
+    <div class="dsn__panels reveal">
+      {DSN_TABS.map((t, i) => (
+        <div class={`dsn__panel${i === 0 ? ' is-on' : ''}`} data-panel={t.key} role="tabpanel">
+          <div class="dsn__panel-grid">
+            {t.photos.map((p) => (
+              <div class="dsn__ph" data-label={p.label}>
+                <img src={p.img} alt={`${t.ja} スタイル`} loading="lazy" decoding="async" />
+              </div>
+            ))}
+          </div>
+          <div class="dsn__copy">
+            <h4>
+              {t.title.split('\n').map((line, j) => (
+                <>{j > 0 && <br />}{line}</>
+              ))}
+            </h4>
+            <p>{t.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* ───────────── CONTACT (4サイト共通) ───────────── */}
+  <section class="c-sec c-sec--paper2" id="contact">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">CONTACT</span>
+        <span class="c-sec__head-ja">お気軽にご相談ください</span>
+      </div>
+      <div class="c-cta__wrap">
+        <div>
+          <h3 class="c-cta__head-jp">価格・間取り・スケジュール、<br/>なんでもLINEでお気軽に。</h3>
+          <p class="c-cta__lead">
+            家づくりは、はじめての方ばかりです。
+            ちょっとした疑問から、土地のご相談、資金計画まで。
+            まずはLINEでお気軽に話してみませんか。
+          </p>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" class="c-cta__btn">
+            <span class="c-cta__btn-ico">L</span>
+            <span>LINEでG2の相談をはじめる</span>
+            <span class="c-cta__btn-arr">→</span>
+          </a>
+          <a href={CATALOG_URL} target="_blank" rel="noopener noreferrer" class="c-cta__sub">
+            <span>資料請求はこちら</span>
+            <span class="arr">→</span>
+          </a>
+        </div>
+        <div class="c-cta__qr">
+          <img src={LINE_QR} alt="G2 LINE 友だち追加QRコード" loading="lazy" decoding="async" />
+          <div class="c-cta__qr-cap">PC · SCAN TO CHAT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────────── LINEUP (4サイト共通) ───────────── */}
+  <section class="c-sec c-sec--paper">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">LINEUP</span>
+        <span class="c-sec__head-ja">他のラインナップを見る</span>
+      </div>
+      <div class="c-lineup__grid">
+        {REL_ITEMS.map((r) => (
+          <a class="c-lineup__card" href={r.href} style={`--bg:url('${r.img}');`}>
+            <span class="c-lineup__arr">→</span>
+            <div class="c-lineup__en">{r.en}</div>
+            <div class="c-lineup__ja">{r.ja}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ───────────── FOOTER ───────────── */}
+  <footer class="ft">
+    <div class="ft__wrap">
+      <div class="ft__grid">
+        <div class="ft__brand">
+          <div class="ft__logo">
+            <span class="ft__logo-mark">SUMIKA</span>
+            <span class="ft__logo-sep">／</span>
+            <span class="ft__logo-line">High-Grade Line / G2</span>
+          </div>
+          <p class="ft__tag">{BRAND.tagline}<br/>{BRAND.subCopy}</p>
+        </div>
+        <div class="ft__col">
+          <h4>Lineup</h4>
+          <ul>
+            <li><a href="https://sumika-ltd.co.jp/g1/">G1 · Standard</a></li>
+            <li><span class="ft__current">G2 · High-Grade</span></li>
+            <li><a href="https://sumika-ltd.co.jp/zeh/">ZEH</a></li>
+            {/* Compact / With Cat は一旦非表示
+            <li><a href="https://sumika-ltd.co.jp/compact-house/">Compact Line</a></li>
+            <li><a href="https://sumika-ltd.co.jp/neko/">With Cat Line</a></li>
+            */}
+          </ul>
+        </div>
+        <div class="ft__col">
+          <h4>SUMIKA</h4>
+          <a href={MAIN_SITE_URL} class="ft__back">
+            <span class="ft__back-arr">←</span>
+            <span>Back to SUMIKA Homepage</span>
+          </a>
+        </div>
+      </div>
+      <div class="ft__bottom">
+        <span>© 2026 SUMIKA Co., Ltd.</span>
+        <span>Akita / Miyagi</span>
+      </div>
+    </div>
+  </footer>
+
+</BaseLayout>
+
+<script>
+  // ── Topbar solidify on scroll ──────────────────────────────
+  const tb = document.getElementById('topbar');
+  if (tb) {
+    const onScroll = () => tb.classList.toggle('solid', window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ── DESIGN tabs ───────────────────────────────────────────
+  const dsnTabs = document.querySelectorAll<HTMLButtonElement>('.dsn__tab');
+  dsnTabs.forEach((t) => {
+    t.addEventListener('click', () => {
+      const key = t.getAttribute('data-tab');
+      dsnTabs.forEach((x) => {
+        const on = x === t;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll<HTMLElement>('.dsn__panel').forEach((p) => {
+        p.classList.toggle('is-on', p.getAttribute('data-panel') === key);
+      });
+    });
+  });
+
+  // ── Mobile drawer toggle ───────────────────────────────────
+  const burger = document.getElementById('navBurger');
+  const drawer = document.getElementById('navDrawer');
+  const openDrawer = () => {
+    drawer?.classList.add('is-open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    burger?.setAttribute('aria-expanded', 'true');
+    burger?.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.classList.add('no-scroll');
+  };
+  const closeDrawer = () => {
+    drawer?.classList.remove('is-open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    burger?.setAttribute('aria-expanded', 'false');
+    burger?.setAttribute('aria-label', 'メニューを開く');
+    document.body.classList.remove('no-scroll');
+  };
+  burger?.addEventListener('click', () => {
+    if (drawer?.classList.contains('is-open')) closeDrawer();
+    else openDrawer();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) closeDrawer();
+  });
+  // ドロワー内リンク → 閉じる
+  document.querySelectorAll<HTMLAnchorElement>('.nav-drawer__panel a').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (drawer?.classList.contains('is-open')) closeDrawer();
+    });
+  });
+
+  // ── Hero items reveal in sequence (immediate, in viewport at load) ─
+  const heroReveals = document.querySelectorAll<HTMLElement>('.hero .reveal');
+  heroReveals.forEach((el, i) => {
+    setTimeout(() => el.classList.add('is-in'), 200 + i * 220);
+  });
+  const heroBadges = document.querySelector<HTMLElement>('.hero .badges[data-stagger]');
+  if (heroBadges) setTimeout(() => heroBadges.classList.add('is-in'), 1100);
+
+  // ── Smooth scroll for in-page anchors ──────────────────────
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href') ?? '';
+      if (id.length > 1) {
+        const t = document.querySelector(id) as HTMLElement | null;
+        if (t) {
+          e.preventDefault();
+          window.scrollTo({
+            top: t.getBoundingClientRect().top + window.scrollY - 60,
+            behavior: 'smooth',
+          });
+        }
+      }
+    });
+  });
+
+  // ── Number count-up  ·  HERO badges / PRICE tiles / GUARANTEE years ──
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const formatNum = (n: number, decimals: number, comma: boolean) => {
+      let s = n.toFixed(decimals);
+      if (comma) {
+        const [intPart, decPart] = s.split('.');
+        s = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (decPart ? '.' + decPart : '');
+      }
+      return s;
+    };
+    const countUp = (el: HTMLElement, duration = 1700) => {
+      const finalText = (el.textContent ?? '').trim();
+      if (!/^[0-9.,]+$/.test(finalText)) return;
+      const cleaned = finalText.replace(/,/g, '');
+      const target = parseFloat(cleaned);
+      if (Number.isNaN(target)) return;
+      const decimals = cleaned.includes('.') ? cleaned.split('.')[1].length : 0;
+      const hasComma = finalText.includes(',');
+      const start = performance.now();
+      el.textContent = formatNum(0, decimals, hasComma);
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = formatNum(target * eased, decimals, hasComma);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = finalText;
+      };
+      requestAnimationFrame(tick);
+    };
+    const counterIO = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            countUp(entry.target as HTMLElement);
+            counterIO.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.45 }
+    );
+    document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => counterIO.observe(el));
+  }
+</script>

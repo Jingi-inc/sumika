@@ -1,0 +1,342 @@
+---
+// § 01 Hero — 全画面導入。photo + gradient + 12-col 縦罫線グリッド + 4FIG.数値。
+import { Image } from 'astro:assets';
+import { heroImage, heroMeta, heroFigs } from '../data/zeh';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Image
+    class="hero-photo"
+    src={heroImage}
+    alt="ZEH住宅の外観"
+    widths={[1280, 1920, 2560, 3200]}
+    sizes="100vw"
+    format="webp"
+    quality={90}
+    loading="eager"
+  />
+  <div class="hero-grad" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="hero-rule-top">
+    {heroMeta.map((s) => <span>{s}</span>)}
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-product">PRODUCT · 001 / <b>HIGH-PERFORMANCE HOUSING</b></div>
+    <h1 id="hero-title" class="hero-zeh">ZEH</h1>
+    <div class="hero-tag">未来基準のスタンダード</div>
+    <p class="hero-sub">
+      ゼロエネルギー住宅と、手の届く価格の標準。<br/>
+      <em>環境性能と、長期の経済性を両立する。</em>
+    </p>
+
+    <ul class="hero-figs">
+      {heroFigs.map((f, i) => (
+        <li class="hero-fig">
+          <div class="lab">FIG.0{i + 1} · <b>{f.key}</b></div>
+          <div class="val">
+            <span class="num">{f.value}</span>
+            {f.unit && <span class="unit">{f.unit}</span>}
+          </div>
+          <div class="jp">{f.label}</div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hero-foot">
+      <div class="note">※ 3地域での基準値。秋田・宮城エリア。他地域のクリア基準にも対応可。</div>
+      <div class="scroll">SCROLL TO EXPLORE</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    background: var(--bg-deep);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 56px 56px;
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    opacity: 0.55;
+    z-index: 0;
+  }
+  .hero-grad {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(26, 26, 26, 0.65) 0%,
+      rgba(26, 26, 26, 0.40) 35%,
+      rgba(26, 26, 26, 0.85) 80%,
+      #1a1a1a 100%
+    );
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 8.333% 100%;
+  }
+
+  .hero-rule-top {
+    position: absolute;
+    top: 80px;
+    left: 56px;
+    right: 56px;
+    z-index: 3;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero-product {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: precisionRise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms forwards;
+  }
+  .hero-product b {
+    color: var(--accent-warm);
+    font-weight: 500;
+  }
+
+  .hero-zeh {
+    font-family: var(--f-serif);
+    font-weight: 400;
+    font-size: clamp(7rem, 18vw, 17rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: #fff;
+    opacity: 0;
+    animation: precisionRise 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms forwards;
+  }
+
+  .hero-tag {
+    margin-top: 36px;
+    font-family: var(--f-mincho);
+    font-weight: 500;
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    color: #fff;
+    opacity: 0;
+    animation: precisionRise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 700ms forwards;
+  }
+
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.95;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 520px;
+    opacity: 0;
+    animation: precisionRise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 900ms forwards;
+  }
+  .hero-sub em {
+    font-family: var(--f-mincho);
+    font-style: normal;
+    color: var(--accent-warm);
+  }
+
+  .hero-figs {
+    margin-top: 64px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+  .hero-figs::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: precisionDrawLine 1200ms cubic-bezier(0.25, 0.8, 0.25, 1) 1100ms forwards;
+  }
+  .hero-fig {
+    padding: 24px 28px 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    opacity: 0;
+    animation: precisionRise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .hero-fig:nth-child(1) { animation-delay: 1300ms; }
+  .hero-fig:nth-child(2) { animation-delay: 1380ms; }
+  .hero-fig:nth-child(3) { animation-delay: 1460ms; }
+  .hero-fig:nth-child(4) { animation-delay: 1540ms; }
+  .hero-fig:last-child { border-right: 0; }
+  .hero-fig .lab {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 14px;
+  }
+  .hero-fig .lab b { color: var(--accent-warm); font-weight: 500; }
+  .hero-fig .val {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .hero-fig .num {
+    font-family: var(--f-serif);
+    font-size: clamp(3.5rem, 6.5vw, 5.6rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-fig .unit {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.1em;
+  }
+  .hero-fig .jp {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.1em;
+  }
+
+  .hero-foot {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(255, 255, 255, 0.45);
+    opacity: 0;
+    animation: precisionRise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 1700ms forwards;
+  }
+  .hero-foot .note {
+    font-family: var(--f-jp);
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    max-width: 540px;
+  }
+  .hero-foot .scroll {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-foot .scroll::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  @media (max-width: 880px) {
+    .hero { padding: 100px 24px 40px; }
+    .hero-rule-top {
+      left: 24px; right: 24px;
+      font-size: 9px;
+    }
+    .hero-rule-top span:nth-child(2) { display: none; }
+    .hero-figs { grid-template-columns: repeat(2, 1fr); }
+    .hero-fig {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 14px;
+    }
+    .hero-fig:nth-child(2n) { border-right: 0; }
+    .hero-fig:nth-last-child(-n+2) { border-bottom: 0; }
+    .hero-foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+  }
+  @media (max-width: 640px) {
+    /* 上下分割レイアウト：画像（上）+ テキスト（下） */
+    .hero {
+      min-height: auto;
+      padding: 0;
+      display: block;
+      background: var(--bg-deep);
+    }
+    .hero-photo {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 1;
+      filter: none;
+      z-index: 0;
+    }
+    .hero-grad { display: none; }
+    .hero-grid { display: none; }
+    .hero-rule-top { display: none; }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 36px 20px 0;
+    }
+    .hero-product { font-size: 9.5px; }
+    .hero-zeh {
+      font-size: 28vw;
+      margin: 8px 0 0;
+      line-height: 0.9;
+    }
+    .hero-tag { font-size: 14px; margin-top: 8px; }
+    .hero-sub { font-size: 13px; line-height: 1.85; max-width: 100%; }
+    .hero-figs {
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 28px;
+    }
+    .hero-fig { padding: 14px 10px; gap: 4px; }
+    .hero-fig .lab { font-size: 9px; letter-spacing: 0.18em; margin-bottom: 8px; }
+    .hero-fig .lab b { display: none; }
+    .hero-fig .num { font-size: 2.4rem; }
+    .hero-fig .unit { font-size: 10px; }
+    .hero-fig .jp { font-size: 10.5px; margin-top: 4px; }
+    .hero-foot {
+      margin-top: 24px;
+      padding: 0 20px 32px;
+      font-size: 9px;
+    }
+    .hero-foot .note { font-size: 10px; }
+    .hero-foot .scroll { display: none; }
+  }
+</style>

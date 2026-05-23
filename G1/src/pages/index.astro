@@ -1,0 +1,667 @@
+---
+// G1 Product Page — Design Handoff (G1 Product Page) 準拠
+// 2026-05-10 修正反映: コピー全面更新、暫定価格反映、画像URL差し替え、アニメーション追加
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  BRAND,
+  HERO_IMG,
+  CONCEPT_PHOTOS,
+  HERO_BADGES,
+  SPEC_ITEMS,
+  SPEC_CATEGORIES,
+  SPEC_LEAD_COPY,
+  EQ_ITEMS,
+  EQ_LEAD,
+  ACC_LIST,
+  ACC_FRAMES,
+  CMP_ITEMS,
+  PRICE_CARDS,
+  PRICE_TABLE_LEFT,
+  PRICE_TABLE_RIGHT,
+  GNT_ITEMS,
+  DSN_TABS,
+  REL_ITEMS,
+  MAIN_SITE_URL,
+  LINE_URL,
+  CATALOG_URL,
+  LINE_QR,
+} from '../data/g1';
+
+const toSrc = (img: ImageMetadata | string): string =>
+  typeof img === 'string' ? img : img.src;
+---
+<BaseLayout>
+
+  {/* ───────────── TOPBAR ───────────── */}
+  <header class="topbar" id="topbar">
+    <a href="#" class="topbar__brand" aria-label="SUMIKA G1 トップへ">
+      <svg class="topbar__logo" viewBox="0 0 115 25.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="lg-mark" d="m22.33,6.43L11.21,0s-.04,0-.06,0L.03,6.43s-.03.03-.03.05v12.84s.01.04.03.05l.84.48s.04,0,.06,0c.02-.01.03-.03.03-.05V6.99L11.12,1.12v24.63s.01.04.03.05c0,0,.02,0,.03,0s.02,0,.03,0l11.12-6.42s.03-.03.03-.05V6.48s-.01-.04-.03-.05Z"/>
+        <path class="lg-warm" d="m4.4,15.44l-2.42-.41s-.03,0-.05.01c-.01.01-.02.03-.02.04v5.35s.01.04.03.05l2.42,1.4s.02,0,.03,0,.02,0,.03,0c.02,0,.03-.03.03-.05v-6.34s-.02-.05-.05-.06Z"/>
+        <g class="lg-teal">
+          <path d="m3.58,6.93l-1.63.66s-.03.03-.03.05v1.91s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l1.63-.42s.04-.03.04-.05v-2.15s0-.04-.02-.05c-.02-.01-.03-.01-.05,0Z"/>
+          <path d="m6.12,5.93s-.03-.01-.05,0l-2.19.89s-.03.03-.03.05v2.19s0,.03.02.04c0,0,.02.01.03.01,0,0,0,0,.01,0l2.19-.57s.04-.03.04-.05v-2.52s0-.04-.02-.05Z"/>
+          <path d="m3.59,9.41l-1.63.38s-.04.03-.04.05v1.91s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l1.63-.14s.05-.03.05-.06v-2.15s0-.03-.02-.04-.03-.01-.05-.01Z"/>
+          <path d="m6.08,8.83l-2.19.52s-.04.03-.04.05v2.19s0,.03.02.04c.01,0,.02.01.04.01,0,0,0,0,0,0l2.19-.19s.05-.03.05-.06v-2.52s0-.03-.02-.04c-.01-.01-.03-.01-.05-.01Z"/>
+        </g>
+        <g class="lg-mark">
+          <path d="M35.91,10.96c-2.13-.52-2.42-1.21-2.42-1.87,0-.97.81-1.55,2.17-1.55s2.83.65,3.74,1.26c.04.03.09.03.14.02.05-.02.08-.05.1-.1l.64-2.1c.02-.06,0-.13-.05-.17-1.2-.93-2.9-1.49-4.54-1.49-3.15,0-5.26,1.74-5.26,4.32,0,2.38,1.5,3.96,4.46,4.69,2.53.62,2.99,1.27,2.99,2.32,0,1.15-.97,1.89-2.46,1.89-1.98,0-3.52-1.06-4.46-1.96-.04-.04-.09-.05-.15-.04-.05.01-.09.05-.11.11l-.69,2.37c-.02.06,0,.12.05.16.8.71,2.57,1.89,5.36,1.89,2.56,0,5.56-1.24,5.56-4.72,0-2.64-1.51-4.15-5.05-5.04Z"/>
+          <path d="M57.07,5.31h-2.94c-.08,0-.15.07-.15.15v7.87c0,3.02-1.26,4.61-3.65,4.61s-3.65-1.59-3.65-4.61v-7.87c0-.08-.07-.15-.15-.15h-3.06c-.08,0-.15.07-.15.15v7.97c0,4.71,2.54,7.41,6.96,7.41s6.94-2.7,6.94-7.41v-7.97c0-.08-.07-.15-.15-.15Z"/>
+          <path d="M76.59,5.31h-3.11c-.06,0-.12.04-.14.09l-4.72,10.52-4.75-10.52c-.02-.06-.08-.09-.14-.09h-3.21c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h2.64c.08,0,.15-.07.15-.15v-9.08c0-.09,0-.21-.01-.35.06.16.12.31.16.41l3.97,9.08c.02.06.08.09.14.09h1.85c.06,0,.12-.04.14-.09l3.98-9.09.16-.41c0,.15-.01.28-.01.36v9.08c0,.08.07.15.15.15h2.74c.08,0,.15-.07.15-.15V5.46c0-.08-.07-.15-.15-.15Z"/>
+          <rect x="79.9" y="5.31" width="3.32" height="15.11" rx=".15" ry=".15"/>
+          <path d="M99.88,20.16l-7.28-7.65,6.3-6.95s.05-.11.03-.17-.08-.09-.14-.09h-3.28s-.09.02-.11.05l-5.73,6.46v-6.36c0-.08-.07-.15-.15-.15h-3.01c-.08,0-.15.07-.15.15v14.81c0,.08.07.15.15.15h3.01c.08,0,.15-.07.15-.15v-6.6l6.3,6.7s.07.05.11.05h3.7c.06,0,.12-.04.14-.09.02-.06.01-.12-.03-.17Z"/>
+          <path d="M114.99,20.21l-6.29-14.81c-.02-.06-.08-.09-.14-.09h-2.34c-.06,0-.12.04-.14.09l-6.29,14.81s-.02.1.01.14.08.07.13.07h2.91c.06,0,.12-.04.14-.1l1.47-3.56h5.79l1.47,3.56c.02.06.08.1.14.1h3.01c.05,0,.1-.03.13-.07s.03-.1.01-.14ZM109.29,14.37h-3.91l1.97-4.82,1.94,4.82Z"/>
+        </g>
+      </svg>
+      <span class="topbar__sep" aria-hidden="true"></span>
+      <span class="topbar__mark">G<sup>1</sup></span>
+    </a>
+    <nav class="topbar__nav">
+      <a href="#concept">Concept</a>
+      <a href="#spec">Spec</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#price">Price</a>
+      <a href="#design">Design</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="topbar__burger" id="navBurger" aria-label="メニューを開く" aria-controls="navDrawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  {/* ───────────── MOBILE DRAWER ───────────── */}
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer__panel">
+      <a href="#concept">Concept<small>コンセプト</small></a>
+      <a href="#spec">Spec<small>共通仕様</small></a>
+      <a href="#equipment">Equipment<small>標準設備</small></a>
+      <a href="#price">Price<small>価格</small></a>
+      <a href="#design">Design<small>デザイン</small></a>
+      <a href="#contact">Contact<small>お問い合わせ</small></a>
+    </div>
+  </div>
+
+  {/* ========================================================
+       SECTION 1 · HERO
+       ======================================================== */}
+  <section class="hero" data-screen-label="01 Hero">
+    <div class={`hero__media${HERO_IMG ? ' hero__media--photo' : ''}`} aria-hidden="true">
+      {HERO_IMG && <img src={toSrc(HERO_IMG)} alt="" loading="eager" decoding="async" />}
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__eyebrow reveal" style="--i:1;">SUMIKA STANDARD LINE / 2026</div>
+      <h1 class="hero__title reveal" style="--i:2;">G<span class="one">1</span></h1>
+      <p class="hero__tagline reveal" id="tagline" style="--i:6;">{BRAND.tagline}</p>
+      <p class="hero__sub reveal" style="--i:7;">JUST&nbsp;ENOUGH&nbsp;HOUSE&nbsp;·&nbsp;FOR&nbsp;OUR&nbsp;FIRST&nbsp;ONE</p>
+    </div>
+
+    <div class="hero__badges" data-reveal-stagger style="--stagger-step:90ms;">
+      {HERO_BADGES.map((b, i) => (
+        <div class="hero__badge" style={`--i:${i};`}>
+          <div class="lbl">{b.en}<small>{b.ja}</small></div>
+          <div class="val"><span data-counter>{b.val}</span><em>{b.unit}</em>{b.note && <sup class="hero__badge-mark" aria-hidden="true">※</sup>}</div>
+        </div>
+      ))}
+    </div>
+
+    <p class="hero__note reveal" style="--i:11;">
+      ※耐震等級3にも対応可能。地域基準（秋田・宮城ほか）にも別途対応します。
+    </p>
+  </section>
+
+  {/* ========================================================
+       SECTION 2 · CONCEPT
+       ======================================================== */}
+  <section class="sec sec--paper concept" id="concept" data-screen-label="02 Concept">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">CONCEPT</span>
+        <span class="ja">G1という、ちょうどいい</span>
+      </div>
+
+      <div class="concept__grid">
+        <div class="reveal">
+          <h2 class="concept__title">
+            背伸びせず、<br />
+            妥協もしない。<br />
+            <span class="accent">ちょうどいい</span>家。
+          </h2>
+          <div class="concept__lead">
+            <p>
+              「G1」は、SUMIKAのスタンダードライン。
+              性能と価格のバランスをとった、
+              20〜30代のご家族の「最初の一棟」にちょうどいい家です。
+            </p>
+            <p>
+              毎日の暮らしに必要な性能はしっかりと、
+              けれど無理のない予算で。
+            </p>
+            <p>
+              住むほどに、納得が深まる家を。
+            </p>
+          </div>
+          <div class="concept__signoff">{BRAND.signoff}</div>
+        </div>
+
+        <div class="concept__media" data-reveal-stagger style="--stagger-step:120ms;">
+          {CONCEPT_PHOTOS.map((p, i) => (
+            p.img ? (
+              <div class="ph ph--filled" data-label={p.label} style={`--i:${i};`}>
+                <img src={toSrc(p.img)} alt={p.alt} loading="lazy" decoding="async" />
+              </div>
+            ) : (
+              <div class="ph" data-label={p.label} style={`--i:${i};`}></div>
+            )
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 3 · SPEC
+       ======================================================== */}
+  <section class="sec sec--paper2 spec-edi" id="spec" data-screen-label="03 Spec">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">SPEC</span>
+        <span class="ja">共通仕様 · {String(SPEC_ITEMS.length).padStart(2, '0')} ITEMS</span>
+      </div>
+
+      <div class="spec-edi__lead reveal">
+        <p class="spec-edi__lead-copy" set:html={SPEC_LEAD_COPY}></p>
+        <div class="spec-edi__lead-stat">
+          <div class="lab">— STANDARD INCLUDED</div>
+          <div class="num">{SPEC_ITEMS.length}<small>ITEMS</small></div>
+        </div>
+      </div>
+
+      <div class="spec-edi__cats">
+        {SPEC_CATEGORIES.map((cat, ci) => {
+          const isAlt = ci % 2 === 1;
+          return (
+            <article class={`spec-edi__cat${isAlt ? ' is-alt' : ''}`} data-reveal>
+              <div class="spec-edi__info">
+                <div class="spec-edi__head">
+                  <div class="meta">
+                    <span>{cat.code} · {String(cat.items.length).padStart(2, '0')} ITEMS</span>
+                    <i></i>
+                    <span>{cat.sectionRef}</span>
+                  </div>
+                  <h3>{cat.en}.<small>{cat.jp}</small></h3>
+                  <p class="desc">{cat.desc}</p>
+                </div>
+                <ol class="spec-edi__list">
+                  {cat.items.map((item) => (
+                    <li><span>{item}</span><span class="arr">→</span></li>
+                  ))}
+                </ol>
+              </div>
+              <div class="spec-edi__img">
+                <img src={cat.image.src} alt={`${cat.en} — ${cat.jp}`} loading="lazy" decoding="async" />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p class="spec-edi__note">
+        ※間取りにより、耐震等級3・UA値0.38以下・長期優良住宅の認定が不可能な場合があります。
+      </p>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 4 · EQUIPMENT
+       ======================================================== */}
+  <section class="g2eq" id="equipment" data-screen-label="04 Equipment">
+    <div class="g2eq__head">
+      <div>
+        <div class="g2eq__title">EQUIPMENT <span class="jp">標準設備</span></div>
+        <div class="g2eq__eyebrow reveal">Cinematic Standards</div>
+      </div>
+      <p class="g2eq__lead reveal" style="--i:1;" set:html={EQ_LEAD}></p>
+    </div>
+
+    <div class="g2eq__rail">
+      {EQ_ITEMS.map((e) => (
+        <article class="g2eq__card">
+          <div class="img" style={`background-image:url('${e.img}'), linear-gradient(160deg,#3d2817,#1a1816)`}></div>
+          <div class="body">
+            <div class="ttl">
+              {e.ttl.split('\n').map((line, j) => (
+                <>{j > 0 && <br/>}{line}</>
+              ))}
+              {e.sub && <small>{e.sub}</small>}
+            </div>
+            <div class="desc">{e.cap}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 5 · ACCESSORIES
+       ======================================================== */}
+  <section class="g2ac" data-screen-label="05 Accessories">
+    <div class="g2ac__title">ACCESSORIES <span class="jp">標準装備品</span></div>
+
+    <div class="g2ac__grid">
+      <div class="g2ac__list">
+        {ACC_LIST.map((a) => (
+          <div class="g2ac__row">
+            <span class="num">{a.num}</span>
+            <span class="name">{a.name}<small>{a.sub}</small></span>
+          </div>
+        ))}
+      </div>
+      <div class="g2ac__imgs">
+        {ACC_FRAMES.map((f) => (
+          <div
+            class="frame"
+            style={`background-image:linear-gradient(160deg, rgba(0,0,0,.2), rgba(0,0,0,.5)), url('${f.img}')`}
+            data-cap={f.cap}
+          ></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 6 · COMPARISON
+       ======================================================== */}
+  <section class="sec sec--paper" data-screen-label="06 Comparison">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">COMPARISON</span>
+        <span class="ja">他社との比較</span>
+      </div>
+
+      <p class="eq__lead reveal" style="margin-bottom:36px;">
+        他社では建物価格とは別途費用になっていることが多いものも、
+        G1には標準で含まれています。
+      </p>
+
+      <div class="cmp reveal">
+        <div class="cmp__row cmp__head">
+          <div></div>
+          <div>A&nbsp;社</div>
+          <div>B&nbsp;社</div>
+          <div class="us">G1</div>
+        </div>
+        {CMP_ITEMS.map((row) => (
+          <div class="cmp__row us-row">
+            <div class="item">{row.item}</div>
+            <div class={row.a === '○' ? 'yes' : 'ext'}>{row.a}</div>
+            <div class={row.b === '○' ? 'yes' : 'ext'}>{row.b}</div>
+            <div class="yes item-us">○</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 7 · PRICE
+       ====================================================== */}
+  <section class="sec sec--paper2" id="price" data-screen-label="07 Price">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">PRICE</span>
+        <span class="ja">価格</span>
+      </div>
+
+      <p class="eq__lead reveal" style="margin-bottom:36px;">
+        家の大きさで分かりやすく設定。
+      </p>
+
+      <!-- TODO: 客先確認後（CF-01/CF-02返信後）に正式価格に差し替え。
+           現在はdwell元価格+370万円の暫定価格。最終確認日：2026-05-10 -->
+      <div class="price__cards" data-reveal-stagger style="--stagger-step:80ms;">
+        {PRICE_CARDS.map((c, i) => (
+          <article class="price__card" style={`--i:${i};`}>
+            <div class="tsubo">{c.tsubo}</div>
+            <div class="size"><span data-counter>{c.size}</span><em>坪</em></div>
+            <div class="yen"><span data-counter>{c.yen}</span><em>万円</em></div>
+            <div class="meta"><span>{c.metaA}</span><span>{c.metaB}</span></div>
+          </article>
+        ))}
+      </div>
+
+      <div class="price__table-toolbar reveal">
+        <h3><small>DETAIL ／</small>1坪刻みの価格表</h3>
+        <div class="price__range">25 → 40 TSUBO ／ TAX INCL.</div>
+      </div>
+
+      <table class="price__table reveal">
+        <thead>
+          <tr>
+            <th style="width:14%;">SIZE</th><th>建物価格（税込）</th>
+            <th style="width:14%;">SIZE</th><th>建物価格（税込）</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PRICE_TABLE_LEFT.map((row, i) => (
+            <tr>
+              <td>{row.tsubo}</td><td>{row.yen}</td>
+              <td>{PRICE_TABLE_RIGHT[i].tsubo}</td><td>{PRICE_TABLE_RIGHT[i].yen}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="price__notes">
+        <span>※施工面積（ポーチ等含む）の価格です。</span>
+        <span>※施工エリアにより付帯工事が別途かかります。</span>
+        <span>※本価格表は2026年5月10日時点（税込）のものです。</span>
+        <span>※住宅資材全般の高騰など、経済情勢による価格の上昇については各営業担当にご確認ください。</span>
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 8 · GUARANTEE
+       ======================================================== */}
+  <section class="sec sec--ink" data-screen-label="08 Guarantee">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">GUARANTEE</span>
+        <span class="ja">保証</span>
+      </div>
+
+      <div class="gnt__grid" data-reveal-stagger style="--stagger-step:60ms;">
+        {GNT_ITEMS.map((g, i) => (
+          <div class="gnt__item" style={`--i:${i};`}>
+            <div class="yrs"><span data-counter>{g.yrs}</span><em>{g.unit}</em></div>
+            <div class="ttl">{g.ttl}</div>
+            {g.note && <div class="gnt__note">{g.note}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 9 · DESIGN
+       ======================================================== */}
+  <section class="sec sec--paper" id="design" data-screen-label="09 Design">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">DESIGN</span>
+        <span class="ja">デザイン</span>
+      </div>
+      <p class="dsn__sub reveal">選べる4つのデザイン。</p>
+      <p class="dsn__lead reveal">お客様の生活やお好みに合わせて、デザインをお選びいただけます。</p>
+
+      <div class="dsn__tabs reveal" role="tablist">
+        {DSN_TABS.map((t, i) => (
+          <button
+            class={`dsn__tab${i === 0 ? ' is-on' : ''}`}
+            data-tab={t.key}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {t.en}<small>{t.ja}</small>
+          </button>
+        ))}
+      </div>
+
+      <div class="dsn__panels reveal">
+        {DSN_TABS.map((t, i) => (
+          <div class={`dsn__panel${i === 0 ? ' is-on' : ''}`} data-panel={t.key} role="tabpanel">
+            <div class="dsn__panel-grid">
+              {t.photos.map((p) => (
+                p.img ? (
+                  <div class="ph ph--filled" data-label={p.label}>
+                    <img src={toSrc(p.img)} alt={`${t.ja} スタイル`} loading="lazy" decoding="async" />
+                  </div>
+                ) : (
+                  <div class="ph" data-label={p.label}></div>
+                )
+              ))}
+            </div>
+            <div class="dsn__copy">
+              <h4>
+                {t.title.split('\n').map((line, j) => (
+                  <>
+                    {j > 0 && <br />}{line}
+                  </>
+                ))}
+              </h4>
+              <p>{t.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 10 · LINE CTA
+       ======================================================== */}
+  <section class="sec sec--paper2" id="contact" data-screen-label="10 LINE CTA">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">CONTACT</span>
+        <span class="ja">お気軽にご相談ください</span>
+      </div>
+
+      <div class="line__wrap reveal">
+        <div>
+          <h3 class="line__head">価格・間取り・スケジュール、<br />なんでもLINEでお気軽に。</h3>
+          <p class="line__lead">
+            家づくりは、はじめての方ばかりです。
+            ちょっとした疑問から、土地のご相談、資金計画まで。
+            まずはLINEでお気軽に話してみませんか。
+          </p>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" class="line__btn">
+            <span class="ico">L</span>
+            <span>LINEでG1の相談をはじめる</span>
+            <span class="arr">→</span>
+          </a>
+          <a href={CATALOG_URL} target="_blank" rel="noopener noreferrer" class="line__sub">
+            <span>資料請求はこちら</span>
+            <span class="arr">→</span>
+          </a>
+        </div>
+        <div class="line__qr">
+          <img src={LINE_QR} alt="G1 LINE 友だち追加QRコード" loading="lazy" decoding="async" />
+          <div class="cap">PC&nbsp;·&nbsp;SCAN&nbsp;TO&nbsp;CHAT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 11 · LINEUP (Related)
+       ======================================================== */}
+  <section class="sec sec--paper" data-screen-label="11 Related">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="en">LINEUP</span>
+        <span class="ja">他のラインナップを見る</span>
+      </div>
+
+      <div class="rel__grid" data-reveal-stagger style="--stagger-step:90ms;">
+        {REL_ITEMS.map((r, i) => (
+          <a class="rel__card" href={r.href} style={`--i:${i}; --bg:url('${r.img}');`}>
+            <span class="arr">→</span>
+            <div class="en">{r.en}</div>
+            <div class="ja">{r.ja}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ========================================================
+       SECTION 12 · Footer
+       ======================================================== */}
+  <footer class="ft" data-screen-label="12 Footer">
+    <div class="ft__wrap">
+      <div class="ft__grid">
+        <div class="ft__brand">
+          <div class="ft__logo">
+            <span class="ft__logo-mark">SUMIKA</span>
+            <span class="ft__logo-sep">／</span>
+            <span class="ft__logo-line">Standard Line / G1</span>
+          </div>
+          <p class="ft__tag">{BRAND.tagline}<br/>{BRAND.subCopy}</p>
+        </div>
+        <div class="ft__col">
+          <h4>Lineup</h4>
+          <ul>
+            <li><span class="ft__current">G1 · Standard</span></li>
+            <li><a href="https://sumika-ltd.co.jp/g2/">G2 · High-Grade</a></li>
+            <li><a href="https://sumika-ltd.co.jp/zeh/">ZEH</a></li>
+            {/* Compact / With Cat は一旦非表示
+            <li><a href="https://sumika-ltd.co.jp/compact-house/">Compact Line</a></li>
+            <li><a href="https://sumika-ltd.co.jp/neko/">With Cat Line</a></li>
+            */}
+          </ul>
+        </div>
+        <div class="ft__col">
+          <h4>SUMIKA</h4>
+          <a href={MAIN_SITE_URL} class="ft__back">
+            <span class="ft__back-arr">←</span>
+            <span>Back to SUMIKA Homepage</span>
+          </a>
+        </div>
+      </div>
+      <div class="ft__bottom">
+        <span>© 2026 SUMIKA Co., Ltd.</span>
+        <span>Akita / Miyagi</span>
+      </div>
+    </div>
+  </footer>
+
+</BaseLayout>
+
+<script>
+  // ── Topbar solidify on scroll ──────────────────────────────
+  const tb = document.getElementById('topbar');
+  if (tb) {
+    const onScroll = () => tb.classList.toggle('solid', window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ── Mobile drawer toggle ───────────────────────────────────
+  const burger = document.getElementById('navBurger');
+  const drawer = document.getElementById('navDrawer');
+  const openDrawer = () => {
+    drawer?.classList.add('is-open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    burger?.setAttribute('aria-expanded', 'true');
+    burger?.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.classList.add('no-scroll');
+  };
+  const closeDrawer = () => {
+    drawer?.classList.remove('is-open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    burger?.setAttribute('aria-expanded', 'false');
+    burger?.setAttribute('aria-label', 'メニューを開く');
+    document.body.classList.remove('no-scroll');
+  };
+  burger?.addEventListener('click', () => {
+    if (drawer?.classList.contains('is-open')) closeDrawer();
+    else openDrawer();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer?.classList.contains('is-open')) closeDrawer();
+  });
+
+  // ── Topbar nav smooth scroll (desktop + drawer) ────────────
+  document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a, .nav-drawer__panel a').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#') && href.length > 1) {
+        const target = document.querySelector(href) as HTMLElement | null;
+        if (target) {
+          e.preventDefault();
+          if (drawer?.classList.contains('is-open')) closeDrawer();
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - 60,
+            behavior: 'smooth',
+          });
+        }
+      }
+    });
+  });
+
+  // EQUIPMENT slider — left/right scroll buttons
+  const track = document.getElementById('eqTrack');
+  if (track) {
+    document.querySelectorAll<HTMLButtonElement>('[data-eq]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const dir = parseInt(b.getAttribute('data-eq') || '1', 10);
+        const card = track.querySelector('.eq__card');
+        const step = card ? card.getBoundingClientRect().width + 20 : 320;
+        track.scrollBy({ left: dir * step, behavior: 'smooth' });
+      });
+    });
+  }
+
+  // DESIGN tabs
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.dsn__tab');
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => {
+      const key = t.getAttribute('data-tab');
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll<HTMLElement>('.dsn__panel').forEach((p) => {
+        p.classList.toggle('is-on', p.getAttribute('data-panel') === key);
+      });
+    });
+  });
+
+  // Number count-up  ·  HERO badges / PRICE cards / GUARANTEE years
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const formatNumber = (n: number, decimals: number, comma: boolean) => {
+      let s = n.toFixed(decimals);
+      if (comma) {
+        const [intPart, decPart] = s.split('.');
+        s = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (decPart ? '.' + decPart : '');
+      }
+      return s;
+    };
+    const countUp = (el: HTMLElement, duration = 1600) => {
+      const finalText = (el.textContent ?? '').trim();
+      if (!/^[0-9.,]+$/.test(finalText)) return;
+      const cleaned = finalText.replace(/,/g, '');
+      const target = parseFloat(cleaned);
+      if (Number.isNaN(target)) return;
+      const decimals = cleaned.includes('.') ? cleaned.split('.')[1].length : 0;
+      const hasComma = finalText.includes(',');
+      const start = performance.now();
+      el.textContent = formatNumber(0, decimals, hasComma);
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);  // easeOutCubic
+        el.textContent = formatNumber(target * eased, decimals, hasComma);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = finalText;
+      };
+      requestAnimationFrame(tick);
+    };
+    const counterIO = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            countUp(entry.target as HTMLElement);
+            counterIO.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.45 }
+    );
+    document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => counterIO.observe(el));
+  }
+</script>

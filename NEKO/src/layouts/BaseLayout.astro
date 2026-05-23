@@ -1,0 +1,94 @@
+---
+// SUMIKA WITH CAT LINE — 共通シェル
+import '../styles/neko.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { BRAND, MAIN_SITE_URL } from '../data/neko';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = `${BRAND.tagline} ${BRAND.subCopy}。${BRAND.leadCopy}`,
+  ogImage,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title}｜${BRAND.nameEn}｜SUMIKA`
+  : `SUMIKA ${BRAND.nameEn} — ${BRAND.tagline}`;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <a href={MAIN_SITE_URL} class="float-home" aria-label="SUMIKA ホームページへ戻る">
+      <span class="float-home__arr" aria-hidden="true">←</span>
+      <span class="float-home__lbl">SUMIKA</span>
+      <span class="float-home__sub">HOMEPAGE</span>
+    </a>
+
+    <script>
+      const prefers = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal on scroll  ·  .fade-up を観測
+      const targets = document.querySelectorAll<HTMLElement>('.fade-up');
+      if (prefers) {
+        targets.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+
+      // Scroll progress bar
+      const prog = document.getElementById('scrollProg');
+      if (prog && !prefers) {
+        const update = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const r = max > 0 ? window.scrollY / max : 0;
+          prog.style.transform = `scaleX(${r})`;
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+/*
+  デザイントークン — SUMIKA Compact Line (v2 / 2-page edition)
+  軽やかに、自分のペースで暮らす。
+  紙トーン × 墨緑 × 錆赤の3色軸。角丸は 0/2/4px のみ。
+*/
+:root {
+  /* Paper / base */
+  --paper:       #fbf8ef;       /* 基本背景・薄い紙 */
+  --paper-deep:  #f3eede;       /* 深いセクション背景 */
+  --paper-soft:  #f7f2e3;       /* HERO 等のソフト面 */
+  --paper-3:     #fbf8ef;       /* 互換: pcfigure 等 */
+  --paper-2:     #f3eede;       /* 互換: フッター背景 */
+
+  /* Ink */
+  --ink:         #1f1d18;       /* 本文・主見出し */
+  --ink-soft:    #4a4538;       /* 補助テキスト */
+  --ink-mute:    #7a7468;       /* キャプション */
+
+  /* Accent */
+  --sumi:        #3a4a3d;       /* 墨緑（CTA帯・アクセント） */
+  --sumi-dark:   #2d3a30;       /* 墨緑濃 */
+  --sumi-green:  #3a4a3d;       /* alias */
+  --sumi-green-2:#4d5d50;
+  --rust:        #b25b3e;       /* 錆赤・最小限のハイライト */
+
+  /* Brand colors */
+  --line-brand:  #06C755;       /* LINE（LINE 以外で使用禁止） */
+
+  /* Lines */
+  --line:        #d9d2c3;
+  --line-soft:   #ebe5d6;
+  --line-dark:   rgba(235,229,214,.18);
+  --rule:        rgba(31,29,24,0.15);
+  --rule-strong: rgba(31,29,24,0.35);
+
+  /* Border compounds */
+  --line-2:    1px solid var(--line);
+  --line-1:    1px solid var(--line-soft);
+  --line-hair: 1px solid rgba(31,29,24,.18);
+
+  /* Radius (8px以上禁止) */
+  --radius-s: 2px;
+  --radius-m: 4px;
+
+  /* Fonts */
+  --f-sans-jp:  "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --f-serif-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-en:       "Work Sans", sans-serif;
+  --f-italic:   "Cormorant Garamond", serif;
+
+  /* Aliases for new design */
+  --jp:         var(--f-sans-jp);
+  --jp-mincho:  var(--f-serif-jp);
+  --en:         var(--f-en);
+  --en-serif:   var(--f-italic);
+
+  /* Layout */
+  --max:    1200px;
+  --maxW:   1180px;
+  --gut:    clamp(20px, 4vw, 56px);
+  --gutter: clamp(20px, 4vw, 56px);
+
+  /* Spacing scale */
+  --sp-1: 8px;   --sp-2: 12px;  --sp-3: 16px;  --sp-4: 20px;
+  --sp-5: 28px;  --sp-6: 40px;  --sp-7: 56px;  --sp-8: 80px;
+  --sp-9: 112px;
+}

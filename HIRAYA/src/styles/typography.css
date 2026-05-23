@@ -1,0 +1,22 @@
+/*
+  タイポグラフィユーティリティ（Design handoff準拠）
+  - 和文: palt で約物ツメ・行間 1.9〜2.1
+  - 英文(Work Sans): Eyebrow / Meta / Nav に限定
+  - 英文(Cormorant Garamond): Italic accent / 数値装飾に限定
+*/
+
+.eyebrow, .en-label {
+  font-family: var(--f-en);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.italic-accent {
+  font-family: var(--f-italic);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}

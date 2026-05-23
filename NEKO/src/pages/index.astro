@@ -1,0 +1,289 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  BRAND,
+  CONCEPTS,
+  FEATURES_FOR_CATS,
+  FEATURES_FOR_HUMANS,
+  PLANS,
+  LIFESTYLE_TILES,
+  REL_ITEMS,
+  LINE_URL,
+} from '../data/neko';
+
+const BASE = import.meta.env.BASE_URL;
+---
+<BaseLayout title={BRAND.nameJa}>
+
+  {/* ============ HERO ============ */}
+  <section class="hero" data-screen-label="01 Hero">
+    <div class="hero-meta">
+      <div>
+        <div>SUMIKA WITH CAT LINE</div>
+        <div class="mute">Brand Site &nbsp;·&nbsp; 2026 Edition</div>
+      </div>
+      <div class="right">
+        <div>No. 001 / Brand</div>
+        <div class="mute">Living With Cats</div>
+      </div>
+    </div>
+
+    <div class="hero-stack">
+      <div>
+        <div class="hero-en">Living with cats · by SUMIKA</div>
+        <h1 class="hero-title">猫も人も、<br /><span class="accent">心地よく。</span></h1>
+        <div class="hero-sub">家族の一員と、暮らしのかたち。</div>
+        <p class="hero-lead">
+          キャットウォーク、専用設計、脱走防止——<br />
+          猫の習性に寄り添いながら、人の暮らしも豊かに。
+        </p>
+      </div>
+      <div class="hero-figure" aria-label="Hero / cat in warm living">
+        <img src={`${BASE}img/cat_hero_main.jpg`} alt="窓辺で寛ぐ猫" loading="eager" decoding="async" />
+        <div class="hero-figure-meta">
+          <div class="num">01</div>
+          <div>Hero / Image</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="scroll"><span class="line"></span><span>Scroll</span></div>
+      <div>SUMIKA · CO., LTD. — EST. 2008</div>
+    </div>
+  </section>
+
+  {/* ============ CONCEPT ============ */}
+  <section class="concept" id="concept" data-screen-label="02 Concept">
+    <div class="wrap">
+      <div class="concept-head">
+        <div>
+          <div class="eyebrow fade-up">Concept · 共生のかたち</div>
+          <h2 class="h2 fade-up delay-1">お互いの空間を、<br /><em>尊重する家。</em></h2>
+        </div>
+        <p class="lead fade-up delay-2">
+          猫には、上に登りたい本能がある。<br />
+          人には、ゆったりくつろぐ場所が必要。<br />
+          どちらもひとつ屋根の下で、心地よく。
+        </p>
+      </div>
+
+      <div class="concepts">
+        {CONCEPTS.map((c, i) => (
+          <article class={`concept-card fade-up${i === 1 ? ' delay-1' : i === 2 ? ' delay-2' : ''}`}>
+            <div class="glyph">{c.no}</div>
+            <div class="num">— {c.en}</div>
+            <div class="ttl">{c.en}</div>
+            <h3 class="jp">{c.title}</h3>
+            <p>{c.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ============ FEATURE ============ */}
+  <section class="feature" id="feature" data-screen-label="03 Feature">
+    <div class="wrap">
+      <div class="feature-head">
+        <div>
+          <div class="eyebrow fade-up">Feature · 8つの機能</div>
+          <h2 class="h2 fade-up delay-1">猫も人も、<br /><em>それぞれに、心地よく。</em></h2>
+        </div>
+        <p class="lead fade-up delay-2">
+          猫のための4つの機能と、人の暮らしを支える4つの機能。<br />
+          両方持ってこその、猫と暮らす家は完成します。
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-col fade-up">
+          <h3>
+            <span class="label">For Cats &nbsp;·&nbsp; 猫のための4機能</span>
+            <span class="count">04 / 08</span>
+          </h3>
+          <div class="jp-h">猫の本能に寄り添う設計。</div>
+          <div class="feature-list">
+            {FEATURES_FOR_CATS.map((f) => (
+              <div class="feature-item">
+                <div class="top">
+                  <div class="code">{f.code}</div>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--cat-paw)">
+                    <path d="M3 18 H21 M3 14 H14 M3 10 H21 M10 6 H21" />
+                  </svg>
+                </div>
+                <h4 class="name">{f.name}</h4>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="feature-col fade-up delay-2">
+          <h3>
+            <span class="label">For Humans &nbsp;·&nbsp; 人のための4機能</span>
+            <span class="count">04 / 08</span>
+          </h3>
+          <div class="jp-h">暮らしを支える、安心の機能。</div>
+          <div class="feature-list">
+            {FEATURES_FOR_HUMANS.map((f) => (
+              <div class="feature-item">
+                <div class="top">
+                  <div class="code">{f.code}</div>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+                    <rect x="4" y="3" width="16" height="18" rx="1"/>
+                    <path d="M9 12 H15 M9 8 H15"/>
+                    <circle cx="14" cy="16" r="1" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h4 class="name">{f.name}</h4>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ PLAN PREVIEW ============ */}
+  <section class="plans" id="plans" data-screen-label="04 Plan">
+    <div class="wrap">
+      <div class="plans-head">
+        <div>
+          <div class="eyebrow fade-up">Plan · 3 Variations</div>
+          <h2 class="h2 fade-up delay-1">猫の数で、<br /><em>選べる3つの間取り。</em></h2>
+        </div>
+        <p class="lead fade-up delay-2">
+          同じ広さでも、猫の数や生活スタイルで最適な間取りは変わります。<br />
+          家族構成と猫たちの性格に合わせた、3つのベースプラン。
+        </p>
+      </div>
+
+      <div class="plans-grid">
+        {PLANS.map((p, i) => (
+          <a href={`${BASE}plan/#plan-${p.code.toLowerCase()}`} class={`plan-card fade-up${i === 1 ? ' delay-1' : i === 2 ? ' delay-2' : ''}`}>
+            <div class="cats">
+              {[0, 1, 2].map((j) => (
+                <span class={`cat-dot${j >= p.cats ? ' muted' : ''}`}>
+                  {j < p.cats && (
+                    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>
+                  )}
+                </span>
+              ))}
+            </div>
+            <div class="index">{p.idx} / Plan {p.code}</div>
+            <div class="ttl-en">{p.en}</div>
+            <div class="ttl-jp" set:html={p.homeShort.replace(/\n/g, '<br />')}></div>
+            <p>{p.homeShortDesc}</p>
+            <div class="meta">
+              <span>— {p.homeMeta}</span>
+              <span class="arrow">Plan詳細を見る →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ============ LIFESTYLE ============ */}
+  <section class="life" data-screen-label="05 Lifestyle">
+    <div class="wrap">
+      <div class="life-head">
+        <div class="eyebrow fade-up">Lifestyle · 猫と暮らす日常</div>
+        <h2 class="h2 fade-up delay-1">猫がいる、<br /><em>毎日の風景。</em></h2>
+        <p class="lead fade-up delay-2">
+          朝起きて、隣にいる小さな気配。<br />
+          コーヒーを淹れる音にぱっと寄ってくる足音。<br />
+          家族の一員と過ごす時間が、家を豊かにします。
+        </p>
+      </div>
+
+      <div class="life-grid">
+        {LIFESTYLE_TILES.map((t, i) => (
+          <figure class={`life-tile ${t.id} fade-up${i ? ` delay-${Math.min(i, 3)}` : ''}`}>
+            <img src={`${BASE}img/${t.img}`} alt={t.alt} loading="lazy" decoding="async" />
+            <figcaption class="cap">
+              <div class="num">{t.no}</div>
+              <div class="ttl">{t.en} — {t.ja}</div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ============ CONTACT (4サイト共通) ============ */}
+  <section class="c-sec c-sec--paper2" id="contact" data-screen-label="06 Contact">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">CONTACT</span>
+        <span class="c-sec__head-ja">お気軽にご相談ください</span>
+      </div>
+      <div class="c-cta__wrap">
+        <div>
+          <h3 class="c-cta__head-jp">価格・間取り・スケジュール、<br/>なんでもLINEでお気軽に。</h3>
+          <p class="c-cta__lead">
+            「うちの猫、こんな性格だけど合いますか？」「多頭飼いだけど大丈夫？」——
+            どんな疑問もLINEで送ってください。営業電話はいたしません。
+            あなたと猫の暮らしについて、一緒に考える時間を持てればと思います。
+          </p>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" class="c-cta__btn">
+            <span class="c-cta__btn-ico">L</span>
+            <span>LINEで猫と暮らす家の相談をはじめる</span>
+            <span class="c-cta__btn-arr">→</span>
+          </a>
+        </div>
+        <div class="c-cta__qr">
+          <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="21" height="21" fill="#fff"/>
+            <g fill="#1a1a1a">
+              <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z" fill-rule="evenodd"/>
+              <path d="M14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3z" fill-rule="evenodd"/>
+              <path d="M0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/>
+              <rect x="8"  y="0"  width="1" height="1"/><rect x="10" y="0"  width="1" height="1"/><rect x="12" y="0"  width="1" height="1"/>
+              <rect x="8"  y="2"  width="2" height="1"/><rect x="11" y="2"  width="1" height="1"/><rect x="13" y="2"  width="1" height="1"/>
+              <rect x="8"  y="4"  width="1" height="2"/><rect x="10" y="4"  width="2" height="1"/><rect x="12" y="5"  width="1" height="2"/>
+              <rect x="0"  y="8"  width="1" height="1"/><rect x="2"  y="8"  width="2" height="1"/><rect x="5"  y="8"  width="1" height="2"/>
+              <rect x="7"  y="8"  width="2" height="1"/><rect x="10" y="8"  width="1" height="2"/><rect x="12" y="8"  width="2" height="1"/>
+              <rect x="15" y="8"  width="1" height="1"/><rect x="17" y="8"  width="2" height="2"/><rect x="20" y="8"  width="1" height="2"/>
+              <rect x="1"  y="10" width="2" height="1"/><rect x="4"  y="10" width="1" height="2"/><rect x="6"  y="10" width="2" height="1"/>
+              <rect x="9"  y="10" width="1" height="2"/><rect x="11" y="11" width="2" height="1"/><rect x="14" y="10" width="1" height="2"/>
+              <rect x="16" y="10" width="2" height="1"/><rect x="19" y="10" width="1" height="2"/>
+              <rect x="0"  y="12" width="2" height="1"/><rect x="3"  y="12" width="1" height="2"/><rect x="5"  y="13" width="2" height="1"/>
+              <rect x="8"  y="12" width="1" height="2"/><rect x="10" y="13" width="2" height="1"/><rect x="13" y="12" width="1" height="2"/>
+              <rect x="15" y="13" width="2" height="1"/><rect x="18" y="12" width="1" height="2"/><rect x="20" y="13" width="1" height="1"/>
+              <rect x="8"  y="14" width="2" height="1"/><rect x="11" y="14" width="1" height="2"/><rect x="13" y="14" width="2" height="1"/>
+              <rect x="16" y="15" width="2" height="1"/><rect x="19" y="14" width="2" height="2"/>
+              <rect x="8"  y="16" width="1" height="2"/><rect x="10" y="17" width="2" height="1"/><rect x="13" y="17" width="1" height="2"/>
+              <rect x="15" y="17" width="2" height="1"/><rect x="18" y="17" width="1" height="2"/><rect x="20" y="17" width="1" height="2"/>
+              <rect x="8"  y="19" width="2" height="2"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="20" width="2" height="1"/>
+              <rect x="16" y="19" width="1" height="2"/><rect x="18" y="20" width="3" height="1"/>
+            </g>
+          </svg>
+          <div class="c-cta__qr-cap">PC · SCAN TO CHAT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ LINEUP (4サイト共通) ============ */}
+  <section class="c-sec c-sec--paper" data-screen-label="07 Lineup">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">LINEUP</span>
+        <span class="c-sec__head-ja">他のラインナップを見る</span>
+      </div>
+      <div class="c-lineup__grid">
+        {REL_ITEMS.map((r) => (
+          <a class="c-lineup__card" href={r.href} style={`--bg:url('${r.img}');`}>
+            <span class="c-lineup__arr">→</span>
+            <div class="c-lineup__en">{r.en}</div>
+            <div class="c-lineup__ja">{r.ja}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

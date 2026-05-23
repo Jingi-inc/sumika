@@ -1,0 +1,143 @@
+---
+// § 06 Accessories — G2 と同じデザイン（リスト + 代表写真2列）
+import { ACC_LIST, ACC_FRAMES } from '../data/zeh';
+---
+<section class="g2ac" id="accessories">
+  <div class="g2ac__title">ACCESSORIES <span class="jp">標準装備品</span></div>
+
+  <div class="g2ac__grid">
+    <div class="g2ac__list">
+      {ACC_LIST.map((a) => (
+        <div class="g2ac__row">
+          <span class="num">{a.num}</span>
+          <span class="name">{a.name}<small>{a.sub}</small></span>
+        </div>
+      ))}
+    </div>
+    <div class="g2ac__imgs">
+      {ACC_FRAMES.map((f) => (
+        <div
+          class="frame"
+          style={`background-image:linear-gradient(160deg, rgba(0,0,0,.2), rgba(0,0,0,.5)), url('${f.img}')`}
+          data-cap={f.cap}
+        ></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .g2ac{
+    --g2-brass:  #a8956b;
+    --g2-brown:  #2a2520;
+    --g2-paper2: #ebe5d8;
+    --g2-line-l: rgba(61, 40, 23, 0.18);
+
+    padding: clamp(96px, 14vw, 200px) clamp(24px, 6vw, 120px);
+    background: var(--g2-paper2);
+    color: var(--g2-brown);
+  }
+  .g2ac__title{
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: #3d2817;
+    display: inline-block;
+  }
+  .g2ac__title::before{
+    content: '';
+    display: inline-block;
+    width: 42px; height: 1px;
+    background: #3d2817;
+    vertical-align: middle;
+    margin-right: 18px;
+    opacity: 0.7;
+  }
+  .g2ac__title .jp{
+    margin-left: 24px;
+    font-family: 'Noto Serif JP', serif;
+    color: var(--g2-brown);
+    letter-spacing: 0.18em;
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  .g2ac__grid{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+  }
+  .g2ac__list{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--g2-line-l);
+  }
+  .g2ac__row{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: baseline;
+    padding: 22px 14px;
+    border-bottom: 1px solid var(--g2-line-l);
+    transition: padding 0.4s ease, background 0.4s ease;
+  }
+  .g2ac__row:nth-child(odd){ border-right: 1px solid var(--g2-line-l); }
+  .g2ac__row:hover{ padding-left: 22px; background: rgba(168, 149, 107, 0.06); }
+  .g2ac__row .num{
+    font-family: 'Montserrat', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    color: var(--g2-brass);
+  }
+  .g2ac__row .name{
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.02rem;
+    letter-spacing: 0.08em;
+    color: var(--g2-brown);
+  }
+  .g2ac__row .name small{
+    display: block;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: rgba(42, 37, 32, 0.6);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .g2ac__imgs{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .g2ac__imgs .frame{
+    aspect-ratio: 1 / 1;
+    background-size: cover;
+    background-position: center;
+    background-color: #3d2817;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .g2ac__imgs .frame::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .g2ac__imgs .frame:hover{ transform: translateY(-4px); }
+  .g2ac__imgs .frame:hover::before{ opacity: 0.6; }
+
+  @media (max-width: 1000px){
+    .g2ac__grid{ grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 640px){
+    .g2ac__list{ grid-template-columns: 1fr; }
+    .g2ac__row:nth-child(odd){ border-right: 0; }
+  }
+</style>

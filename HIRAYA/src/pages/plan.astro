@@ -1,0 +1,283 @@
+---
+// Plan — SUMIKA Compact Line (3 SVG floor plans + SPEC + CTA)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PLANS, SPEC, LINE_URL, REL_ITEMS } from '../data/site';
+
+const BASE = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Plan — 15坪に、3つの暮らし方。">
+  <main class="wrap">
+    <article class="subpage">
+      <header class="sub-hdr">
+        <div>
+          <span class="en">Plan — 3 Variations</span>
+          <h1>15坪に、<br />3つの暮らし方。</h1>
+        </div>
+        <div class="meta">No. 02 / 02<br />Three Base Plans</div>
+      </header>
+
+      <p class="plan-lede">間仕切りと収納の位置、それに窓の向き。同じ15坪でも、この3つを動かすだけで、家はずいぶん違う表情になります。あなたの暮らしのかたちに合わせて、ベースプランをお選びください。</p>
+
+      {/* ───────────── Plan A ───────────── */}
+      <article class="plan-card r" id="plan-a">
+        <div class="pc-figure">
+          <div class="fig-top"><span>FIG. A — FLOOR PLAN</span><span>1/100</span></div>
+          <svg class="fig-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-label="Plan A 平面図">
+            <defs>
+              <pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#1f1d18" stroke-width=".5" opacity=".35" />
+              </pattern>
+            </defs>
+            <rect x="30" y="40" width="440" height="320" fill="#fbf8ef" stroke="#1f1d18" stroke-width="2" />
+            <line x1="210" y1="40"  x2="210" y2="220" stroke="#1f1d18" stroke-width="1" />
+            <line x1="30"  y1="220" x2="470" y2="220" stroke="#1f1d18" stroke-width="1" />
+            <line x1="320" y1="220" x2="320" y2="360" stroke="#1f1d18" stroke-width="1" />
+            <line x1="210" y1="130" x2="470" y2="130" stroke="#1f1d18" stroke-width="1" />
+            <line x1="380" y1="40"  x2="380" y2="130" stroke="#1f1d18" stroke-width="1" />
+            <path d="M 210 135 A 25 25 0 0 0 235 160" fill="none" stroke="#3a4a3d" stroke-width=".8" />
+            <path d="M 320 225 A 22 22 0 0 1 342 247" fill="none" stroke="#3a4a3d" stroke-width=".8" />
+            <line x1="210" y1="185" x2="210" y2="215" stroke="#fbf8ef" stroke-width="2" />
+            <line x1="170" y1="220" x2="210" y2="220" stroke="#fbf8ef" stroke-width="2" />
+            <line x1="320" y1="260" x2="320" y2="300" stroke="#fbf8ef" stroke-width="2" />
+            <g font-family="Work Sans, sans-serif" font-size="11" letter-spacing="2" fill="#1f1d18">
+              <text x="120" y="140" text-anchor="middle">LDK</text>
+              <text x="120" y="155" text-anchor="middle" font-size="8" opacity=".6">18.5㎡</text>
+              <text x="295" y="90"  text-anchor="middle">KITCHEN</text>
+              <text x="430" y="90"  text-anchor="middle">ENTRY</text>
+              <text x="120" y="300" text-anchor="middle">BEDROOM</text>
+              <text x="120" y="315" text-anchor="middle" font-size="8" opacity=".6">10.2㎡</text>
+              <text x="265" y="300" text-anchor="middle" font-size="10">BATH</text>
+              <text x="400" y="300" text-anchor="middle" font-size="10">DECK</text>
+            </g>
+            <rect x="50"  y="240" width="80" height="50" fill="url(#hatchA)" opacity=".4" />
+            <rect x="225" y="60"  width="50" height="30" fill="none" stroke="#1f1d18" stroke-width=".6" opacity=".5" />
+            <circle cx="360" cy="290" r="18" fill="none" stroke="#1f1d18" stroke-width=".6" opacity=".5" />
+            <g transform="translate(445,60)">
+              <circle r="14" fill="none" stroke="#1f1d18" stroke-width=".6" />
+              <line x1="0" y1="-14" x2="0" y2="-4" stroke="#3a4a3d" stroke-width="1.2" />
+              <text y="-18" text-anchor="middle" font-size="8" font-family="Work Sans" letter-spacing="1" fill="#3a4a3d">N</text>
+            </g>
+          </svg>
+          <div class="fig-bot"><span>A / 01</span><span>scale: 0 1 2 3m</span></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-idx"><span class="num">{PLANS[0].idx}</span><span>Plan {PLANS[0].code}</span></div>
+          <h3>{PLANS[0].nameJa}</h3>
+          <div class="pc-sub">{PLANS[0].nameEnSub}</div>
+          <p class="pc-desc">{PLANS[0].desc}</p>
+          <div class="pc-spec">
+            <div><span class="k">Total Area</span><span class="v">{PLANS[0].totalArea}</span></div>
+            <div><span class="k">LDK</span><span class="v">{PLANS[0].ldk}</span></div>
+            <div><span class="k">Bedroom</span><span class="v">{PLANS[0].bedrooms}</span></div>
+          </div>
+          <div class="pc-scene">
+            <div class="lbl">A Scene For —</div>
+            <p>{PLANS[0].scene}</p>
+          </div>
+        </div>
+      </article>
+
+      {/* ───────────── Plan B ───────────── */}
+      <article class="plan-card r" id="plan-b">
+        <div class="pc-figure">
+          <div class="fig-top"><span>FIG. B — FLOOR PLAN</span><span>1/100</span></div>
+          <svg class="fig-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-label="Plan B 平面図">
+            <rect x="30" y="60" width="440" height="280" fill="#fbf8ef" stroke="#1f1d18" stroke-width="2" />
+            <line x1="30"  y1="200" x2="470" y2="200" stroke="#1f1d18" stroke-width="1" />
+            <line x1="180" y1="60"  x2="180" y2="200" stroke="#1f1d18" stroke-width="1" />
+            <line x1="340" y1="60"  x2="340" y2="200" stroke="#1f1d18" stroke-width="1" />
+            <line x1="250" y1="200" x2="250" y2="340" stroke="#1f1d18" stroke-width="1" />
+            <line x1="180" y1="170" x2="180" y2="195" stroke="#fbf8ef" stroke-width="2" />
+            <line x1="340" y1="170" x2="340" y2="195" stroke="#fbf8ef" stroke-width="2" />
+            <line x1="250" y1="240" x2="250" y2="275" stroke="#fbf8ef" stroke-width="2" />
+            <g font-family="Work Sans, sans-serif" font-size="11" letter-spacing="2" fill="#1f1d18">
+              <text x="105" y="135" text-anchor="middle">BEDROOM A</text>
+              <text x="260" y="135" text-anchor="middle">LDK</text>
+              <text x="260" y="150" text-anchor="middle" font-size="8" opacity=".6">20.1㎡</text>
+              <text x="405" y="135" text-anchor="middle">BEDROOM B</text>
+              <text x="140" y="275" text-anchor="middle" font-size="10">BATH</text>
+              <text x="380" y="275" text-anchor="middle">STUDY</text>
+            </g>
+            <rect x="210" y="80" width="100" height="30" fill="none" stroke="#1f1d18" stroke-width=".6" opacity=".5" />
+            <line x1="75" y1="100" x2="135" y2="100" stroke="#1f1d18" stroke-width=".8" opacity=".5" />
+            <line x1="75" y1="110" x2="135" y2="110" stroke="#1f1d18" stroke-width=".8" opacity=".5" />
+            <g transform="translate(445,80)">
+              <circle r="14" fill="none" stroke="#1f1d18" stroke-width=".6" />
+              <line x1="0" y1="-14" x2="0" y2="-4" stroke="#3a4a3d" stroke-width="1.2" />
+              <text y="-18" text-anchor="middle" font-size="8" font-family="Work Sans" letter-spacing="1" fill="#3a4a3d">N</text>
+            </g>
+          </svg>
+          <div class="fig-bot"><span>B / 01</span><span>scale: 0 1 2 3m</span></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-idx"><span class="num">{PLANS[1].idx}</span><span>Plan {PLANS[1].code}</span></div>
+          <h3>{PLANS[1].nameJa}</h3>
+          <div class="pc-sub">{PLANS[1].nameEnSub}</div>
+          <p class="pc-desc">{PLANS[1].desc}</p>
+          <div class="pc-spec">
+            <div><span class="k">Total Area</span><span class="v">{PLANS[1].totalArea}</span></div>
+            <div><span class="k">LDK</span><span class="v">{PLANS[1].ldk}</span></div>
+            <div><span class="k">Bedroom</span><span class="v">{PLANS[1].bedrooms}</span></div>
+          </div>
+          <div class="pc-scene">
+            <div class="lbl">A Scene For —</div>
+            <p>{PLANS[1].scene}</p>
+          </div>
+        </div>
+      </article>
+
+      {/* ───────────── Plan C ───────────── */}
+      <article class="plan-card r" id="plan-c">
+        <div class="pc-figure">
+          <div class="fig-top"><span>FIG. C — FLOOR PLAN</span><span>1/100</span></div>
+          <svg class="fig-svg" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" aria-label="Plan C 平面図">
+            <defs>
+              <pattern id="hatchC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#3a4a3d" stroke-width=".5" opacity=".35" />
+              </pattern>
+            </defs>
+            <rect x="30"  y="40"  width="440" height="320" fill="#fbf8ef" stroke="#1f1d18" stroke-width="2" />
+            <line x1="280" y1="40"  x2="280" y2="230" stroke="#1f1d18" stroke-width="1" />
+            <line x1="280" y1="230" x2="470" y2="230" stroke="#1f1d18" stroke-width="1" />
+            <line x1="30"  y1="260" x2="280" y2="260" stroke="#1f1d18" stroke-width="1" />
+            <line x1="170" y1="260" x2="170" y2="360" stroke="#1f1d18" stroke-width="1" />
+            <rect x="300" y="260" width="150" height="80" fill="url(#hatchC)" stroke="#1f1d18" stroke-width=".6" stroke-dasharray="3 3" />
+            <line x1="280" y1="150" x2="280" y2="180" stroke="#fbf8ef" stroke-width="2" />
+            <line x1="170" y1="290" x2="170" y2="320" stroke="#fbf8ef" stroke-width="2" />
+            <g font-family="Work Sans, sans-serif" font-size="11" letter-spacing="2" fill="#1f1d18">
+              <text x="155" y="145" text-anchor="middle">STUDIO</text>
+              <text x="155" y="160" text-anchor="middle" font-size="8" opacity=".6">23.8㎡</text>
+              <text x="375" y="145" text-anchor="middle">ATELIER</text>
+              <text x="100" y="315" text-anchor="middle" font-size="10">BATH</text>
+              <text x="225" y="315" text-anchor="middle">BEDROOM</text>
+              <text x="375" y="305" text-anchor="middle" font-size="9" fill="#3a4a3d">INNER GARDEN</text>
+            </g>
+            <g transform="translate(445,60)">
+              <circle r="14" fill="none" stroke="#1f1d18" stroke-width=".6" />
+              <line x1="0" y1="-14" x2="0" y2="-4" stroke="#3a4a3d" stroke-width="1.2" />
+              <text y="-18" text-anchor="middle" font-size="8" font-family="Work Sans" letter-spacing="1" fill="#3a4a3d">N</text>
+            </g>
+          </svg>
+          <div class="fig-bot"><span>C / 01</span><span>scale: 0 1 2 3m</span></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-idx"><span class="num">{PLANS[2].idx}</span><span>Plan {PLANS[2].code}</span></div>
+          <h3>{PLANS[2].nameJa}</h3>
+          <div class="pc-sub">{PLANS[2].nameEnSub}</div>
+          <p class="pc-desc">{PLANS[2].desc}</p>
+          <div class="pc-spec">
+            <div><span class="k">Total Area</span><span class="v">{PLANS[2].totalArea}</span></div>
+            <div><span class="k">LDK</span><span class="v">{PLANS[2].ldk}</span></div>
+            <div><span class="k">Room</span><span class="v">{PLANS[2].bedrooms}</span></div>
+          </div>
+          <div class="pc-scene">
+            <div class="lbl">A Scene For —</div>
+            <p>{PLANS[2].scene}</p>
+          </div>
+        </div>
+      </article>
+    </article>
+  </main>
+
+  {/* ===================== SPEC ===================== */}
+  <section class="spec-sec" data-screen-label="Plan / SPEC">
+    <div class="wrap">
+      <div class="sec-head r">
+        <div>
+          <div class="lab">Spec — Common Specifications</div>
+          <h2>3つのプランすべてに、<br />共通する基本性能。</h2>
+        </div>
+        <p>面積を抑えた分、見えない部分の質に手をかけています。</p>
+      </div>
+
+      <div class="spec-grid r">
+        {SPEC.map((s) => (
+          <div><span class="k">{s.k}</span><span class="v">{s.v}</span></div>
+        ))}
+      </div>
+
+      <p class="spec-note">
+        ※ 間取り・敷地条件により、性能値は変動する場合があります。<br />
+        ※ 価格は2026年5月10日時点。客先確認後に正式価格に差し替えます。
+      </p>
+    </div>
+  </section>
+
+  {/* ===================== CONTACT (4サイト共通) ===================== */}
+  <section class="c-sec c-sec--paper2" id="contact">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">CONTACT</span>
+        <span class="c-sec__head-ja">お気軽にご相談ください</span>
+      </div>
+      <div class="c-cta__wrap">
+        <div>
+          <h3 class="c-cta__head-jp">価格・間取り・スケジュール、<br/>なんでもLINEでお気軽に。</h3>
+          <p class="c-cta__lead">
+            家づくりは、はじめての方ばかりです。
+            ちょっとした疑問から、土地のご相談、資金計画まで。
+            まずはLINEでお気軽に話してみませんか。
+          </p>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" class="c-cta__btn">
+            <span class="c-cta__btn-ico">L</span>
+            <span>LINEでコンパクト平屋の相談をはじめる</span>
+            <span class="c-cta__btn-arr">→</span>
+          </a>
+        </div>
+        <div class="c-cta__qr">
+          <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="21" height="21" fill="#fff"/>
+            <g fill="#1a1a1a">
+              <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z" fill-rule="evenodd"/>
+              <path d="M14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3z" fill-rule="evenodd"/>
+              <path d="M0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/>
+              <rect x="8"  y="0"  width="1" height="1"/><rect x="10" y="0"  width="1" height="1"/><rect x="12" y="0"  width="1" height="1"/>
+              <rect x="8"  y="2"  width="2" height="1"/><rect x="11" y="2"  width="1" height="1"/><rect x="13" y="2"  width="1" height="1"/>
+              <rect x="8"  y="4"  width="1" height="2"/><rect x="10" y="4"  width="2" height="1"/><rect x="12" y="5"  width="1" height="2"/>
+              <rect x="0"  y="8"  width="1" height="1"/><rect x="2"  y="8"  width="2" height="1"/><rect x="5"  y="8"  width="1" height="2"/>
+              <rect x="7"  y="8"  width="2" height="1"/><rect x="10" y="8"  width="1" height="2"/><rect x="12" y="8"  width="2" height="1"/>
+              <rect x="15" y="8"  width="1" height="1"/><rect x="17" y="8"  width="2" height="2"/><rect x="20" y="8"  width="1" height="2"/>
+              <rect x="1"  y="10" width="2" height="1"/><rect x="4"  y="10" width="1" height="2"/><rect x="6"  y="10" width="2" height="1"/>
+              <rect x="9"  y="10" width="1" height="2"/><rect x="11" y="11" width="2" height="1"/><rect x="14" y="10" width="1" height="2"/>
+              <rect x="16" y="10" width="2" height="1"/><rect x="19" y="10" width="1" height="2"/>
+              <rect x="0"  y="12" width="2" height="1"/><rect x="3"  y="12" width="1" height="2"/><rect x="5"  y="13" width="2" height="1"/>
+              <rect x="8"  y="12" width="1" height="2"/><rect x="10" y="13" width="2" height="1"/><rect x="13" y="12" width="1" height="2"/>
+              <rect x="15" y="13" width="2" height="1"/><rect x="18" y="12" width="1" height="2"/><rect x="20" y="13" width="1" height="1"/>
+              <rect x="8"  y="14" width="2" height="1"/><rect x="11" y="14" width="1" height="2"/><rect x="13" y="14" width="2" height="1"/>
+              <rect x="16" y="15" width="2" height="1"/><rect x="19" y="14" width="2" height="2"/>
+              <rect x="8"  y="16" width="1" height="2"/><rect x="10" y="17" width="2" height="1"/><rect x="13" y="17" width="1" height="2"/>
+              <rect x="15" y="17" width="2" height="1"/><rect x="18" y="17" width="1" height="2"/><rect x="20" y="17" width="1" height="2"/>
+              <rect x="8"  y="19" width="2" height="2"/><rect x="11" y="19" width="1" height="1"/><rect x="13" y="20" width="2" height="1"/>
+              <rect x="16" y="19" width="1" height="2"/><rect x="18" y="20" width="3" height="1"/>
+            </g>
+          </svg>
+          <div class="c-cta__qr-cap">PC · SCAN TO CHAT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ===================== LINEUP (4サイト共通) ===================== */}
+  <section class="c-sec c-sec--paper">
+    <div class="c-sec__container">
+      <div class="c-sec__head">
+        <span class="c-sec__head-en">LINEUP</span>
+        <span class="c-sec__head-ja">他のラインナップを見る</span>
+      </div>
+      <div class="c-lineup__grid">
+        {REL_ITEMS.map((r) => (
+          <a class="c-lineup__card" href={r.href} style={`--bg:url('${r.img}');`}>
+            <span class="c-lineup__arr">→</span>
+            <div class="c-lineup__en">{r.en}</div>
+            <div class="c-lineup__ja">{r.ja}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="back-link"><a href={BASE}>← Homeに戻る</a></div>
+  </section>
+
+</BaseLayout>
