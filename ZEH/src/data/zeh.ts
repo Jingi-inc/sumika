@@ -242,7 +242,7 @@ export const DSN_TABS = [
     title: 'カリフォルニア\nスタイル',
     body: '白を基調とした明るい外観に、木の温もりを重ねるカリフォルニアスタイル。ゆるやかな自然光と、開放的なつながりが心地よい暮らしを支えます。',
     photos: [
-      { label: '// CALIFORNIA  /  exterior', img: `${DSNIMG}/g1_design_ca_facade.jpg` },
+      { label: '// CALIFORNIA  /  exterior', img: 'https://sumika-ltd.co.jp/wp-content/uploads/2024/09/california_slide1.jpg' },
       { label: '// CA  /  living',           img: `${DSNIMG}/g1_design_ca_living.jpg` },
       { label: '// CA  /  detail',           img: `${DSNIMG}/g1_design_ca_detail.jpg` },
       { label: '// CA  /  kitchen',          img: `${DSNIMG}/g1_design_ca_kitchen.jpg` },
@@ -256,9 +256,9 @@ export const DSN_TABS = [
     title: 'モダン\nスタイル',
     body: '直線とシャープな素材で構成された、きりっとした佇まい。凛とした空気感が、毎日に上品な余白を生みます。',
     photos: [
-      { label: '// MODERN  /  exterior', img: `${DSNIMG}/g1_design_md_facade.jpg` },
+      { label: '// MODERN  /  exterior', img: `${DSNIMG}/g1_design_modern.jpg` },
       { label: '// MD  /  living',       img: `${DSNIMG}/g1_design_md_living.jpg` },
-      { label: '// MD  /  facade',       img: `${DSNIMG}/g1_design_modern.jpg` },
+      { label: '// MD  /  facade',       img: `${DSNIMG}/g1_design_md_facade.jpg` },
       { label: '// MD  /  bath',         img: `${DSNIMG}/g1_design_md_bath.jpg` },
       { label: '// MD  /  detail',       img: `${DSNIMG}/g1_design_md_detail.jpg` },
     ],
@@ -284,10 +284,10 @@ export const DSN_TABS = [
     title: 'ジャパンディ\nスタイル',
     body: '日本の侘び寂びと、北欧の機能美を重ねる折衷スタイル。陰翳と素材感が、住まう時間に深みをもたらします。',
     photos: [
-      { label: '// JAPANDI  /  exterior', img: `${DSNIMG}/g1_design_jp_facade.jpg` },
+      { label: '// JAPANDI  /  exterior', img: `${DSNIMG}/g1_design_japandi.jpg` },
       { label: '// JP  /  living',        img: `${DSNIMG}/g1_design_jp_living.jpg` },
       { label: '// JP  /  detail',        img: `${DSNIMG}/g1_design_jp_detail.jpg` },
-      { label: '// JP  /  facade',        img: `${DSNIMG}/g1_design_japandi.jpg` },
+      { label: '// JP  /  facade',        img: `${DSNIMG}/g1_design_jp_facade.jpg` },
       { label: '// JP  /  tatami',        img: `${DSNIMG}/g1_design_jp_tatami.jpg` },
     ],
   },
@@ -302,7 +302,7 @@ export const designThemes = [
 ] as const;
 
 // § 10 CTA & Footer
-export const LINE_URL = 'https://liff.line.me/2008686048-LrVawtrE?refCode=6a0d0869f180b&basicId=%40536jbibi';
+export const LINE_URL = 'https://liff.line.me/2008686048-LrVawtrE?refCode=6a3f7c691f8e3&basicId=%40536jbibi';
 export const CATALOG_URL = 'https://sumika-ltd.co.jp/catalog/';
 export const LINE_QR = `${import.meta.env.BASE_URL}line-qr.png`;
 export const MAIN_SITE_URL = 'https://sumika-ltd.co.jp/';

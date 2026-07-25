@@ -9,7 +9,7 @@ export const BRAND = {
   subCopy: 'Beyond Balance · by SUMIKA',
 };
 
-export const LINE_URL = 'https://liff.line.me/2008686048-LrVawtrE?refCode=6a0d089592f3e&basicId=%40536jbibi';
+export const LINE_URL = 'https://liff.line.me/2008686048-LrVawtrE?refCode=6a3f7c2c93e36&basicId=%40536jbibi';
 export const CATALOG_URL = 'https://sumika-ltd.co.jp/catalog/';
 export const LINE_QR = `${import.meta.env.BASE_URL}line-qr.png`;
 export const MAIN_SITE_URL = 'https://sumika-ltd.co.jp';
@@ -175,7 +175,7 @@ export const DSN_TABS = [
     title: 'カリフォルニア\nスタイル',
     body: '白を基調とした明るい外観に、深い色味の木材を重ねる大人のカリフォルニアスタイル。落ち着いた光とゆるやかな開放感が、上質な暮らしを支えます。',
     photos: [
-      { label: '// CALIFORNIA  /  exterior', img: `${IMG}/g1_design_ca_facade.jpg` },
+      { label: '// CALIFORNIA  /  exterior', img: 'https://sumika-ltd.co.jp/wp-content/uploads/2024/09/california_slide1.jpg' },
       { label: '// CA  /  living',           img: `${IMG}/g1_design_ca_living.jpg` },
       { label: '// CA  /  detail',           img: `${IMG}/g1_design_ca_detail.jpg` },
       { label: '// CA  /  kitchen',          img: `${IMG}/g1_design_ca_kitchen.jpg` },
@@ -189,9 +189,9 @@ export const DSN_TABS = [
     title: 'モダン\nスタイル',
     body: '直線とシャープな素材で構成された、静謐な佇まい。研ぎ澄まされた静謐さが、毎日に深い余白を生みます。',
     photos: [
-      { label: '// MODERN  /  exterior', img: `${IMG}/g1_design_md_facade.jpg` },
+      { label: '// MODERN  /  exterior', img: `${IMG}/g1_design_modern.jpg` },
       { label: '// MD  /  living',       img: `${IMG}/g1_design_md_living.jpg` },
-      { label: '// MD  /  facade',       img: `${IMG}/g1_design_modern.jpg` },
+      { label: '// MD  /  facade',       img: `${IMG}/g1_design_md_facade.jpg` },
       { label: '// MD  /  bath',         img: `${IMG}/g1_design_md_bath.jpg` },
       { label: '// MD  /  detail',       img: `${IMG}/g1_design_md_detail.jpg` },
     ],
@@ -217,10 +217,10 @@ export const DSN_TABS = [
     title: 'ジャパンディ\nスタイル',
     body: '日本の侘び寂びと、北欧の機能美を重ねる折衷スタイル。深い陰翳と素材の質感が、住まう時間に静謐な深みをもたらします。',
     photos: [
-      { label: '// JAPANDI  /  exterior', img: `${IMG}/g1_design_jp_facade.jpg` },
+      { label: '// JAPANDI  /  exterior', img: `${IMG}/g1_design_japandi.jpg` },
       { label: '// JP  /  living',        img: `${IMG}/g1_design_jp_living.jpg` },
       { label: '// JP  /  detail',        img: `${IMG}/g1_design_jp_detail.jpg` },
-      { label: '// JP  /  facade',        img: `${IMG}/g1_design_japandi.jpg` },
+      { label: '// JP  /  facade',        img: `${IMG}/g1_design_jp_facade.jpg` },
       { label: '// JP  /  tatami',        img: `${IMG}/g1_design_jp_tatami.jpg` },
     ],
   },

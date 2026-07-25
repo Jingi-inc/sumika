@@ -17,7 +17,6 @@ import stairHall       from '../assets/g1/g1_stair_hall.jpg';
 import pendantDetail   from '../assets/g1/g1_pendant_detail.jpg';
 
 // ── デザインテーマ画像（4テーマ×5枚） ───────
-import dsnCaExterior  from '../assets/themes/g1_design_california.jpg';
 import dsnCaLiving    from '../assets/themes/g1_design_ca_living.jpg';
 import dsnCaDetail    from '../assets/themes/g1_design_ca_detail.jpg';
 import dsnCaKitchen   from '../assets/themes/g1_design_ca_kitchen.jpg';
@@ -47,7 +46,7 @@ export const BRAND = {
   signoff: '— Best Balance House by SUMIKA',
 };
 
-export const LINE_URL = 'https://liff.line.me/2008686048-LrVawtrE?refCode=6a0d087f446ce&basicId=%40536jbibi';
+export const LINE_URL = 'https://liff.line.me/2008686048-LrVawtrE?refCode=6a3f7bed89bd7&basicId=%40536jbibi';
 export const CATALOG_URL = 'https://sumika-ltd.co.jp/catalog/';
 export const LINE_QR = `${import.meta.env.BASE_URL}line-qr.png`;
 export const MAIN_SITE_URL = 'https://sumika-ltd.co.jp';
@@ -66,7 +65,7 @@ export const CONCEPT_PHOTOS: { label: string; img: ImageMetadata; alt: string }[
 
 // ── HERO 数値バッジ ─────────────────────────
 export const HERO_BADGES = [
-  { en: 'INSULATION GRADE', ja: '断熱等級',         val: '6',    unit: '',     note: false },
+  { en: 'INSULATION GRADE', ja: '断熱等級',         val: '5',    unit: '以上', note: false },
   { en: 'UA VALUE',         ja: '外皮平均熱貫流率', val: '0.38', unit: '以下', note: false },
   { en: 'AIRTIGHTNESS  C',  ja: '気密性能',         val: '0.3',  unit: '以下', note: false },
   { en: 'SEISMIC GRADE',    ja: '耐震等級',         val: '2',    unit: '以上', note: true  },
@@ -283,7 +282,7 @@ export const DSN_TABS: {
     body:
       '白を基調とした明るい外観に、木の温もりを重ねるカリフォルニアスタイル。ゆるやかな自然光と、開放的なつながりが心地よい暮らしを支えます。',
     photos: [
-      { label: '// CALIFORNIA  /  exterior', img: dsnCaExterior },
+      { label: '// CALIFORNIA  /  exterior', img: 'https://sumika-ltd.co.jp/wp-content/uploads/2024/09/california_slide1.jpg' },
       { label: '// CA  /  living',           img: dsnCaLiving },
       { label: '// CA  /  detail',           img: dsnCaDetail },
       { label: '// CA  /  kitchen',          img: dsnCaKitchen },
