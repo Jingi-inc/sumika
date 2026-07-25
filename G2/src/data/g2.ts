@@ -111,15 +111,14 @@ export const ACC_FRAMES = [
   { cap: 'AC / 08', img: `${IMG}/g2_ac04_movable_shelf.png` },
 ];
 
-// ── COMPARISON（他社との比較 11項目）──
+// ── COMPARISON（他社との比較 10項目）──
 export const CMP_ITEMS: { item: string; a: string; b: string }[] = [
   { item: '地盤調査費用',         a: '別途', b: '○'    },
   { item: 'ハイドア（1F・2F）',   a: '別途', b: '別途' },
   { item: 'プラチナノバブル',     a: '別途', b: '○'    },
-  { item: '宅配箱',               a: '別途', b: '○'    },
   { item: '照明器具',             a: '別途', b: '別途' },
   { item: '食洗機',               a: '別途', b: '別途' },
-  { item: '鋳物 W900 洗面',       a: '別途', b: '別途' },
+  { item: 'W900 洗面',            a: '別途', b: '別途' },
   { item: 'カーテンレール',       a: '別途', b: '○'    },
   { item: 'カーテン',             a: '別途', b: '○'    },
   { item: '室内物干し',           a: '別途', b: '別途' },

@@ -206,12 +206,11 @@ export const ACC_FRAMES = [
 // 旧 ACC_ITEMS（互換のため残置・テキストのみ）
 export const ACC_ITEMS: string[] = ACC_LIST.map((a) => a.name);
 
-// ── COMPARISON（他社との比較 11項目）──────
+// ── COMPARISON（他社との比較 10項目）──────
 export const CMP_ITEMS: { item: string; a: string; b: string }[] = [
   { item: '地盤調査費用',         a: '別途', b: '○' },
   { item: 'ハイドア',             a: '別途', b: '別途' },
   { item: 'プラチナノバブル',     a: '別途', b: '○' },
-  { item: '宅配箱',               a: '別途', b: '○' },
   { item: '照明器具',             a: '別途', b: '別途' },
   { item: '食洗機',               a: '別途', b: '別途' },
   { item: 'W900 洗面',            a: '別途', b: '別途' },
